@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>aequorlimus</title>
 <meta name="description" content="aequorlimus — 一个还在搭建中的个人站点。">
+<meta name="theme-color" content="#E9EEEB">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E2624'/%3E%3Cpath d='M5 19c4-4 7-4 11 0s7 4 11 0' fill='none' stroke='%23E9EEEB' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{
   --paper:#E9EEEB;
   --ink:#0E2624;
-  --soft:#5D7873;
+  --soft:#4E6A66;
   --rule:rgba(14,38,36,.16);
   --accent:#B8432A;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
@@ -24,6 +26,9 @@ body{
   padding:clamp(18px,3.2vw,40px);
 }
 a{color:inherit}
+.skip{position:absolute;left:-9999px;top:0}
+.skip:focus{left:8px;top:8px;z-index:10;background:var(--ink);color:var(--paper);
+  padding:8px 12px;border-radius:4px;text-decoration:none}
 .wrap{width:100%;max-width:1120px;margin:0 auto;flex:1;display:flex;flex-direction:column}
 .bar{display:flex;justify-content:space-between;gap:16px;font-size:12.5px;color:var(--soft)}
 h1{
@@ -31,13 +36,15 @@ h1{
   font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,sans-serif;
   font-weight:700;font-size:clamp(44px,11.4vw,150px);line-height:.92;
   letter-spacing:-.045em;
+  text-wrap:balance;
   animation:rise .8s cubic-bezier(.2,.75,.25,1) both;
 }
 .lede{margin:22px 0 0;max-width:32em;font-size:clamp(15px,1.6vw,18px)}
 .lede small{display:block;margin-top:6px;color:var(--soft);font-size:.86em}
-.tide{display:block;width:100%;height:22px;margin:clamp(28px,5vh,56px) 0 clamp(22px,4vh,40px)}
+.tide{display:block;width:100%;height:22px;margin:clamp(28px,5vh,56px) 0 clamp(22px,4vh,40px);
+  animation:rise 1s .3s cubic-bezier(.2,.75,.25,1) both}
 .tide path{fill:none;stroke:var(--ink);stroke-width:1.2;vector-effect:non-scaling-stroke;
-  stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.3s .25s ease-out forwards}
+  stroke-dasharray:1;stroke-dashoffset:0}
 table{width:100%;border-collapse:collapse;margin:0}
 th,td{text-align:left;padding:11px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
 th{font-weight:500;font-size:12.5px;color:var(--soft);letter-spacing:.04em}
@@ -45,23 +52,22 @@ td{font-size:14px}
 td:first-child{width:clamp(84px,14vw,150px);color:var(--soft);font-variant-numeric:tabular-nums}
 tr:last-child td{border-bottom:0}
 .due{color:var(--soft)}
-footer{margin-top:auto;padding-top:28px;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:13px}
-footer a{text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:2px}
-footer a:hover,footer a:focus-visible{border-color:var(--accent);color:var(--accent)}
+footer{margin-top:auto;padding-top:28px;display:flex;flex-wrap:wrap;gap:2px 24px;font-size:13px}
+footer a{padding:8px 0;text-decoration:underline;text-decoration-thickness:1px;
+  text-underline-offset:4px;text-decoration-color:var(--rule)}
+footer a:hover,footer a:focus-visible{text-decoration-color:var(--accent);color:var(--accent)}
 a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes draw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){
-  h1,.tide path{animation:none}
-  h1{opacity:1;transform:none}
-  .tide path{stroke-dashoffset:0}
+  h1,.tide{animation:none}
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">跳到主要内容</a>
 <div class="wrap">
   <header class="bar"><span>aequorlimus.top</span><span>2026.12</span></header>
-  <main>
+  <main id="main">
     <h1>aequorlimus</h1>
     <p class="lede">一个还没想好放什么的地方。
       <small>站点先搭起来了，内容慢慢填。</small>
