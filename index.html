@@ -4,45 +4,84 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>aequorlimus</title>
-<meta name="description" content="aequorlimus — a small site, slowly taking shape.">
+<meta name="description" content="aequorlimus — 一个还在搭建中的个人站点。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E2624'/%3E%3Cpath d='M5 19c4-4 7-4 11 0s7 4 11 0' fill='none' stroke='%23E9EEEB' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#0f1115;--fg:#e6e8ee;--dim:#8b93a7;--line:#262a35;--acc:#7aa2ff}
+:root{
+  --paper:#E9EEEB;
+  --ink:#0E2624;
+  --soft:#5D7873;
+  --rule:rgba(14,38,36,.16);
+  --accent:#B8432A;
+}
 *{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--fg);
-  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  display:flex;align-items:center;justify-content:center;padding:28px}
-.card{width:100%;max-width:620px;border:1px solid var(--line);border-radius:16px;padding:38px 36px;
-  background:linear-gradient(180deg,#151a24,#0f1115);box-shadow:0 24px 60px -30px rgba(0,0,0,.9)}
-.badge{display:inline-flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.1em;
-  color:#ffcf70;border:1px solid #4a3c1d;background:#2a2210;border-radius:999px;padding:4px 11px;margin-bottom:22px}
-.dot{width:6px;height:6px;border-radius:50%;background:#ffcf70;box-shadow:0 0 8px #ffcf70}
-h1{margin:0 0 6px;font-size:30px;letter-spacing:-.03em;font-weight:650}
-h1 span{color:var(--acc)}
-.sub{color:var(--dim);margin:0 0 30px;font-size:14px}
-dl{display:grid;grid-template-columns:96px 1fr;gap:11px 18px;margin:0;font-size:13.5px}
-dt{color:var(--dim)}
-dd{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;
-  word-break:break-all;color:#cfd6e6}
-a{color:var(--acc);text-decoration:none}
-a:hover{text-decoration:underline}
-footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);
-  color:var(--dim);font-size:12px;line-height:1.8}
+html,body{margin:0;min-height:100%}
+body{
+  background:var(--paper);color:var(--ink);
+  font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;min-height:100vh;
+  padding:clamp(18px,3.2vw,40px);
+}
+a{color:inherit}
+.wrap{width:100%;max-width:1120px;margin:0 auto;flex:1;display:flex;flex-direction:column}
+.bar{display:flex;justify-content:space-between;gap:16px;font-size:12.5px;color:var(--soft)}
+h1{
+  margin:clamp(40px,11vh,132px) 0 0;
+  font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,sans-serif;
+  font-weight:700;font-size:clamp(44px,11.4vw,150px);line-height:.92;
+  letter-spacing:-.045em;
+  animation:rise .8s cubic-bezier(.2,.75,.25,1) both;
+}
+.lede{margin:22px 0 0;max-width:32em;font-size:clamp(15px,1.6vw,18px)}
+.lede small{display:block;margin-top:6px;color:var(--soft);font-size:.86em}
+.tide{display:block;width:100%;height:22px;margin:clamp(28px,5vh,56px) 0 clamp(22px,4vh,40px)}
+.tide path{fill:none;stroke:var(--ink);stroke-width:1.2;vector-effect:non-scaling-stroke;
+  stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.3s .25s ease-out forwards}
+table{width:100%;border-collapse:collapse;margin:0}
+th,td{text-align:left;padding:11px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+th{font-weight:500;font-size:12.5px;color:var(--soft);letter-spacing:.04em}
+td{font-size:14px}
+td:first-child{width:clamp(84px,14vw,150px);color:var(--soft);font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.due{color:var(--soft)}
+footer{margin-top:auto;padding-top:28px;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:13px}
+footer a{text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:2px}
+footer a:hover,footer a:focus-visible{border-color:var(--accent);color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){
+  h1,.tide path{animation:none}
+  h1{opacity:1;transform:none}
+  .tide path{stroke-dashoffset:0}
+}
 </style>
 </head>
 <body>
-<main class="card">
-  <div class="badge"><span class="dot"></span>PREVIEW</div>
-  <h1>aequor<span>limus</span></h1>
-  <p class="sub">临时预览站。正式域名正在备案，下来之后会切到自己的服务器。</p>
-  <dl>
-    <dt>托管</dt><dd>GitHub Pages</dd>
-    <dt>状态</dt><dd>preview / building</dd>
-    <dt>备用地址</dt><dd><a href="http://118.196.82.56">http://118.196.82.56</a></dd>
-    <dt>源码</dt><dd><a href="https://github.com/Jettisons/aequorlimus">github.com/Jettisons/aequorlimus</a></dd>
-  </dl>
-  <footer>这一版是占位页，用来验证发布链路。域名备案通过后会换成正式内容，
-  由火山引擎 ECS + nginx 承载。</footer>
-</main>
+<div class="wrap">
+  <header class="bar"><span>aequorlimus.top</span><span>2026.12</span></header>
+  <main>
+    <h1>aequorlimus</h1>
+    <p class="lede">一个还没想好放什么的地方。
+      <small>站点先搭起来了，内容慢慢填。</small>
+    </p>
+    <svg class="tide" viewBox="0 0 1200 22" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 14 C 90 4, 170 4, 260 13 S 430 22, 520 13 S 690 4, 780 13 S 950 22, 1040 13 S 1160 6, 1200 11" pathLength="1"/>
+    </svg>
+    <table>
+      <thead><tr><th scope="col">时间</th><th scope="col">进展</th></tr></thead>
+      <tbody>
+        <tr><td>2026.12</td><td>注册域名 aequorlimus.top</td></tr>
+        <tr><td>2026.12</td><td>页面在 GitHub Pages 上线</td></tr>
+        <tr><td>待定</td><td class="due">备案通过，搬回自己的服务器</td></tr>
+      </tbody>
+    </table>
+  </main>
+  <footer>
+    <a href="https://github.com/Jettisons/aequorlimus">源码</a>
+    <a href="http://118.196.82.56">备用入口</a>
+  </footer>
+</div>
 </body>
 </html>

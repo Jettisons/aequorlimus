@@ -1,5 +1,5 @@
 # aequorlimus
 
-Static preview: https://jettisons.github.io/aequorlimus/
+https://aequorlimus.top
 
-Fallback (ECS, Shanghai): http://118.196.82.56
+备用入口（火山引擎 ECS，上海）：http://118.196.82.56
