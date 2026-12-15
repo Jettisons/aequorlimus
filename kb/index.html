@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aequorlimus 知识库</title>
+<meta name="description" content="Aequorlimus 的个人知识库：资料、数据源、方法与查询记录。">
+<meta name="theme-color" content="#E9EEEB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E2624'/%3E%3Cpath d='M5 19c4-4 7-4 11 0s7 4 11 0' fill='none' stroke='%23E9EEEB' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/kb.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/">Aequorlimus</a>
+    <nav aria-label="站点导航">
+      <a href="/">首页</a>
+      <a href="/kb/" aria-current="page">知识库</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <h1>知识库</h1>
+      <p class="lede">资料、数据源、查询方法与图表做法，都放在这里。</p>
+    </section>
+    <section class="kb-app" id="kb-app" aria-label="知识索引">
+      <div class="search-wrap">
+        <label class="sr-only" for="kb-search">搜索知识库</label>
+        <input id="kb-search" type="search" placeholder="搜索标题、标签、正文、备注或网址…" autocomplete="off" spellcheck="false">
+        <button type="button" id="kb-clear" hidden>清空</button>
+      </div>
+      <div class="filters" id="kb-kind-filters" role="group" aria-label="条目类型"></div>
+      <div class="filters" id="kb-cat-filters" role="group" aria-label="分类"></div>
+      <p class="kb-count" id="kb-count" aria-live="polite">正在加载索引…</p>
+      <ul class="kb-list" id="kb-results"></ul>
+      <p class="kb-empty" id="kb-empty" hidden>没有找到匹配的条目。</p>
+      <p class="kb-note">按 <kbd>/</kbd> 可快速聚焦搜索；文章和网站都可以直接搜标题、正文、备注与网址。索引在 <code>data/kb-index.json</code>。</p>
+    </section>
+  </main>
+  <footer class="kb-footer">
+    <a href="https://github.com/Jettisons/aequorlimus">源码</a>
+    <a href="/">首页</a>
+    <span>最后更新：2026-12-15</span>
+  </footer>
+</div>
+<script src="assets/kb.js"></script>
+</body>
+</html>

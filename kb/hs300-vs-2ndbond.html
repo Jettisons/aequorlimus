@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>指数对比图怎么构建</title>
+<meta name="description" content="沪深300全收益 vs 二级债基指数的 ECharts 构建方法：数据口径、归一化、缩放、交叉标记与静态部署。">
+<meta name="theme-color" content="#E9EEEB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E2624'/%3E%3Cpath d='M5 19c4-4 7-4 11 0s7 4 11 0' fill='none' stroke='%23E9EEEB' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/kb.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/">Aequorlimus</a>
+    <nav aria-label="站点导航">
+      <a href="/">首页</a>
+      <a href="/kb/" aria-current="page">知识库</a>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="kb-article">
+      <a class="back" href="/kb/">返回知识库</a>
+      <h1>指数对比图怎么构建：<span class="nw">沪深300</span>全收益 vs 二级债基</h1>
+      <p class="lede">把两条长期指数归一化到 1000，用 ECharts 画双线图，支持滚轮缩放、区间切换、交叉点和口径切换。</p>
+      <p class="meta"><span>2026-12-15</span><span>图表方法</span><span>参考：hs300-vs-2ndbond</span></p>
+
+      <p>这个图回答一个很朴素的问题：<strong>2004 年底各投 1 份，沪深300全收益和二级债基谁走得更强？</strong>两条线放在一起比较，关键是看沪深300全收益什么时候跌破二级债基；图上的红圈标出的就是这些时点。</p>
+
+      <div class="kb-demo" id="hs300-demo">
+        <div class="kb-demo-head">
+          <div class="seg" role="group" aria-label="时间范围">
+            <button type="button" data-years="0" class="on">全部</button>
+            <button type="button" data-years="10">10年</button>
+            <button type="button" data-years="5">5年</button>
+            <button type="button" data-years="3">3年</button>
+            <button type="button" data-years="1">1年</button>
+          </div>
+          <div class="kb-demo-controls">
+            <button type="button" id="hs300-mode" class="mode">口径：标定 Wind</button>
+          </div>
+        </div>
+        <div id="hs300-chart" role="img" aria-label="沪深300全收益与二级债基指数归一化走势对比图"></div>
+        <p class="kb-demo-status" id="hs300-stats"></p>
+        <p class="kb-demo-status" id="hs300-status">正在加载…</p>
+      </div>
+
+      <h2>数据从哪里来</h2>
+      <ul>
+        <li><strong>沪深300全收益</strong>：中证指数官网的 H00300，日频。</li>
+        <li><strong>二级债基</strong>：用天天基金公开净值重建的替代指数，不等同于 Wind 官方序列；等权、分红再投资。</li>
+        <li><strong>标定</strong>：按 Wind 885007 在 2026-10-16 的 5163.65 点校准，得到 <code>bond_cal</code>；<code>bond_core</code> 是原始重建口径。</li>
+        <li><strong>更新</strong>：参考仓库用 GitHub Actions 每个工作日 21:30 / 23:30 抓数据，有变化才提交 <code>data.json</code>，GitHub Pages 随即重新发布。</li>
+      </ul>
+      <p>先固定口径，再画线：<code>meta</code> 里记录锚定日期、基金样本数、基金数量、最后日期和重建耗时；页面把口径写在副标题和提示框里，避免读者误以为这是官方指数。</p>
+
+      <h2>数据文件长什么样</h2>
+      <pre><code>{
+  "dates": ["2004-12-31", "2005-01-04", "..."],
+  "hs300": [1000.0, 982.79, "..."],
+  "bond_cal": [1000.0, 995.59, "..."],
+  "bond_core": [1000.0, 997.12, "..."],
+  "crossings": [
+    { "date": "2005-03-15", "hs300": 1013.52, "bond": 1027.41,
+      "depth": -1.36, "start": "2005-02-04", "end": "2005-03-15" }
+  ],
+  "meta": { "hs300_last": "2026-12-11", "anchor_date": "2026-10-16",
+            "anchor_value": 5163.65, "n_funds_core": 873, "n_funds_broad": 2001 }
+}</code></pre>
+      <p>数组按日期对齐，四个数组长度相同；起点是 2004-12-31，基准为 1000。完整文件：<a href="data/hs300-vs-2ndbond.json">hs300-vs-2ndbond.json</a>。</p>
+
+      <h2>计算和标记</h2>
+      <ul>
+        <li><strong>归一化</strong>：<code>pct(v) = (v / 1000 - 1) × 100</code>，两条线都用同一个基准。</li>
+        <li><strong>差额与比值</strong>：<code>gap = bondPct − hsPct</code>，<code>ratio = bond / hs300</code>；提示框里同时显示。</li>
+        <li><strong>年化</strong>：<code>CAGR = (last / 1000)<sup>365.25 / days</sup> − 1</code>。</li>
+        <li><strong>交叉点</strong>：比较两条线，找出沪深300全收益跌破二级债基的时段，记录 <code>date</code>、<code>depth</code>（最深相对跌幅）、<code>start</code> 和 <code>end</code>；页面用红色空心圆标注。参考数据里共有 4 次。</li>
+      </ul>
+
+      <h2>ECharts 的关键配置</h2>
+      <ul>
+        <li><strong>x 轴</strong>：<code>type: "category"</code>，<code>boundaryGap: false</code>；标签只显示 1 月的年份，避免 5000 多个日期的标签重叠。</li>
+        <li><strong>y 轴</strong>：数值轴，标签带 <code>%</code>。</li>
+        <li><strong>两条线</strong>：<code>type: "line"</code>、<code>showSymbol: false</code>、<code>sampling: "lttb"</code>（数据多时抽稀保形）。</li>
+        <li><strong>缩放</strong>：<code>dataZoom</code> 一个 <code>inside</code>（滚轮/拖动）+ 一个 <code>slider</code>；顶部按钮用 <code>startValue</code> 计算起点；双击恢复全部。</li>
+        <li><strong>标记</strong>：<code>markPoint</code> 使用 <code>coord: [index, pct(hs300[index])]</code> 画圆，标签是月份。</li>
+        <li><strong>提示框</strong>：<code>trigger: "axis"</code>，显示两条线的点位、涨跌幅、比值与差额。</li>
+        <li><strong>静态部署</strong>：<code>window.STATIC_MODE = true</code> 时加载 <code>data.json</code>；本地/API 模式可以换成 <code>/api/data</code>，再配合轮询或手动刷新。</li>
+      </ul>
+
+      <pre><code>const pct = v => (v / 1000 - 1) * 100;
+const option = {
+  tooltip: { trigger: 'axis' },
+  legend: { top: 0 },
+  xAxis: { type: 'category', data: data.dates, boundaryGap: false,
+           axisLabel: { formatter: v => v.slice(5, 7) === '01' ? v.slice(0, 4) : '' } },
+  yAxis: { type: 'value', axisLabel: { formatter: '{value}%' } },
+  dataZoom: [{ type: 'inside' }, { type: 'slider' }],
+  series: [
+    { name: '沪深300全收益', type: 'line', data: hs.map(pct),
+      showSymbol: false, sampling: 'lttb' },
+    { name: '二级债基', type: 'line', data: bond.map(pct),
+      showSymbol: false, sampling: 'lttb' }
+  ]
+};
+echarts.init(el).setOption(option);</code></pre>
+
+      <h2>复用这份方法时注意</h2>
+      <ol>
+        <li>先定口径：是价格指数还是全收益、是否含分红、用什么频率。全收益指数和价格指数不能直接比较。</li>
+        <li>把两条线对齐到共同基期，并保留 <code>meta</code> 里的来源和锚定日期。</li>
+        <li>数据点很多时，用 <code>lttb</code> 抽稀和 <code>dataZoom</code>，否则浏览器渲染会很慢。</li>
+        <li>图上的标注（比如跌破点）要能回到数据里的 <code>crossings</code>，不用手画。</li>
+        <li>静态站可以把数据写成 JSON；如果要每日更新，用脚本或 GitHub Actions 在固定时间重建并提交。</li>
+        <li>注明“重建/校准”口径，尤其是用基金净值合成指数时，别让它看起来像官方指数。</li>
+      </ol>
+
+      <h2>参考</h2>
+      <ul class="source-list">
+        <li><a href="https://dul30984-cpu.github.io/hs300-vs-2ndbond/">原页面：沪深300全收益 vs 二级债基指数</a></li>
+        <li><a href="https://github.com/dul30984-cpu/hs300-vs-2ndbond">原仓库与 README（数据更新、口径说明）</a></li>
+      </ul>
+      <p class="kb-note">本页的交互示例使用原站点的数据快照（截至 2026-12-11），仅用于演示构建方法；ECharts 为 Apache-2.0 开源库，随本页面本地提供。</p>
+      <ul class="tag-list"><li>ECharts</li><li>数据可视化</li><li>沪深300</li><li>二级债基</li><li>图表方法</li></ul>
+    </article>
+  </main>
+  <footer class="kb-footer">
+    <a href="/kb/">知识库</a>
+    <a href="/">首页</a>
+    <a href="https://github.com/Jettisons/aequorlimus">源码</a>
+  </footer>
+</div>
+<script src="assets/echarts.min.js"></script>
+<script src="assets/hs300-chart.js"></script>
+</body>
+</html>

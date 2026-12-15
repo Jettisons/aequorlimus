@@ -1,0 +1,985 @@
+{
+  "source": "重要网站 V1.2.xlsx",
+  "source_file": "sources/important-websites-v1.2.xlsx",
+  "generated_at": "2026-12-15",
+  "total": 118,
+  "counts": {
+    "美国数据": 78,
+    "房地产相关": 6,
+    "石油相关": 12,
+    "粮食相关": 6,
+    "中国数据": 9,
+    "未分类": 7
+  },
+  "groups": {
+    "美国数据": [
+      "流动性",
+      "美联储",
+      "美国财政部",
+      "经济数据",
+      "美债相关",
+      "美股相关",
+      "美元汇率相关"
+    ],
+    "房地产相关": [
+      "迪拜",
+      "美国"
+    ],
+    "石油相关": [
+      "美国",
+      "国际组织"
+    ],
+    "粮食相关": [
+      "国际组织",
+      "美国数据"
+    ],
+    "中国数据": [],
+    "未分类": []
+  },
+  "entries": [
+    {
+      "sheet": "美国数据",
+      "group": "流动性",
+      "title": "SRF数据（一级交易商数据）",
+      "url": "https://www.newyorkfed.org/markets/desk-operations/repo",
+      "note": "",
+      "id": "site-001"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "流动性",
+      "title": "美国联邦基准利率",
+      "url": "https://fred.stlouisfed.org/series/FEDFUNDS",
+      "note": "",
+      "id": "site-002"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "流动性",
+      "title": "美国利率走廊（涵盖SOFR等）",
+      "url": "https://sc.macromicro.me/charts/17668/us-fed-fund-interest-rate",
+      "note": "",
+      "id": "site-003"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "流动性",
+      "title": "OFR金融压力指数",
+      "url": "https://www.financialresearch.gov/financial-stress-index/",
+      "note": "",
+      "id": "site-004"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "流动性",
+      "title": "隔夜逆回购",
+      "url": "https://fred.stlouisfed.org/series/RRPONTSYD",
+      "note": "",
+      "id": "site-005"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美联储",
+      "title": "各国央行时间表 1",
+      "url": "https://sc.macromicro.me/central_bank/us",
+      "note": "",
+      "id": "site-006"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美联储",
+      "title": "各国央行时间表 2",
+      "url": "https://bank.fx678.com/BOJ",
+      "note": "",
+      "id": "site-007"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美联储",
+      "title": "美联储：资产负债表 Total Asset（Wednesday Level）",
+      "url": "https://fred.stlouisfed.org/series/WALCL",
+      "note": "",
+      "id": "site-008"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美联储",
+      "title": "美联储：银行准备金（Wednesday Level）",
+      "url": "https://fred.stlouisfed.org/series/WRBWFRBL",
+      "note": "",
+      "id": "site-009"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美联储",
+      "title": "美联储：隔夜逆回购",
+      "url": "https://fred.stlouisfed.org/series/RRPONTSYD",
+      "note": "",
+      "id": "site-010"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美联储",
+      "title": "美联储：TGA账户",
+      "url": "https://fred.stlouisfed.org/series/WTREGEN",
+      "note": "",
+      "id": "site-011"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美联储",
+      "title": "美联储：总资产规模 vs 标普500指數",
+      "url": "https://sc.macromicro.me/charts/7434/Fed-zong-zi-chan-gui-mo-vs-biao-pu-500-zhi-shu",
+      "note": "",
+      "id": "site-012"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美联储",
+      "title": "美联储：资产端结构",
+      "url": "https://sc.macromicro.me/charts/1242/us-fed-balance-sheet-structure",
+      "note": "",
+      "id": "site-013"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美联储",
+      "title": "美联储：负债端结构",
+      "url": "https://sc.macromicro.me/charts/1320/us-fed-liabilities-structure",
+      "note": "",
+      "id": "site-014"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美联储",
+      "title": "美联储：FOMC会议纪要",
+      "url": "https://www.fedsearch.org/board_public/search?text=Summary+of+Economic+Projections&Search=",
+      "note": "里面有点阵图、经济预测等信息。但是请注意，沃什上台以后，可能会取消经济预测和点阵图",
+      "id": "site-015"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美联储",
+      "title": "美联储：详细季报（含具体会计科目）",
+      "url": "https://www.federalreserve.gov/aboutthefed/combined-quarterly-financial-reports-unaudited.htm",
+      "note": "",
+      "id": "site-016"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美联储",
+      "title": "政府支持的企业债务证券（GSE）",
+      "url": "https://www.raymondjames.com/wealth-management/advice-products-and-services/investment-solutions/fixed-income/taxable-bonds/government-sponsored-enterprise-debt-securities#:~:text=GSEs%20support%20public%20policies%20through,as%20through%20various%20securities%20dealers.",
+      "note": "",
+      "id": "site-017"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美联储",
+      "title": "美联储欠美国财政部、尚未完成汇缴的利润金额",
+      "url": "https://fred.stlouisfed.org/series/RESPPLLOPNWW",
+      "note": "美联储持有美债产生的利息收入，无法覆盖银行准备金产生的利息支出，出现收入＜支出的现象",
+      "id": "site-018"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美国财政部",
+      "title": "美国财政部：每月债券发行量",
+      "url": "https://sc.macromicro.me/collections/51/us-treasury-bond/4458/us-treasury-issuance-gross",
+      "note": "",
+      "id": "site-019"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美国财政部",
+      "title": "美国财政部：月度报告（支出与收入）",
+      "url": "https://fiscal.treasury.gov/reports-statements/mts/",
+      "note": "",
+      "id": "site-020"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美国财政部",
+      "title": "美国财政部：资产负债表",
+      "url": "https://fiscal.treasury.gov/reports-statements/financial-report/balance-sheets.html",
+      "note": "",
+      "id": "site-021"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美国财政部",
+      "title": "美国财政部：每季度融资规模",
+      "url": "https://home.treasury.gov/news/press-releases/jy2688",
+      "note": "下载PDF",
+      "id": "site-022"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美国财政部",
+      "title": "美国平均借贷成本",
+      "url": "https://fiscaldata.treasury.gov/interest-expense-avg-interest-rates/",
+      "note": "",
+      "id": "site-023"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美国财政部",
+      "title": "美国国会预算办公室",
+      "url": "https://www.cbo.gov/",
+      "note": "",
+      "id": "site-024"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "经济数据",
+      "title": "通胀数据：消费者物价指数[CPI]",
+      "url": "https://sc.macromicro.me/collections/5/us-price-relative/10/cpi",
+      "note": "",
+      "id": "site-025"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "经济数据",
+      "title": "通胀数据：CPI 详细数据",
+      "url": "https://www.bls.gov/cpi/",
+      "note": "",
+      "id": "site-026"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "经济数据",
+      "title": "通胀数据：CPI - PPI",
+      "url": "https://sc.macromicro.me/charts/43687/mei-guo-CPI-PPI",
+      "note": "PPI比CPI高，供应国的话语权上升。CPI比PPI高，消费国的话语权上升。",
+      "id": "site-027"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "经济数据",
+      "title": "就业数据：各类就业数据",
+      "url": "https://www.bls.gov/news.release/empsit.toc.htm",
+      "note": "",
+      "id": "site-028"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "经济数据",
+      "title": "就业数据：各类就业数据",
+      "url": "https://www.bls.gov/data/#employment",
+      "note": "",
+      "id": "site-029"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "经济数据",
+      "title": "就业数据：工资和薪金应计/国内生产总值",
+      "url": "https://fred.stlouisfed.org/graph/?g=ans",
+      "note": "",
+      "id": "site-030"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "经济数据",
+      "title": "就业数据：职缺 VS 股市",
+      "url": "https://www.crystalbull.com/stock-market-indicators/Job-Openings-chart/",
+      "note": "",
+      "id": "site-031"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "经济数据",
+      "title": "就业数据：非农月变动",
+      "url": "https://sc.macromicro.me/charts/65/non-farm-items",
+      "note": "",
+      "id": "site-032"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "经济数据",
+      "title": "就业数据：非农月变动（每月细项）",
+      "url": "https://sc.macromicro.me/collections/4/us-employ-relative/110016/us-nonfarm-payrolls-by-sector-monthly-change-stacked-chart",
+      "note": "",
+      "id": "site-033"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "经济数据",
+      "title": "就业数据：ADP就业人口",
+      "url": "https://sc.macromicro.me/collections/4/us-employ-relative/36/adp",
+      "note": "",
+      "id": "site-034"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "经济数据",
+      "title": "就业数据：ADP就业(月变动)",
+      "url": "https://sc.macromicro.me/collections/4/us-employ-relative/101929/us-adp-monthly-change",
+      "note": "",
+      "id": "site-035"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "经济数据",
+      "title": "就业数据：家庭调查 vs. 企业调查就业 (月变动)",
+      "url": "https://sc.macromicro.me/charts/150567/mei-guo-jia-ting-diao-cha-x0-75-vs-qi-ye-diao-cha-jiu-ye-yue-bian-dong",
+      "note": "",
+      "id": "site-036"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "经济数据",
+      "title": "就业数据：贝弗里奇曲线（职位空缺率与失业率的关系）",
+      "url": "https://www.bls.gov/charts/job-openings-and-labor-turnover/job-openings-unemployment-beveridge-curve.htm",
+      "note": "",
+      "id": "site-037"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "经济数据",
+      "title": "劳动市场供需关系：劳动供给＆劳动需求＆失业率",
+      "url": "https://www.macromicro.me/charts/108460/lao-dong-shi-chang-gong-xu-guan-xi-lao-dong-gong-ji-lao-dong-xu-qiu-shi-ye-lyu",
+      "note": "",
+      "id": "site-038"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "经济数据",
+      "title": "美国-每小时薪资 (同比)",
+      "url": "https://sc.macromicro.me/series/41/average-hourly-earning-yoy",
+      "note": "",
+      "id": "site-039"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "经济数据",
+      "title": "美国-每周平均工时",
+      "url": "https://sc.macromicro.me/collections/4/us-employ-relative/20499/us-average-work-time-weekly",
+      "note": "",
+      "id": "site-040"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "经济数据",
+      "title": "消费数据：消费者信心指数",
+      "url": "https://sc.macromicro.me/charts/22/consumer-confidence",
+      "note": "",
+      "id": "site-041"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "经济数据",
+      "title": "消费数据：密大消费者未来经济信心指数（各政党）",
+      "url": "https://sc.macromicro.me/charts/110442/us-michigan-consumer-expected-index-within-political-party",
+      "note": "",
+      "id": "site-042"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "经济数据",
+      "title": "出口数据：美国出口商品类别",
+      "url": "https://tradingeconomics.com/united-states/exports-by-category",
+      "note": "",
+      "id": "site-043"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "经济数据",
+      "title": "零售数据：商品零售（通胀调整后）",
+      "url": "https://fredblog.stlouisfed.org/2024/09/adjusting-dollar-figures-for-inflation-with-fred/?utm_source=series_page&utm_medium=related_content&utm_term=related_resources&utm_campaign=fredblog",
+      "note": "",
+      "id": "site-044"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "经济数据",
+      "title": "GDP：实际GDP环比增速",
+      "url": "https://apps.bea.gov/iTable/?reqid=19&step=2&isuri=1&categories=survey&_gl=1*14wadge*_ga*MTkzOTE0MTQyMS4xNzY5MTAxMjY3*_ga_J4698JNNFT*czE3NzI0MDQ4MDYkbzIkZzEkdDE3NzI0MDUxNDUkajQ1JGwwJGgw#eyJhcHBpZCI6MTksInN0ZXBzIjpbMSwyLDNdLCJkYXRhIjpbWyJjYXRlZ29yaWVzIiwiU3VydmV5Il0sWyJOSVBBX1RhYmxlX0xpc3QiLCIzMiJdXX0=",
+      "note": "",
+      "id": "site-045"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "经济数据",
+      "title": "GDP：实际GDP的各细项（柱状图）",
+      "url": "https://sc.macromicro.me/charts/109693/us-contribution-to-real-gdp-growth-by-component-sum-of-contributions",
+      "note": "",
+      "id": "site-046"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "经济数据",
+      "title": "GDP：实际GDP（SA,同比）",
+      "url": "https://sc.macromicro.me/series/4/realgdp-yoy",
+      "note": "",
+      "id": "site-047"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "经济数据",
+      "title": "制造业：ISM 制造业指数",
+      "url": "https://www.macromicro.me/collections/8/us-industry-relative/54/ism",
+      "note": "",
+      "id": "site-048"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "经济数据",
+      "title": "美国家庭债务占GDP比重",
+      "url": "https://fred.stlouisfed.org/series/HDTGPDUSQ163N",
+      "note": "",
+      "id": "site-049"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美债相关",
+      "title": "利率曲线",
+      "url": "https://sc.macromicro.me/dynamic_chart?id=4",
+      "note": "",
+      "id": "site-050"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美债相关",
+      "title": "10年期国债利率",
+      "url": "https://fred.stlouisfed.org/series/DGS10",
+      "note": "",
+      "id": "site-051"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美债相关",
+      "title": "10年期 - 2年期国债：线图",
+      "url": "https://fred.stlouisfed.org/series/T10Y2Y",
+      "note": "",
+      "id": "site-052"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美债相关",
+      "title": "10年期 - 2年期国债：柱状图",
+      "url": "https://sc.macromicro.me/collections/384/spreads/46/bonds-rate",
+      "note": "",
+      "id": "site-053"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美债相关",
+      "title": "10年期美债平衡通胀率 VS 10年期美债收益率",
+      "url": "https://sc.macromicro.me/charts/152690/mei-guo-10-nian-qi-mei-zhai-ping-heng-tong-zhang-lyu-VS-10-nian-qi-mei-zhai-ping-heng-tong-zhang-lyu",
+      "note": "",
+      "id": "site-054"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美债相关",
+      "title": "美国实际利率跟踪",
+      "url": "https://sc.macromicro.me/charts/52370/mei-guo-shi-ji-li-lyu-gen-zong",
+      "note": "",
+      "id": "site-055"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美债相关",
+      "title": "美国国债拍卖情况",
+      "url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
+      "note": "",
+      "id": "site-056"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美债相关",
+      "title": "拍卖结果查询",
+      "url": "https://www.treasurydirect.gov/auctions/announcements-data-results/announcement-results-press-releases/previous-announcements-and-results/",
+      "note": "",
+      "id": "site-057"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美债相关",
+      "title": "美国债务总量",
+      "url": "https://fiscaldata.treasury.gov/americas-finance-guide/national-debt/",
+      "note": "",
+      "id": "site-058"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美债相关",
+      "title": "美国-各部门国债持有金额",
+      "url": "https://sc.macromicro.me/collections/51/us-treasury-bond/121240/us-amount-of-public-debt-held-by-sector",
+      "note": "",
+      "id": "site-059"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美债相关",
+      "title": "全球-主要经济体持有美债金额",
+      "url": "https://sc.macromicro.me/collections/51/us-treasury-bond/81306/top-10-countries-holding-us-debt",
+      "note": "",
+      "id": "site-060"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美债相关",
+      "title": "美国-财政部每月债券发行量",
+      "url": "https://sc.macromicro.me/collections/51/us-treasury-bond/4458/us-treasury-issuance-gross",
+      "note": "",
+      "id": "site-061"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美债相关",
+      "title": "美国-联邦债务总额 VS 黄金",
+      "url": "https://sc.macromicro.me/charts/152161/mei-guo-lian-bang-zhai-wu-zong-e-VS-huang-jin",
+      "note": "",
+      "id": "site-062"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美债相关",
+      "title": "利率与经济增速率差",
+      "url": "https://sc.macromicro.me/charts/126222/us-federal-total-public-debt-of-gdp-vs-treasury-yield-minus-gdp-growth",
+      "note": "",
+      "id": "site-063"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美债相关",
+      "title": "美日十年债利差 vs 日元汇率",
+      "url": "https://sc.macromicro.me/charts/4974/mei-ri-10-nian-zhai-li-cha-ri-yuan",
+      "note": "",
+      "id": "site-064"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美债相关",
+      "title": "美国10年期国债利率 vs 基准利率",
+      "url": "https://sc.macromicro.me/charts/30529/mei-guo-10-nian-guo-zhai-li-lv-vs-mei-guo-ji-zhun-li-lv",
+      "note": "",
+      "id": "site-065"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美债相关",
+      "title": "世界主要经济体十年期国债收益率",
+      "url": "https://sc.macromicro.me/charts/62343/shi-jie-zhu-yao-jing-ji-ti-shi-nian-qi-guo-zhai-shou-yi-lyu",
+      "note": "",
+      "id": "site-066"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美债相关",
+      "title": "债务净利息支出占GDP比重",
+      "url": "https://sc.macromicro.me/series/8089/us-net-interest-outlays-percentage-of-gdp",
+      "note": "",
+      "id": "site-067"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美债相关",
+      "title": "联邦债务总量 + 债务总量除以GDP",
+      "url": "https://sc.macromicro.me/charts/125720/us-federal-total-public-debt",
+      "note": "",
+      "id": "site-068"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美股相关",
+      "title": "远期市盈率：含其他指标",
+      "url": "https://www.gurufocus.com/term/forward-pe-ratio/NDAQ",
+      "note": "彭博终端的远期市盈率更准，但是绝大部分人用不了，所以这两个网站相对更好",
+      "id": "site-069"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美股相关",
+      "title": "远期市盈率：含其他指标",
+      "url": "https://www.yardeni.com/charts/search?q=forward+pe&categories=US+Stock+Market&subcategories=Stock+Market+Forward+Metrics",
+      "note": "彭博终端的远期市盈率更准，但是绝大部分人用不了，所以这两个网站相对更好",
+      "id": "site-070"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美股相关",
+      "title": "远期市盈率：含其他指标",
+      "url": "https://www.yardeni.com/charts/global-index-briefings/msci-global-comparisons/forward-p-es",
+      "note": "",
+      "id": "site-071"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美股相关",
+      "title": "美国上市企业现金流量表",
+      "url": "https://www.moomoo.com/hans/stock/MSFT-US/financials-cash-flow?from=futunn",
+      "note": "以微软为例",
+      "id": "site-072"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美股相关",
+      "title": "各类估值模型和衰退模型",
+      "url": "https://www.currentmarketvaluation.com/models/price-earnings.php",
+      "note": "",
+      "id": "site-073"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美股相关",
+      "title": "企业债利率与SP500收益",
+      "url": "https://sc.macromicro.me/collections/22507/li-lyu_418919/108312/qi-ye-bu-men-xin-dai-kuan-song-du-qi-ye-zhai-li-lyu-yu-SP500-shou-yi",
+      "note": "",
+      "id": "site-074"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美股相关",
+      "title": "严重拖欠款项比例",
+      "url": "https://sc.macromicro.me/collections/9/us-market-relative/82192/us-severe-delinduency-rate",
+      "note": "",
+      "id": "site-075"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美股相关",
+      "title": "商银贷款拖欠率",
+      "url": "https://sc.macromicro.me/charts/168/us-delinquency-rate",
+      "note": "",
+      "id": "site-076"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美元汇率相关",
+      "title": "外汇稳定基金ESF",
+      "url": "https://home.treasury.gov/policy-issues/international/exchange-stabilization-fund/esf-reports",
+      "note": "",
+      "id": "site-077"
+    },
+    {
+      "sheet": "美国数据",
+      "group": "美元汇率相关",
+      "title": "美元指数：美元指数 vs 油价",
+      "url": "https://sc.macromicro.me/charts/185/oil-usd",
+      "note": "",
+      "id": "site-078"
+    },
+    {
+      "sheet": "房地产相关",
+      "group": "迪拜",
+      "title": "迪拜房产信息",
+      "url": "https://dxbinteract.com/",
+      "note": "输入城市名称",
+      "id": "site-079"
+    },
+    {
+      "sheet": "房地产相关",
+      "group": "美国",
+      "title": "新屋：新屋销售",
+      "url": "https://sc.macromicro.me/collections/7/us-housing-relative/34/new-house-price",
+      "note": "",
+      "id": "site-080"
+    },
+    {
+      "sheet": "房地产相关",
+      "group": "美国",
+      "title": "新屋：新屋库存",
+      "url": "https://sc.macromicro.me/charts/72187/us-new-home-for-sale",
+      "note": "",
+      "id": "site-081"
+    },
+    {
+      "sheet": "房地产相关",
+      "group": "美国",
+      "title": "新屋：新屋开工 vs 营建许可",
+      "url": "https://sc.macromicro.me/charts/30/housing-start",
+      "note": "",
+      "id": "site-082"
+    },
+    {
+      "sheet": "房地产相关",
+      "group": "美国",
+      "title": "二手房：美国现房销售",
+      "url": "https://sc.macromicro.me/collections/7/us-housing-relative/31/existing-home-price",
+      "note": "",
+      "id": "site-083"
+    },
+    {
+      "sheet": "房地产相关",
+      "group": "美国",
+      "title": "信贷：美国住房信贷",
+      "url": "https://fred.stlouisfed.org/series/HMLBSHNO#",
+      "note": "在设置里面调整成百分比",
+      "id": "site-084"
+    },
+    {
+      "sheet": "石油相关",
+      "group": "美国",
+      "title": "EIA 美国能源部：全球石油市场的预估",
+      "url": "https://www.eia.gov/outlooks/steo/report/global_oil.php",
+      "note": "通过下拉菜单找不同的产品",
+      "id": "site-085"
+    },
+    {
+      "sheet": "石油相关",
+      "group": "美国",
+      "title": "EIA 美国能源部：汽油、柴油、航空燃油、天然气、煤炭等产品的预估",
+      "url": "https://www.eia.gov/outlooks/steo/report/global_oil.php",
+      "note": "通过下拉菜单找不同的产品",
+      "id": "site-086"
+    },
+    {
+      "sheet": "石油相关",
+      "group": "美国",
+      "title": "美国原油库存（不含战略储备）",
+      "url": "https://sc.macromicro.me/collections/19/mm-oil-price/178/us-oil-inventory",
+      "note": "",
+      "id": "site-087"
+    },
+    {
+      "sheet": "石油相关",
+      "group": "美国",
+      "title": "美国-战略石油储备[SPR]",
+      "url": "https://sc.macromicro.me/collections/19/mm-oil-price/41674/us-strategic-petroleum-reserve",
+      "note": "",
+      "id": "site-088"
+    },
+    {
+      "sheet": "石油相关",
+      "group": "美国",
+      "title": "全球-显性石油库存变动",
+      "url": "https://sc.macromicro.me/collections/19/mm-oil-price/107158/world-observed-change-in-crude-oil-inventories",
+      "note": "",
+      "id": "site-089"
+    },
+    {
+      "sheet": "石油相关",
+      "group": "美国",
+      "title": "美国-原油库存 vs.炼油厂产能利用率",
+      "url": "https://sc.macromicro.me/collections/19/mm-oil-price/2269/crude-oil-stock-vs-refinery-rate",
+      "note": "",
+      "id": "site-090"
+    },
+    {
+      "sheet": "石油相关",
+      "group": "美国",
+      "title": "美国-汽油库存 vs.炼油厂产能利用率",
+      "url": "https://sc.macromicro.me/collections/19/mm-oil-price/1280/gasolin-inventory-refinery-utilization-rate",
+      "note": "",
+      "id": "site-091"
+    },
+    {
+      "sheet": "石油相关",
+      "group": "美国",
+      "title": "全球-Vortexa原油浮动仓储",
+      "url": "https://sc.macromicro.me/collections/19/mm-oil-price/44710/vortexa-global-crude-oil-floating-storage",
+      "note": "大概可以理解为影子油轮",
+      "id": "site-092"
+    },
+    {
+      "sheet": "石油相关",
+      "group": "美国",
+      "title": "美国-原油库存(库欣区)",
+      "url": "https://sc.macromicro.me/collections/19/mm-oil-price/1051/cushing-crude-oil-inventory",
+      "note": "",
+      "id": "site-093"
+    },
+    {
+      "sheet": "石油相关",
+      "group": "美国",
+      "title": "美国-原油裂解价差 vs.油价",
+      "url": "https://sc.macromicro.me/collections/19/mm-oil-price/4376/crude-oil-cracking-spread-vs-wti",
+      "note": "",
+      "id": "site-094"
+    },
+    {
+      "sheet": "石油相关",
+      "group": "美国",
+      "title": "全球-布兰特与西德州原油价差",
+      "url": "https://sc.macromicro.me/collections/27425/oil-spread/1024/brent-wti-price-spread",
+      "note": "",
+      "id": "site-095"
+    },
+    {
+      "sheet": "石油相关",
+      "group": "国际组织",
+      "title": "国际能源署 - 产量与需求预测",
+      "url": "https://www.iea.org/reports/oil-market-report-june-2026#previous-editions",
+      "note": "",
+      "id": "site-096"
+    },
+    {
+      "sheet": "粮食相关",
+      "group": "国际组织",
+      "title": "联合国粮农组织：粮食形势首页",
+      "url": "https://www.fao.org/worldfoodsituation/en",
+      "note": "",
+      "id": "site-097"
+    },
+    {
+      "sheet": "粮食相关",
+      "group": "国际组织",
+      "title": "联合国粮农组织：谷物供需简报",
+      "url": "https://www.fao.org/worldfoodsituation/csdb/en",
+      "note": "网页下边有一个下载数据的按钮",
+      "id": "site-098"
+    },
+    {
+      "sheet": "粮食相关",
+      "group": "国际组织",
+      "title": "联合国粮农组织：食品价格指数",
+      "url": "https://www.fao.org/worldfoodsituation/foodpricesindex/en",
+      "note": "网页下边有一个下载数据的按钮",
+      "id": "site-099"
+    },
+    {
+      "sheet": "粮食相关",
+      "group": "国际组织",
+      "title": "世界主要粮食出口国",
+      "url": "https://wits.worldbank.org/CountryProfile/en/Country/WLD/Year/2022/TradeFlow/Export/Partner/by-country/Product/16-24_FoodProd",
+      "note": "",
+      "id": "site-100"
+    },
+    {
+      "sheet": "粮食相关",
+      "group": "美国数据",
+      "title": "美国农业部：官网",
+      "url": "https://www.nass.usda.gov/index.php",
+      "note": "",
+      "id": "site-101"
+    },
+    {
+      "sheet": "粮食相关",
+      "group": "美国数据",
+      "title": "美国农业部：种植面积报告",
+      "url": "https://esmis.nal.usda.gov/publication/acreage",
+      "note": "",
+      "id": "site-102"
+    },
+    {
+      "sheet": "中国数据",
+      "group": "",
+      "title": "关税法正式实施",
+      "url": "https://www.gov.cn/yaowen/liebiao/202404/content_6947671.htm",
+      "note": "",
+      "id": "site-103"
+    },
+    {
+      "sheet": "中国数据",
+      "group": "",
+      "title": "中国人民银行资产负债表",
+      "url": "http://www.pbc.gov.cn/diaochatongjisi/resource/cms/2024/09/2024091416014144429.htm",
+      "note": "",
+      "id": "site-104"
+    },
+    {
+      "sheet": "中国数据",
+      "group": "",
+      "title": "人民币汇率指数",
+      "url": "https://iftp.chinamoney.com.cn/chinese/bkrmbidx/",
+      "note": "",
+      "id": "site-105"
+    },
+    {
+      "sheet": "中国数据",
+      "group": "",
+      "title": "中美十年国债利差与沪深300指数",
+      "url": "https://sc.macromicro.me/charts/19747/zhong-mei-shi-nian-guo-zhai-li-cha-yu-hu-shen-300-zhi-shu",
+      "note": "",
+      "id": "site-106"
+    },
+    {
+      "sheet": "中国数据",
+      "group": "",
+      "title": "中国-CPIvs.PPI",
+      "url": "https://sc.macromicro.me/collections/24/cn-price-relative/38939/china-cpi-vs-ppi",
+      "note": "",
+      "id": "site-107"
+    },
+    {
+      "sheet": "中国数据",
+      "group": "",
+      "title": "中国-M1减M2 vs.沪深300",
+      "url": "https://sc.macromicro.me/charts/260/cn-china-m1-m2",
+      "note": "",
+      "id": "site-108"
+    },
+    {
+      "sheet": "中国数据",
+      "group": "",
+      "title": "数据汇总网站",
+      "url": "http://value500.com/10Bond.html",
+      "note": "",
+      "id": "site-109"
+    },
+    {
+      "sheet": "中国数据",
+      "group": "",
+      "title": "中国-社会融资增量细项",
+      "url": "https://sc.macromicro.me/collections/31/cn-finance-relative/41098/cn-total-social-financing-subindices",
+      "note": "",
+      "id": "site-110"
+    },
+    {
+      "sheet": "中国数据",
+      "group": "",
+      "title": "中国-彭博信贷脉冲指数",
+      "url": "https://sc.macromicro.me/charts/35559/china-credit-impulse-index",
+      "note": "",
+      "id": "site-111"
+    },
+    {
+      "sheet": "未分类",
+      "group": "",
+      "title": "LME铜现货 VS WTI原油",
+      "url": "https://sc.macromicro.me/charts/148975/LME-tong-xian-huo-VS-WTI-yuan-you",
+      "note": "",
+      "id": "site-112"
+    },
+    {
+      "sheet": "未分类",
+      "group": "",
+      "title": "全球-三大交易所铜库存量(LME、SHFE、COMEX加总)",
+      "url": "https://sc.macromicro.me/collections/68/copper-relative/112858/world-copper-inventories-of-the-three-major-exchanges-lme-shfe-comex-combined",
+      "note": "",
+      "id": "site-113"
+    },
+    {
+      "sheet": "未分类",
+      "group": "",
+      "title": "LBMA：金银持有量",
+      "url": "https://www.lbma.org.uk/prices-and-data/london-vault-data",
+      "note": "",
+      "id": "site-114"
+    },
+    {
+      "sheet": "未分类",
+      "group": "",
+      "title": "日本-中性利率vs.实际利率",
+      "url": "https://sc.macromicro.me/collections/59/jp-finance-relative/141702/japan-neutral-interest-rate-vs-real-interest-rate",
+      "note": "",
+      "id": "site-115"
+    },
+    {
+      "sheet": "未分类",
+      "group": "",
+      "title": "欧洲贸易数据",
+      "url": "https://ec.europa.eu/eurostat/en/web/main/news/euro-indicators?p_p_id=estatsearchportlet_WAR_estatsearchportlet_INSTANCE_OaTpFrwlabNK&p_p_lifecycle=1&p_p_state=normal&p_p_mode=view&_estatsearchportlet_WAR_estatsearchportlet_INSTANCE_OaTpFrwlabNK_action=search&_estatsearchportlet_WAR_estatsearchportlet_INSTANCE_OaTpFrwlabNK_pageSize=11&_estatsearchportlet_WAR_estatsearchportlet_INSTANCE_OaTpFrwlabNK_sort=lastUpdateDate&_estatsearchportlet_WAR_estatsearchportlet_INSTANCE_OaTpFrwlabNK_collection=CAT_PREREL&p_auth=JnrCKpde&_estatsearchportlet_WAR_estatsearchportlet_INSTANCE_OaTpFrwlabNK_theme=PER_EXTTRA",
+      "note": "",
+      "id": "site-116"
+    },
+    {
+      "sheet": "未分类",
+      "group": "",
+      "title": "各国失业率对比",
+      "url": "https://sc.macromicro.me/charts/10832/ge-guo-shi-ye-lv-dui-bi",
+      "note": "",
+      "id": "site-117"
+    },
+    {
+      "sheet": "未分类",
+      "group": "",
+      "title": "欧元区-失业率",
+      "url": "https://sc.macromicro.me/charts/540/eu-unemployment-rate-eurozone-de-uk-fr",
+      "note": "",
+      "id": "site-118"
+    }
+  ]
+}

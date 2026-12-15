@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aequorlimus</title>
-<meta name="description" content="Aequorlimus — 一个还在搭建中的个人站点。">
+<meta name="description" content="Aequorlimus — 个人知识库：资料、数据源、方法与查询记录。">
 <meta name="theme-color" content="#E9EEEB">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E2624'/%3E%3Cpath d='M5 19c4-4 7-4 11 0s7 4 11 0' fill='none' stroke='%23E9EEEB' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -31,6 +31,9 @@ a{color:inherit}
   padding:8px 12px;border-radius:4px;text-decoration:none}
 .wrap{width:100%;max-width:1120px;margin:0 auto;flex:1;display:flex;flex-direction:column}
 .bar{display:flex;justify-content:space-between;gap:16px;font-size:12.5px;color:var(--soft)}
+.bar-nav{display:flex;align-items:center;gap:16px}
+.bar-nav a{text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:2px}
+.bar-nav a:hover,.bar-nav a:focus-visible{color:var(--accent);border-color:var(--accent)}
 h1{
   margin:clamp(40px,11vh,132px) 0 0;
   font-family:"Helvetica Neue",Helvetica,"Segoe UI",Arial,sans-serif;
@@ -66,11 +69,17 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
 <body>
 <a class="skip" href="#main">跳到主要内容</a>
 <div class="wrap">
-  <header class="bar"><span>aequorlimus.top</span><span>2026.12</span></header>
+  <header class="bar">
+    <span>aequorlimus.top</span>
+    <nav class="bar-nav" aria-label="站点导航">
+      <a href="/kb/">知识库</a>
+      <span>2026.12</span>
+    </nav>
+  </header>
   <main id="main">
     <h1>Aequorlimus</h1>
-    <p class="lede">一个还没想好放什么的地方。
-      <small>站点先搭起来了，内容慢慢填。</small>
+    <p class="lede">个人知识库。资料、数据源、查询方法与图表做法，都收在这里。
+      <small>内容还在长，索引已经能用。</small>
     </p>
     <svg class="tide" viewBox="0 0 1200 22" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <path d="M0 14 C 90 4, 170 4, 260 13 S 430 22, 520 13 S 690 4, 780 13 S 950 22, 1040 13 S 1160 6, 1200 11" pathLength="1"/>
@@ -80,11 +89,13 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
       <tbody>
         <tr><td>2026.12</td><td>注册域名 aequorlimus.top</td></tr>
         <tr><td>2026.12</td><td>页面在 GitHub Pages 上线</td></tr>
+        <tr><td>2026.12</td><td>知识库上线，<a href="/kb/">进入索引</a></td></tr>
         <tr><td>待定</td><td class="due">备案通过，搬回自己的服务器</td></tr>
       </tbody>
     </table>
   </main>
   <footer>
+    <a href="/kb/">知识库</a>
     <a href="https://github.com/Jettisons/aequorlimus">源码</a>
     <a href="http://118.196.82.56">备用入口</a>
   </footer>

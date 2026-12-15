@@ -1,0 +1,37 @@
+{
+  "updated": "2026-12-15",
+  "articles": [
+    {
+      "id": "silver-lease-rates",
+      "file": "silver-lease-rates.html",
+      "title": "伦敦白银租赁利率：数据来源与近一个月变化",
+      "category": "金融数据",
+      "tags": ["白银", "租赁利率", "伦敦", "COMEX", "数据源"],
+      "summary": "伦敦白银租赁利率没有免费的逐日数据；用 COMEX 推算值观察方向，并记录公开的伦敦报价与近一个月数据。",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "important-websites",
+      "file": "important-websites.html",
+      "title": "重要网站 V1.2",
+      "category": "网站索引",
+      "tags": ["重要网站", "数据源", "宏观", "FRED", "MacroMicro"],
+      "summary": "《重要网站 V1.2.xlsx》整理：118 个常用数据网站，按主题分类，保留原表备注。",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "hs300-vs-2ndbond",
+      "file": "hs300-vs-2ndbond.html",
+      "title": "指数对比图怎么构建：沪深300全收益 vs 二级债基",
+      "category": "图表方法",
+      "tags": ["ECharts", "数据可视化", "沪深300", "二级债基", "图表方法"],
+      "summary": "把两条长期指数归一化到 1000，用 ECharts 做双线图、缩放、交叉标记和统计；附可运行示例。",
+      "date": "2026-12-15"
+    }
+  ],
+  "website_source": {
+    "file": "data/websites.json",
+    "label": "重要网站 V1.2",
+    "article": "important-websites.html"
+  }
+}

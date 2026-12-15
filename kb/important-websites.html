@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>重要网站 V1.2</title>
+<meta name="description" content="重要网站 V1.2：118 个宏观、市场与行业数据源，按主题分类。">
+<meta name="theme-color" content="#E9EEEB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E2624'/%3E%3Cpath d='M5 19c4-4 7-4 11 0s7 4 11 0' fill='none' stroke='%23E9EEEB' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/kb.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/">Aequorlimus</a>
+    <nav aria-label="站点导航">
+      <a href="/">首页</a>
+      <a href="/kb/" aria-current="page">知识库</a>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="kb-article">
+      <a class="back" href="/kb/">返回知识库</a>
+      <h1>重要网站 V1.2</h1>
+      <p class="lede">一份个人整理的数据源清单：宏观、市场、能源、粮食、房地产与中国数据，共 118 条带链接的记录。</p>
+      <p class="meta"><span>2026-12-15</span><span>网站索引</span><span>来源：重要网站 V1.2.xlsx</span></p>
+
+      <p>原表按 6 个工作表组织：美国数据、房地产相关、石油相关、粮食相关、中国数据、未分类。每条记录保留了标题、链接、子类与原表备注。全部 118 条已进入知识索引，可以直接搜标题、备注、子类与网址。</p>
+      <p>可以直接<a href="/kb/?kind=website">在知识索引中查看全部 118 个网站</a>，也可以<a href="sources/important-websites-v1.2.xlsx" download>下载原始 Excel（V1.2）</a>。</p>
+
+      <h2>分类概览</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>分类</th><th>数量</th><th>子类</th></tr></thead>
+          <tbody>
+            <tr><td><a href="/kb/?kind=website&amp;category=美国数据">美国数据</a></td><td>78</td><td>流动性 5、美联储 13、美国财政部 6、经济数据 25、美债相关 19、美股相关 8、美元汇率相关 2</td></tr>
+            <tr><td><a href="/kb/?kind=website&amp;category=房地产相关">房地产相关</a></td><td>6</td><td>迪拜 1、美国 5</td></tr>
+            <tr><td><a href="/kb/?kind=website&amp;category=石油相关">石油相关</a></td><td>12</td><td>美国 11、国际组织 1</td></tr>
+            <tr><td><a href="/kb/?kind=website&amp;category=粮食相关">粮食相关</a></td><td>6</td><td>国际组织 4、美国数据 2</td></tr>
+            <tr><td><a href="/kb/?kind=website&amp;category=中国数据">中国数据</a></td><td>9</td><td>全部归在中国数据</td></tr>
+            <tr><td><a href="/kb/?kind=website&amp;category=未分类">未分类</a></td><td>7</td><td>铜、LBMA 库存、日本、欧洲等</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>怎么用</h2>
+      <ul>
+        <li>在 <a href="/kb/">知识索引</a> 里搜关键词（例如 FRED、CPI、LBMA、石油），结果会同时覆盖知识文章与网站条目。</li>
+        <li>也可以切到「网站」类型，再按分类标签过滤。</li>
+        <li>原表的备注保留在每条记录的摘要里；个别网址很长，直接点标题打开。</li>
+      </ul>
+
+      <h2>维护</h2>
+      <p>这份清单的解析与索引构建是可重复的：原始 Excel 放在 <code>sources/important-websites-v1.2.xlsx</code>，<code>import_websites.py</code> 负责把 Excel 转成 <code>data/websites.json</code>，<code>build_index.py</code> 再生成检索索引。更新 Excel 后依次重跑这两个脚本即可。</p>
+      <ul class="tag-list"><li>数据源</li><li>宏观</li><li>FRED</li><li>MacroMicro</li><li>网站清单</li></ul>
+    </article>
+  </main>
+  <footer class="kb-footer">
+    <a href="/kb/">知识库</a>
+    <a href="/">首页</a>
+    <a href="https://github.com/Jettisons/aequorlimus">源码</a>
+  </footer>
+</div>
+</body>
+</html>
