@@ -7,7 +7,7 @@
 | 文件 | 作用 |
 |---|---|
 | `index.html` | 知识库首页：搜索、类型/分类筛选、全部条目列表 |
-| `silver-lease-rates.html` | 伦敦白银租赁利率：数据来源、近一月 COMEX 推算值、伦敦公开报价 |
+| `silver-lease-rates.html` | 伦敦白银租赁利率：数据来源、近一个月 COMEX 推算值、伦敦公开报价 |
 | `important-websites.html` | 《重要网站 V1.2.xlsx》说明、分类概览、原始表格下载 |
 | `hs300-vs-2ndbond.html` | 沪深300全收益 vs 二级债基：ECharts 图表构建方法 + 可运行 demo |
 
@@ -16,7 +16,7 @@
 - `data/kb-index.json`：**生成的**检索索引，前端 `assets/kb.js` 读取它。不要手改。
 - `data/websites.json`：从《重要网站 V1.2.xlsx》解析出的 118 条网站记录。
 - `data/hs300-vs-2ndbond.json`：图表 demo 用的数据快照，来自参考仓库（截至 2026-12-11）。
-- `data/silver-lease-rates-2026-11-16_2026-12-11.csv`：白银租赁利率近一月逐日推算值。
+- `data/silver-lease-rates-2026-11-16_2026-12-11.csv`：白银租赁利率近一个月逐日推算值。
 - `assets/silver-lease-rates-last-month.png`：白银租赁利率图表。
 - `sources/important-websites-v1.2.xlsx`：原始 Excel 副本。
 - `manifest.json`：文章清单（标题、分类、标签、摘要、日期）。
