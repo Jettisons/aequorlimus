@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今天吃什么 · Aequorlimus</title>
+<meta name="description" content="按 1–4 人随机配一桌家常套餐：主食、热菜、汤羹与甜品，附成品图、备料和简明做法。">
+<meta name="theme-color" content="#E9EEEB">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Aequorlimus">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E2624'/%3E%3Cpath d='M5 19c4-4 7-4 11 0s7 4 11 0' fill='none' stroke='%23E9EEEB' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/food.css?v=3">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/">Aequorlimus</a>
+    <nav aria-label="站点导航">
+      <a href="/">首页</a>
+      <a href="/kb/">知识库</a>
+      <a href="/food/" aria-current="page">美食</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <h1 id="page-title">今天吃什么</h1>
+      <p class="lede">选好人数，随机配一桌。从 <span id="recipe-total">26</span> 道家常菜里搭好主食、热菜和汤羹。</p>
+    </section>
+
+    <div class="meal-controls" id="meal-controls">
+      <div class="people-control">
+        <span class="control-label" id="people-label">几人吃</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="people-label">
+          <label>
+            <input type="radio" name="people" value="1">
+            <span>1 人</span>
+          </label>
+          <label>
+            <input type="radio" name="people" value="2" checked>
+            <span>2 人</span>
+          </label>
+          <label>
+            <input type="radio" name="people" value="3">
+            <span>3 人</span>
+          </label>
+          <label>
+            <input type="radio" name="people" value="4">
+            <span>4 人</span>
+          </label>
+        </div>
+      </div>
+      <button class="shuffle-btn" id="shuffle-top" type="button" aria-keyshortcuts="r">
+        <svg class="shuffle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 11a8.1 8.1 0 0 0-14.9-3M4 4v4h4M4 13a8.1 8.1 0 0 0 14.9 3M20 20v-4h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>换一桌</span>
+        <kbd>R</kbd>
+      </button>
+    </div>
+
+    <section class="meal" id="meal" aria-labelledby="meal-title" hidden>
+      <header class="meal-head" id="meal-head">
+        <div class="meal-head-copy">
+          <p class="meal-kicker" id="meal-kicker"></p>
+          <h2 id="meal-title"></h2>
+          <p class="meal-note" id="meal-note"></p>
+        </div>
+        <nav class="meal-jumps" id="meal-jumps" aria-label="本桌菜谱"></nav>
+      </header>
+      <div class="meal-list" id="meal-list"></div>
+      <div class="meal-actions" id="meal-actions">
+        <button class="shuffle-btn shuffle-btn--ghost" id="shuffle-bottom" type="button" aria-keyshortcuts="r">
+          <svg class="shuffle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20 11a8.1 8.1 0 0 0-14.9-3M4 4v4h4M4 13a8.1 8.1 0 0 0 14.9 3M20 20v-4h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>再换一桌</span>
+        </button>
+        <p class="shortcut-note">也可以按 <kbd>R</kbd> 键</p>
+      </div>
+    </section>
+
+    <p class="status" id="status" hidden></p>
+    <p class="sr-only" id="announcer" aria-live="polite"></p>
+    <noscript><p class="status">这个页面需要启用 JavaScript 才能随机配餐。</p></noscript>
+  </main>
+
+  <footer class="kb-footer">
+    <a href="/kb/">知识库</a>
+    <a href="/">首页</a>
+    <a href="https://github.com/Anduin2017/HowToCook" target="_blank" rel="noopener">菜谱数据：HowToCook</a>
+    <a href="https://github.com/Jettisons/aequorlimus">源码</a>
+    <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2026093416号-1</a>
+  </footer>
+</div>
+
+<template id="dish-template">
+  <section class="meal-dish">
+    <div class="dish-photo-col">
+      <figure class="photo-figure">
+        <div class="photo-wrap">
+          <img class="dish-image" alt="" width="1100" height="825" decoding="async" loading="lazy">
+        </div>
+        <figcaption class="photo-caption">
+          <span class="dish-number"></span>
+          <a class="source-link" target="_blank" rel="noopener">原始菜谱 <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="dish-main">
+      <header class="dish-header">
+        <p class="dish-kicker">
+          <span class="dish-category"></span>
+          <span class="dot" aria-hidden="true">·</span>
+          <span class="dish-tags"></span>
+        </p>
+        <h3 class="dish-name"></h3>
+        <p class="dish-summary"></p>
+      </header>
+      <dl class="facts" aria-label="菜谱信息">
+        <div>
+          <dt>用时</dt>
+          <dd class="dish-time"></dd>
+        </div>
+        <div>
+          <dt>难度</dt>
+          <dd class="dish-difficulty"></dd>
+        </div>
+        <div>
+          <dt>本桌份量</dt>
+          <dd class="dish-servings"></dd>
+        </div>
+      </dl>
+      <section class="block ingredients-block">
+        <div class="block-heading">
+          <h4>备料</h4>
+          <span class="block-hint ingredient-count"></span>
+        </div>
+        <ul class="ingredients"></ul>
+      </section>
+      <section class="block steps-block">
+        <div class="block-heading">
+          <h4>做法</h4>
+          <span class="block-hint step-count"></span>
+        </div>
+        <ol class="steps"></ol>
+      </section>
+      <p class="tip">
+        <span class="tip-label">小贴士</span>
+        <span class="tip-text"></span>
+      </p>
+    </div>
+  </section>
+</template>
+
+<script src="data/foods.js?v=3" defer></script>
+<script src="assets/food.js?v=3" defer></script>
+<script src="/pwa.js" defer></script>
+</body>
+</html>
