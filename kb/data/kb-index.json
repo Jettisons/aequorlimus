@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-15",
-  "total": 121,
+  "generated_at": "2026-12-27",
+  "total": 123,
   "items": [
     {
       "id": "silver-lease-rates",
@@ -52,6 +52,41 @@
       "summary": "把两条长期指数归一化到 1000，用 ECharts 做双线图、缩放、交叉标记和统计；附可运行示例。",
       "date": "2026-12-15",
       "text": "返回知识库 指数对比图怎么构建： 沪深300 全收益 vs 二级债基 把两条长期指数归一化到 1000，用 ECharts 画双线图，支持滚轮缩放、区间切换、交叉点和口径切换。 2026-12-15 图表方法 参考：hs300-vs-2ndbond 这个图回答一个很朴素的问题： 2004 年底各投 1 份，沪深300全收益和二级债基谁走得更强？ 两条线放在一起比较，关键是看沪深300全收益什么时候跌破二级债基；图上的红圈标出的就是这些时点。 全部 10年 5年 3年 1年 口径：标定 Wind 正在加载… 数据从哪里来 沪深300全收益 ：中证指数官网的 H00300，日频。 二级债基 ：用天天基金公开净值重建的替代指数，不等同于 Wind 官方序列；等权、分红再投资。 标定 ：按 Wind 885007 在 2026-10-16 的 5163.65 点校准，得到 bond_cal ； bond_core 是原始重建口径。 更新 ：参考仓库用 GitHub Actions 每个工作日 21:30 / 23:30 抓数据，有变化才提交 data.json ，GitHub Pages 随即重新发布。 先固定口径，再画线： meta 里记录锚定日期、基金样本数、基金数量、最后日期和重建耗时；页面把口径写在副标题和提示框里，避免读者误以为这是官方指数。 数据文件长什么样 { \"dates\": [\"2004-12-31\", \"2005-01-04\", \"...\"], \"hs300\": [1000.0, 982.79, \"...\"], \"bond_cal\": [1000.0, 995.59, \"...\"], \"bond_core\": [1000.0, 997.12, \"...\"], \"crossings\": [ { \"date\": \"2005-03-15\", \"hs300\": 1013.52, \"bond\": 1027.41, \"depth\": -1.36, \"start\": \"2005-02-04\", \"end\": \"2005-03-15\" } ], \"meta\": { \"hs300_last\": \"2026-12-11\", \"anchor_date\": \"2026-10-16\", \"anchor_value\": 5163.65, \"n_funds_core\": 873, \"n_funds_broad\": 2001 } } 数组按日期对齐，四个数组长度相同；起点是 2004-12-31，基准为 1000。完整文件： hs300-vs-2ndbond.json 。 计算和标记 归一化 ： pct(v) = (v / 1000 - 1) × 100 ，两条线都用同一个基准。 差额与比值 ： gap = bondPct − hsPct ， ratio = bond / hs300 ；提示框里同时显示。 年化 ： CAGR = (last / 1000) 365.25 / days − 1 。 交叉点 ：比较两条线，找出沪深300全收益跌破二级债基的时段，记录 date 、 depth （最深相对跌幅）、 start 和 end ；页面用红色空心圆标注。参考数据里共有 4 次。 ECharts 的关键配置 x 轴 ： type: \"category\" ， boundaryGap: false ；标签只显示 1 月的年份，避免 5000 多个日期的标签重叠。 y 轴 ：数值轴，标签带 % 。 两条线 ： type: \"line\" 、 showSymbol: false 、 sampling: \"lttb\" （数据多时抽稀保形）。 缩放 ： dataZoom 一个 inside （滚轮/拖动）+ 一个 slider ；顶部按钮用 startValue 计算起点；双击恢复全部。 标记 ： markPoint 使用 coord: [index, pct(hs300[index])] 画圆，标签是月份。 提示框 ： trigger: \"axis\" ，显示两条线的点位、涨跌幅、比值与差额。 静态部署 ： window.STATIC_MODE = true 时加载 data.json ；本地/API 模式可以换成 /api/data ，再配合轮询或手动刷新。 const pct = v => (v / 1000 - 1) * 100; const option = { tooltip: { trigger: 'axis' }, legend: { top: 0 }, xAxis: { type: 'category', data: data.dates, boundaryGap: false, axisLabel: { formatter: v => v.slice(5, 7) === '01' ? v.slice(0, 4) : '' } }, yAxis: { type: 'value', axisLabel: { formatter: '{value}%' } }, dataZoom: [{ type: 'inside' }, { type: 'slider' }], series: [ { name: '沪深300全收益', type: 'line', data: hs.map(pct), showSymbol: false, sampling: 'lttb' }, { name: '二级债基', type: 'line', data: bond.map(pct), showSymbol: false, sampling: 'lttb' } ] }; echarts.init(el).setOption(option); 复用这份方法时注意 先定口径：是价格指数还是全收益、是否含分红、用什么频率。全收益指数和价格指数不能直接比较。 把两条线对齐到共同基期，并保留 meta 里的来源和锚定日期。 数据点很多时，用 lttb 抽稀和 dataZoom ，否则浏览器渲染会很慢。 图上的标注（比如跌破点）要能回到数据里的 crossings ，不用手画。 静态站可以把数据写成 JSON；如果要每日更新，用脚本或 GitHub Actions 在固定时间重建并提交。 注明“重建/校准”口径，尤其是用基金净值合成指数时，别让它看起来像官方指数。 参考 原页面：沪深300全收益 vs 二级债基指数 原仓库与 README（数据更新、口径说明） 本页的交互示例使用原站点的数据快照（截至 2026-12-11），仅用于演示构建方法；ECharts 为 Apache-2.0 开源库，随本页面本地提供。 ECharts 数据可视化 沪深300 二级债基 图表方法"
+    },
+    {
+      "id": "opennana-prompt-gallery",
+      "kind": "article",
+      "title": "OpenNana 提示词图库：AI 图片/视频提示词收藏",
+      "url": "opennana-prompt-gallery.html",
+      "category": "AI 工具",
+      "tags": [
+        "OpenNana",
+        "提示词",
+        "Prompt",
+        "Nano Banana",
+        "Seedance",
+        "AI 图库"
+      ],
+      "summary": "OpenNana 提示词图库使用笔记：约 2.65 万条 AI 图片/视频提示词案例，按类型、模型（Nano Banana Pro/2、ChatGPT、Grok、Seedance 2.0）与免费/付费筛选。",
+      "date": "2026-12-27",
+      "text": "返回知识库 OpenNana 提示词图库：AI 图片/视频提示词收藏 一个按模型和媒介分类的 AI 提示词案例瀑布流：约 2.65 万条图片/视频 prompt，适合用来找构图、光线、风格和文字排版的参考。 2026-12-27 AI 工具 来源：opennana.com 收藏地址： https://opennana.com/awesome-prompt-gallery 。页面标题为 OpenNana 提示词图库，定位是「浏览 AI 图片提示词案例，快速复制 prompt，探索大香蕉提示词灵感」；截至 2026-12-27 首页显示共 26,564 条提示词，仍在增长。 能查什么 媒介类型 ：AI 生图 / AI 生视频（顶部可切换「图片」「视频」）。 模型筛选 ：图片模型 Nano Banana Pro、Nano Banana 2、ChatGPT（标注热门）、Grok；视频模型 Seedance 2.0。 访问类型 ：全部 / 免费提示词 / 付费提示词。 搜索 ：按标题和主题词搜；卡片标题多是中文场景描述（如韩漫风时装海报、圣诞奇遇、室内人像、电影剧照、美食海报等）。 卡片内容 ：预览图 + 中文标题 + 模型标签 + 付费标记；点卡片查看提示词详情。 怎么用 先选类型（图片/视频）和模型，再用搜索框缩小主题范围。 看案例时重点记它的 提示词结构 ：主体与服饰、镜头/视角、光线、材质、风格、画幅与负面词。 登录后可收藏、使用提示词并解锁全部功能（未登录时部分提示词会提示「登录即可查看全部提示词，支持收藏和使用」）；付费提示词需要按站点规则获取。 把可复用的结构整理进自己的提示词库或本项目工作流，而不是只抄单个词。 注意 第三方聚合站，页面带赞助/代充链接和广告位，属于正常商业模式，按需忽略即可。 付费提示词、积分与登录规则由站点决定，可能变化；重要提示词建议截图/摘录保存。 案例图片版权归原作者，商用前另行确认授权；不宜把他人整段提示词原样商用。 站点图片走 img.opennana.com 图床，离线不可用；请保留本页链接作为索引。 相关入口 只看 AI 生图 只看 AI 生视频 登录 OpenNana OpenNana 提示词 Prompt Nano Banana Seedance AI 图库"
+    },
+    {
+      "id": "open-source-animated-icons",
+      "kind": "article",
+      "title": "8 个高颜值开源动态图标库",
+      "url": "open-source-animated-icons.html",
+      "category": "前端资源",
+      "tags": [
+        "开源",
+        "动态图标",
+        "SVG",
+        "Lottie",
+        "前端资源"
+      ],
+      "summary": "8 个开源动态图标库整理（lucide-animated、itshover、animateicons、heroicons-animated、movingicons、meteocons、line-md、react-useanimations），补全截断链接并核对协议、星标与选型建议。",
+      "date": "2026-12-27",
+      "text": "返回知识库 8 个高颜值开源动态图标库 来自一条动态整理帖的花草编号清单：全部是可商用/可自托管的开源动态图标，各有框架侧重。下面把被截断的链接补全、核对了协议和星标（2026-12-27）。 2026-12-27 前端资源 来源：社交动态整理帖 清单与核对结果 lucide-animated — pqoqubbw/icons （★8.4k，MIT）。Lucide 图标的动效版，React 组件，官网 lucide-animated.com 。生态最全：Svelte 版 movingicons、Vue、Angular、Flutter 都有移植。 itshover — itshover/itshover （★2.8k，Apache-2.0）。「Icons that move with intent」，以 shadcn registry 分发，官网 itshover.com ；适合已经在用 shadcn 的项目。 animateicons — Avijit07x/animateicons （★1.6k，MIT）。约 1,500 个免费动效图标，覆盖 React / Vue / Angular / 原生 JS，带 MCP server，官网 animateicons.in ；给 AI Agent 调用的场景最直接。 heroicons-animated — Aniket-508/heroicons-animated （★224，MIT）。Heroicons 的动效版，React + Motion，官网 heroicons-animated.com ；体量小、风格最克制。 movingicons — jis3r/icons （★483，MIT）。「beautifully crafted, moving icons. for svelte.」官网 movingicons.dev ；也提供其它框架的移植链接，非 Svelte 项目可参考。 Meteocons — basmilius/meteocons （★1.7k，MIT）。手绘风动画天气图标，SVG / Lottie / Figma 都有，官网 meteocons.com ；做天气、仪表盘类界面很合适。 line-md — cyberalien/line-md （★395，MIT）。Material 线性图标的动效版，提供 SVG 动画、SVG+CSS、逐帧 SVG 多种格式，可直接在 Iconify 图标集 里取用。 react-useanimations — useAnimations/react-useanimations （★1.3k，MIT）。老牌 Lottie 微交互图标库，React 组件，官网 useanimations.com ；适合加载、成功、开关这类状态反馈。 怎么选 要数量 + 多框架 ：animateicons（1500 个、带 MCP）或 lucide-animated（生态最广）。 已在用 shadcn/ui ：itshover，装组件就是装图标。 沿用 Heroicons 视觉 ：heroicons-animated，替换成本最低。 天气/数据可视化 ：Meteocons。 不想引 React 依赖 ：line-md 的 SVG+CSS 或逐帧 SVG，纯静态站点可用。 只要 Lottie 状态动效 ：react-useanimations。 接入提醒 协议：除 itshover 为 Apache-2.0 外，其余均为 MIT；使用时保留版权与协议声明即可。图标里的品牌 logo（如 GitHub、Google 等）仍受商标约束，不要暗示背书。 动效默认只在 hover/点击时触发，注意 prefers-reduced-motion ：给需要前庭安全的人群关掉动画。 本项目（aequorlimus.top）是静态站 + CSP script-src 'self' + 零外部 CDN：优先选可内联的 SVG/CSS 方案（line-md、meteocons），不要把远程脚本直接搬进来。 图标动画只是细节，一屏不要超过 1–2 个同时动；多了反而显得廉价。 原始链接（补全版） github.com/pqoqubbw/icons github.com/itshover/itshover github.com/Avijit07x/animateicons github.com/Aniket-508/heroicons-animated github.com/jis3r/icons github.com/basmilius/meteocons github.com/cyberalien/line-md github.com/useAnimations/react-useanimations 开源 动态图标 SVG Lottie 前端资源"
     },
     {
       "id": "site-001",

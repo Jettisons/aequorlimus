@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8 个高颜值开源动态图标库：AI Agent 也能直接用的动效资源</title>
+<meta name="description" content="8 个开源动态图标库整理：lucide-animated、itshover、animateicons、heroicons-animated、movingicons、meteocons、line-md、react-useanimations，附框架、协议与选型建议。">
+<meta name="theme-color" content="#E9EEEB">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Aequorlimus">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E2624'/%3E%3Cpath d='M5 19c4-4 7-4 11 0s7 4 11 0' fill='none' stroke='%23E9EEEB' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="assets/kb.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/">Aequorlimus</a>
+    <nav aria-label="站点导航">
+      <a href="/">首页</a>
+      <a href="/kb/" aria-current="page">知识库</a>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="kb-article">
+      <a class="back" href="/kb/">返回知识库</a>
+      <h1>8 个高颜值开源动态图标库</h1>
+      <p class="lede">来自一条动态整理帖的花草编号清单：全部是可商用/可自托管的开源动态图标，各有框架侧重。下面把被截断的链接补全、核对了协议和星标（2026-12-27）。</p>
+      <p class="meta"><span>2026-12-27</span><span>前端资源</span><span>来源：社交动态整理帖</span></p>
+
+      <h2>清单与核对结果</h2>
+      <ol>
+        <li><strong>lucide-animated</strong> — <a href="https://github.com/pqoqubbw/icons">pqoqubbw/icons</a>（★8.4k，MIT）。Lucide 图标的动效版，React 组件，官网 <a href="https://lucide-animated.com">lucide-animated.com</a>。生态最全：Svelte 版 movingicons、Vue、Angular、Flutter 都有移植。</li>
+        <li><strong>itshover</strong> — <a href="https://github.com/itshover/itshover">itshover/itshover</a>（★2.8k，Apache-2.0）。「Icons that move with intent」，以 shadcn registry 分发，官网 <a href="https://itshover.com">itshover.com</a>；适合已经在用 shadcn 的项目。</li>
+        <li><strong>animateicons</strong> — <a href="https://github.com/Avijit07x/animateicons">Avijit07x/animateicons</a>（★1.6k，MIT）。约 1,500 个免费动效图标，覆盖 React / Vue / Angular / 原生 JS，带 MCP server，官网 <a href="https://animateicons.in">animateicons.in</a>；给 AI Agent 调用的场景最直接。</li>
+        <li><strong>heroicons-animated</strong> — <a href="https://github.com/Aniket-508/heroicons-animated">Aniket-508/heroicons-animated</a>（★224，MIT）。Heroicons 的动效版，React + Motion，官网 <a href="https://heroicons-animated.com">heroicons-animated.com</a>；体量小、风格最克制。</li>
+        <li><strong>movingicons</strong> — <a href="https://github.com/jis3r/icons">jis3r/icons</a>（★483，MIT）。「beautifully crafted, moving icons. for svelte.」官网 <a href="https://movingicons.dev">movingicons.dev</a>；也提供其它框架的移植链接，非 Svelte 项目可参考。</li>
+        <li><strong>Meteocons</strong> — <a href="https://github.com/basmilius/meteocons">basmilius/meteocons</a>（★1.7k，MIT）。手绘风动画天气图标，SVG / Lottie / Figma 都有，官网 <a href="https://meteocons.com">meteocons.com</a>；做天气、仪表盘类界面很合适。</li>
+        <li><strong>line-md</strong> — <a href="https://github.com/cyberalien/line-md">cyberalien/line-md</a>（★395，MIT）。Material 线性图标的动效版，提供 SVG 动画、SVG+CSS、逐帧 SVG 多种格式，可直接在 <a href="https://icon-sets.iconify.design/line-md/">Iconify 图标集</a>里取用。</li>
+        <li><strong>react-useanimations</strong> — <a href="https://github.com/useAnimations/react-useanimations">useAnimations/react-useanimations</a>（★1.3k，MIT）。老牌 Lottie 微交互图标库，React 组件，官网 <a href="http://useanimations.com">useanimations.com</a>；适合加载、成功、开关这类状态反馈。</li>
+      </ol>
+
+      <h2>怎么选</h2>
+      <ul>
+        <li><strong>要数量 + 多框架</strong>：animateicons（1500 个、带 MCP）或 lucide-animated（生态最广）。</li>
+        <li><strong>已在用 shadcn/ui</strong>：itshover，装组件就是装图标。</li>
+        <li><strong>沿用 Heroicons 视觉</strong>：heroicons-animated，替换成本最低。</li>
+        <li><strong>天气/数据可视化</strong>：Meteocons。</li>
+        <li><strong>不想引 React 依赖</strong>：line-md 的 SVG+CSS 或逐帧 SVG，纯静态站点可用。</li>
+        <li><strong>只要 Lottie 状态动效</strong>：react-useanimations。</li>
+      </ul>
+
+      <h2>接入提醒</h2>
+      <ul>
+        <li>协议：除 itshover 为 Apache-2.0 外，其余均为 MIT；使用时保留版权与协议声明即可。图标里的品牌 logo（如 GitHub、Google 等）仍受商标约束，不要暗示背书。</li>
+        <li>动效默认只在 hover/点击时触发，注意 <code>prefers-reduced-motion</code>：给需要前庭安全的人群关掉动画。</li>
+        <li>本项目（aequorlimus.top）是静态站 + CSP <code>script-src 'self'</code> + 零外部 CDN：优先选可内联的 SVG/CSS 方案（line-md、meteocons），不要把远程脚本直接搬进来。</li>
+        <li>图标动画只是细节，一屏不要超过 1–2 个同时动；多了反而显得廉价。</li>
+      </ul>
+
+      <h2>原始链接（补全版）</h2>
+      <ul>
+        <li><a href="https://github.com/pqoqubbw/icons">github.com/pqoqubbw/icons</a></li>
+        <li><a href="https://github.com/itshover/itshover">github.com/itshover/itshover</a></li>
+        <li><a href="https://github.com/Avijit07x/animateicons">github.com/Avijit07x/animateicons</a></li>
+        <li><a href="https://github.com/Aniket-508/heroicons-animated">github.com/Aniket-508/heroicons-animated</a></li>
+        <li><a href="https://github.com/jis3r/icons">github.com/jis3r/icons</a></li>
+        <li><a href="https://github.com/basmilius/meteocons">github.com/basmilius/meteocons</a></li>
+        <li><a href="https://github.com/cyberalien/line-md">github.com/cyberalien/line-md</a></li>
+        <li><a href="https://github.com/useAnimations/react-useanimations">github.com/useAnimations/react-useanimations</a></li>
+      </ul>
+      <ul class="tag-list"><li>开源</li><li>动态图标</li><li>SVG</li><li>Lottie</li><li>前端资源</li></ul>
+    </article>
+  </main>
+  <footer class="kb-footer">
+    <a href="/kb/">知识库</a>
+    <a href="/">首页</a>
+    <a href="https://github.com/Jettisons/aequorlimus">源码</a>
+  </footer>
+</div>
+<script src="/pwa.js" defer></script>
+</body>
+</html>

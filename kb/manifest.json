@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-27",
   "articles": [
     {
       "id": "silver-lease-rates",
@@ -27,6 +27,24 @@
       "tags": ["ECharts", "数据可视化", "沪深300", "二级债基", "图表方法"],
       "summary": "把两条长期指数归一化到 1000，用 ECharts 做双线图、缩放、交叉标记和统计；附可运行示例。",
       "date": "2026-12-15"
+    },
+    {
+      "id": "opennana-prompt-gallery",
+      "file": "opennana-prompt-gallery.html",
+      "title": "OpenNana 提示词图库：AI 图片/视频提示词收藏",
+      "category": "AI 工具",
+      "tags": ["OpenNana", "提示词", "Prompt", "Nano Banana", "Seedance", "AI 图库"],
+      "summary": "OpenNana 提示词图库使用笔记：约 2.65 万条 AI 图片/视频提示词案例，按类型、模型（Nano Banana Pro/2、ChatGPT、Grok、Seedance 2.0）与免费/付费筛选。",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "open-source-animated-icons",
+      "file": "open-source-animated-icons.html",
+      "title": "8 个高颜值开源动态图标库",
+      "category": "前端资源",
+      "tags": ["开源", "动态图标", "SVG", "Lottie", "前端资源"],
+      "summary": "8 个开源动态图标库整理（lucide-animated、itshover、animateicons、heroicons-animated、movingicons、meteocons、line-md、react-useanimations），补全截断链接并核对协议、星标与选型建议。",
+      "date": "2026-12-27"
     }
   ],
   "website_source": {
