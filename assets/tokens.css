@@ -1,0 +1,131 @@
+/* Aequorlimus Design Tokens — IBM Carbon 2x Grid adapted for "潮间带"
+   Single source of truth. Never hard-code colors/spacing/radius/type in page CSS. */
+:root {
+  color-scheme: light;
+
+  /* ---------- Color: 潮间带 brand palette ---------- */
+  --color-bg: #E9EEEB;
+  --color-bg-subtle: #F2F6F4;
+  --color-surface: rgba(255, 255, 255, .34);
+  --color-surface-strong: rgba(255, 255, 255, .22);
+  --color-text: #0E2624;
+  --color-text-secondary: #4E6A66;
+  --color-accent: #B8432A;
+  --color-border: rgba(14, 38, 36, .16);
+  --color-border-strong: rgba(14, 38, 36, .32);
+  --color-on-dark: #E9EEEB;
+  --color-selection: rgba(184, 67, 42, .16);
+  --color-focus-ring: rgba(184, 67, 42, .12);
+  --color-accent-wash: rgba(184, 67, 42, .16);
+
+  /* ---------- Spacing: Carbon spacing scale (2/4/8 base) ---------- */
+  --space-01: 2px;
+  --space-02: 4px;
+  --space-03: 8px;
+  --space-04: 12px;
+  --space-05: 16px;
+  --space-06: 24px;
+  --space-07: 32px;
+  --space-08: 40px;
+  --space-09: 48px;
+  --space-10: 64px;
+  --space-11: 80px;
+  --space-12: 96px;
+  --space-13: 160px;
+
+  /* ---------- Radius: Carbon corners ---------- */
+  --radius-none: 0;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  /* ---------- Typography ---------- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-display: "Helvetica Neue", Helvetica, "Segoe UI", Arial,
+    "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --font-size-12: 12px;
+  --font-size-14: 14px;
+  --font-size-16: 16px;
+  --font-size-18: 18px;
+  --font-size-20: 20px;
+  --font-size-24: 24px;
+  --font-size-28: 28px;
+  --font-size-32: 32px;
+  --font-size-42: 42px;
+  --font-size-54: 54px;
+  --font-size-68: 68px;
+  --font-size-88: 88px;
+
+  /* Fluid display sizes: only these two may use clamp() */
+  --font-size-display-xl: clamp(44px, 11.4vw, 150px);
+  --font-size-display-lg: clamp(42px, 8vw, 88px);
+  --font-size-page-title: clamp(30px, 5vw, 48px);
+
+  --line-height-none: 1;
+  --line-height-tight: 1.02;
+  --line-height-heading: 1.12;
+  --line-height-snug: 1.3;
+  --line-height-title: 1.45;
+  --line-height-body: 1.7;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --tracking-tight: -.04em;
+  --tracking-snug: -.03em;
+  --tracking-heading: -.02em;
+  --tracking-body: -.01em;
+  --tracking-wide: .04em;
+
+  /* ---------- Layout / 2x Grid ---------- */
+  --bp-sm: 320px;
+  --bp-md: 672px;
+  --bp-lg: 1056px;
+  --bp-xlg: 1312px;
+  --bp-max: 1584px;
+
+  --grid-columns: 16;
+  --grid-gutter: var(--space-07);
+  --grid-gutter-sm: var(--space-05);
+  --page-margin: clamp(var(--space-05), 3.2vw, var(--space-08));
+
+  --size-page: 1120px;
+  --size-reading: 780px;
+  --size-search: 760px;
+  --size-summary: 82ch;
+  --size-lede: 40em;
+  --size-lede-home: 32em;
+  --size-chart: 480px;
+  --size-chart-min: 220px;
+  --size-tide: 22px;
+  --size-date-col: clamp(84px, 14vw, 150px);
+  --size-chart-sm: 360px;
+
+  /* ---------- Component sizes ---------- */
+  --size-control-sm: 32px;
+  --size-control-md: 40px;
+  --size-control-lg: 48px;
+  --size-touch: 44px;
+
+  /* ---------- Elevation (Carbon: prefer layering; 2 shadow levels only) ---------- */
+  --shadow-0: none;
+  --shadow-1: 0 1px 2px rgba(14, 38, 36, .08);
+  --shadow-2: 0 2px 6px rgba(14, 38, 36, .12);
+  --shadow-focus-ring: 0 0 0 2px var(--color-focus-ring);
+
+  /* ---------- Motion ---------- */
+  --duration-fast: 150ms;
+  --duration-moderate: 240ms;
+  --duration-slow: 400ms;
+  --duration-rise: 800ms;
+  --duration-rise-slow: 1000ms;
+  --ease-standard: cubic-bezier(.2, 0, .38, .9);
+  --ease-entrance: cubic-bezier(.2, .75, .25, 1);
+}
