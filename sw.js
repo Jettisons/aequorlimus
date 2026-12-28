@@ -1,5 +1,5 @@
 /* Aequorlimus service worker: offline shell + static asset cache. */
-const CACHE = 'aequorlimus-v5';
+const CACHE = 'aequorlimus-v7';
 const CORE = [
   '/',
   '/food/',
@@ -7,7 +7,7 @@ const CORE = [
   '/food/assets/food.js?v=3',
   '/food/data/foods.js?v=3',
   '/macro/',
-  '/macro/assets/macro.css?v=3',
+  '/macro/assets/macro.css?v=5',
   '/macro/assets/macro.js?v=3',
   '/macro/data/atlas.js?v=3',
   '/manifest.webmanifest',
