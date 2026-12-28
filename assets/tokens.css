@@ -107,6 +107,8 @@
   --size-tide: 22px;
   --size-date-col: clamp(84px, 14vw, 150px);
   --size-chart-sm: 360px;
+  --size-drawer: 580px;
+  --size-drawer-wide: 680px;
 
   /* ---------- Component sizes ---------- */
   --size-control-sm: 32px;
