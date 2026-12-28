@@ -196,6 +196,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 .wave--long { stroke: var(--macro-ink); animation-delay: calc(var(--duration-fast) * 0.8); }
 .wave--mid { stroke: var(--macro-sea); opacity: .76; animation-delay: calc(var(--duration-fast) * 1.6); }
 .wave--short { stroke: var(--macro-accent); opacity: .56; stroke-width: 1.5; animation-delay: calc(var(--duration-fast) * 2.4); }
+.tide-ticks line { stroke: var(--macro-rule-strong); stroke-width: 1; }
 .tide-now { stroke: var(--macro-accent); stroke-width: 1; stroke-dasharray: 3 4; opacity: .65; }
 .tide-dot { fill: var(--macro-accent); }
 .tide-label {
@@ -203,6 +204,20 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   font-family: var(--font-sans);
   font-size: var(--font-size-12);
   font-weight: var(--font-weight-medium);
+}
+.tide-axis {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-02);
+  margin-top: var(--space-02);
+  color: var(--macro-soft);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-12);
+  font-variant-numeric: tabular-nums;
+}
+.tide-axis .is-now {
+  color: var(--macro-accent);
+  font-weight: var(--font-weight-semibold);
 }
 .tide-caption {
   display: flex;
