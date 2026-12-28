@@ -1,7 +1,8 @@
 # DESIGN.md — Aequorlimus 设计规范
 
 > 版本：v1.0（2026-12-27）
-> 适用项目：`aequorlimus.top`（首页 + `/kb/` 知识库，纯静态 HTML/CSS/JS）
+> 适用项目：`aequorlimus.top` 全站（首页、`/kb/`、`/food/`、`/macro/`，纯静态 HTML/CSS/JS）
+> 开发规范：仓库根目录 `AGENTS.md`（提交前必须过 `tools/design_lint.py` 与 `tools/design_shots.sh`）
 > 设计体系：**IBM Carbon Design System**（2x Grid + Productive Type Set），品牌色沿用「潮间带」
 > Design Tokens 唯一来源：`assets/tokens.css`
 > 配套 Skill：`~/.openclaw/workspace/skills/frontend-design-system/SKILL.md`
