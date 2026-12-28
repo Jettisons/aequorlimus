@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>经济潮汐图谱 · Aequorlimus</title>
+<meta name="description" content="把流动性、周期、政策与资产价格放在同一张图上：短、中、长期的中国、美国、世界与资产脉络。">
+<meta name="theme-color" content="#E9EEEB">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Aequorlimus">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E2624'/%3E%3Cpath d='M5 19c4-4 7-4 11 0s7 4 11 0' fill='none' stroke='%23E9EEEB' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="assets/macro.css?v=3">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/">Aequorlimus</a>
+    <nav aria-label="站点导航">
+      <a href="/">首页</a>
+      <a href="/kb/">知识库</a>
+      <a href="/food/">美食</a>
+      <a href="/macro/" aria-current="page">周期图谱</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="hero-meta">知识框架 · 非实时行情 · 更新于 <time id="updated">—</time></p>
+        <h1 id="page-title">经济潮汐图谱</h1>
+        <p class="lede">把流动性、周期、政策与资产价格放在同一张图上。先选时间尺度，再沿着传导链往下看。</p>
+        <nav class="section-links" aria-label="页面章节">
+          <a href="#latest">最新数据</a>
+          <a href="#overview">总览</a>
+          <a href="#chains">传导链</a>
+          <a href="#assets">资产地图</a>
+          <a href="#regions">国别脉络</a>
+          <a href="#indicators">观察指标</a>
+          <a href="#method">更新方法</a>
+        </nav>
+      </div>
+      <figure class="tide-panel">
+        <svg class="tide-chart" viewBox="0 0 640 290" aria-hidden="true" focusable="false">
+          <g class="tide-grid" aria-hidden="true">
+            <line x1="0" y1="70" x2="640" y2="70"/>
+            <line x1="0" y1="145" x2="640" y2="145"/>
+            <line x1="0" y1="220" x2="640" y2="220"/>
+          </g>
+          <path class="wave wave--long" pathLength="1" d="M0 236 C 95 228, 154 202, 224 168 C 302 130, 384 106, 474 104 C 540 103, 592 124, 640 158"/>
+          <path class="wave wave--mid" pathLength="1" d="M0 212 C 62 191, 96 128, 154 143 C 205 157, 218 205, 271 184 C 321 164, 350 94, 414 119 C 461 138, 486 184, 533 162 C 572 144, 604 108, 640 113"/>
+          <path class="wave wave--short" pathLength="1" d="M0 181 C 22 160, 43 160, 64 181 S 106 202 127 181 S 169 160 190 181 S 232 202 253 181 S 295 160 316 181 S 358 202 379 181 S 421 160 442 181 S 484 202 505 181 S 547 160 568 181 S 610 201 640 180"/>
+          <line class="tide-now" x1="474" y1="52" x2="474" y2="258"/>
+          <circle class="tide-dot" cx="474" cy="104" r="5"/>
+          <text class="tide-label" x="486" y="70">现在</text>
+        </svg>
+        <figcaption class="tide-caption">
+          <span class="tide-legend"><i class="dot dot--short"></i>3.5 年短周期</span>
+          <span class="tide-legend"><i class="dot dot--mid"></i>7–11 年中周期</span>
+          <span class="tide-legend"><i class="dot dot--long"></i>35–70 年长周期</span>
+          <small>周期嵌套示意，不是价格预测。</small>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="lens-bar" aria-label="观察窗口">
+      <div class="lens-head">
+        <span class="lens-label">观察窗口</span>
+        <div class="segmented" id="horizon-options" role="radiogroup" aria-label="选择时间尺度"></div>
+      </div>
+      <p class="lens-summary" id="lens-summary" aria-live="polite"></p>
+    </section>
+
+    <section class="data-board" id="latest" aria-labelledby="latest-title">
+      <div class="data-board-head">
+        <div>
+          <h2 id="latest-title">最新数据</h2>
+          <p class="section-intro">每次数据发布后，刷新脚本把 PMI、CPI、流动性、利率与食品价格写入标准化数据层；页面读到新值后才更新卡片，取数失败则保留旧值。</p>
+        </div>
+        <p class="latest-meta" id="latest-meta">正在读取最新观察值…</p>
+      </div>
+      <div class="obs-grid" id="observation-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <header class="section-head">
+        <div>
+          <h2 id="overview-title">一眼看现在</h2>
+          <p class="section-intro">把一个时间尺度切成三层：当前窗口的判断、三层周期的位置、四个最需要盯住的信号。</p>
+        </div>
+      </header>
+      <div class="overview-grid">
+        <article class="window-card">
+          <p class="card-kicker" id="window-kicker">当前窗口</p>
+          <p class="window-lead" id="window-lead"></p>
+          <p class="window-focus" id="window-focus"></p>
+          <div class="signal-chips" id="window-signals" aria-label="重点观察信号"></div>
+        </article>
+        <aside class="cycle-panel" aria-labelledby="cycle-title">
+          <div class="panel-head">
+            <h3 id="cycle-title">三层周期位置</h3>
+            <span>示意</span>
+          </div>
+          <div class="cycle-layers" id="cycle-layers"></div>
+        </aside>
+      </div>
+      <div class="quick-grid" id="quick-signals" aria-label="四个关键信号"></div>
+    </section>
+
+    <section class="section" id="chains" aria-labelledby="chains-title">
+      <header class="section-head">
+        <div>
+          <h2 id="chains-title">传导链</h2>
+          <p class="section-intro">资产不是孤立的。点开任意节点，能看到它如何被上游驱动、又会影响谁。</p>
+        </div>
+        <p class="section-note">5 条主线 · 可下钻</p>
+      </header>
+      <div class="chains" id="chains"></div>
+    </section>
+
+    <section class="section" id="assets" aria-labelledby="assets-title">
+      <header class="section-head section-head--split">
+        <div>
+          <h2 id="assets-title">资产地图</h2>
+          <p class="section-intro">把短、中、长期的倾向放在同一张卡片上。颜色是方向，不是价格目标。</p>
+        </div>
+        <div class="filter-row" id="asset-filters" role="group" aria-label="筛选资产类别"></div>
+      </header>
+      <div class="asset-grid" id="asset-grid"></div>
+      <p class="asset-footnote">方向含义：偏多 ↑、震荡 →、高波动 ≈、偏空 ↓。判断来自材料框架，不是实时行情。</p>
+    </section>
+
+    <section class="section" id="regions" aria-labelledby="regions-title">
+      <header class="section-head">
+        <div>
+          <h2 id="regions-title">国别脉络</h2>
+          <p class="section-intro">中国、美国、世界不是三篇新闻，而是三套不同的政策抓手和资产传导机制。</p>
+        </div>
+      </header>
+      <div class="region-tabs" id="region-tabs" role="tablist" aria-label="选择区域"></div>
+      <div class="region-panel" id="region-panel" role="tabpanel" aria-live="polite"></div>
+    </section>
+
+    <section class="section" id="indicators" aria-labelledby="indicators-title">
+      <header class="section-head">
+        <div>
+          <h2 id="indicators-title">观察指标</h2>
+          <p class="section-intro">不是实时数据表，而是一张“看到什么、为什么重要”的仪表清单。点开条目可以继续下钻。</p>
+        </div>
+        <p class="section-note" id="indicator-count"></p>
+      </header>
+      <div class="indicator-groups" id="indicator-groups"></div>
+    </section>
+
+    <section class="section method" id="method" aria-labelledby="method-title">
+      <div class="method-copy">
+        <h2 id="method-title">持续更新</h2>
+        <p class="section-intro">页面不直接依赖外部行情接口。数据先进入 <code>observations.json</code>，再和知识图谱一起编译成浏览器副本；任何来源变更都不会破坏页面。</p>
+        <ol class="method-steps">
+          <li><span>抓</span><code>python3 macro/refresh_observations.py</code></li>
+          <li><span>改</span><code>macro/data/atlas.json</code>（框架与观点）</li>
+          <li><span>建</span><code>python3 macro/build_atlas.py</code></li>
+          <li><span>预览</span><code>http://127.0.0.1:8000/macro/</code></li>
+        </ol>
+        <p class="method-note">当前刷新脚本覆盖中国 PMI/CPI/PPI/M1−M2、美国 CPI/PPI、美国国债平均利率与收益率曲线、美联储净流动性、SOFR−EFFR、OFR FSI、FAO 食品价格指数；其他指标可通过 <code>--input</code> 并入手工 JSON。</p>
+      </div>
+      <aside class="method-side">
+        <div class="method-box">
+          <h3>数据边界</h3>
+          <p>这是知识框架，不是实时行情或投资建议。三期限的“偏多 / 偏空”表示材料框架下的相对倾向，不是对点位的承诺。</p>
+        </div>
+        <div class="method-box">
+          <h3>更新记录</h3>
+          <ul class="changelog" id="changelog"></ul>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="macro-footer">
+    <a href="/">首页</a>
+    <a href="/kb/">知识库</a>
+    <a href="/food/">美食</a>
+    <a href="https://github.com/Jettisons/aequorlimus">源码</a>
+    <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2026093416号-1</a>
+    <span>更新于 <time id="updated-footer">—</time></span>
+  </footer>
+</div>
+
+<div class="drawer-layer" id="drawer-layer" aria-hidden="true">
+  <button class="drawer-scrim" id="drawer-scrim" type="button" aria-label="关闭详情"></button>
+  <aside class="drawer-panel" id="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1">
+    <header class="drawer-head">
+      <div>
+        <p class="drawer-kicker" id="drawer-kicker"></p>
+        <h2 id="drawer-title"></h2>
+      </div>
+      <button class="drawer-close" id="drawer-close" type="button" aria-label="关闭详情">关闭</button>
+    </header>
+    <div class="drawer-body" id="drawer-body"></div>
+    <footer class="drawer-foot">
+      <p class="drawer-source" id="drawer-source"></p>
+      <button class="copy-link" id="drawer-copy" type="button">复制链接</button>
+    </footer>
+  </aside>
+</div>
+
+<noscript><p class="status">这个页面需要启用 JavaScript 才能展示周期图谱。</p></noscript>
+<script src="data/atlas.js?v=3"></script>
+<script src="assets/macro.js?v=3"></script>
+<script src="/pwa.js" defer></script>
+</body>
+</html>
