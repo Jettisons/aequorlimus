@@ -63,6 +63,41 @@ bash tools/design_shots.sh . /tmp/design-shots   # 生成各页 1280×900 与 39
 - 部署只由 ECS 侧执行：`git pull` 后按变更文件同步到 `/var/www/html`，**禁止 rsync --delete** 整目录覆盖；改 nginx/证书属于运维单独授权。
 - 改完线上后 `curl` 验证 200 和内容为新版。
 
-## 6. 交付
+## 6. 参考仓库（只用思路，不引入构建链）
+
+本站是**静态 HTML + 手写 CSS + 原生 JS**，没有 npm / 打包步骤。下面是用户收集的前端 UI 参考仓库：做交互、组件或图标时**先看它们的做法**，能用原生 CSS/JS 复刻的就复刻，并全部落到现有 tokens；不要为了一个小控件引入 React / Tailwind / 打包器。
+
+**组件与交互（shadcn 生态，React 库，仅作行为参考）**
+
+- Toast / 轻提示：Sonner — https://github.com/emilkowalski/sonner
+- 搜索命令面板（`/kb/` 搜索可参考）：cmdk — https://github.com/pacocoursey/cmdk
+- 验证码输入：input-otp — https://github.com/guilhermerodz/input-otp
+- 数字滚动（指标数值、行情数字）：Number Flow — https://github.com/barvian/number-flow
+- 轮播：Embla Carousel — https://github.com/davidjerleke/embla-carousel
+- 拖拽排序：dnd-kit — https://github.com/clauderic/dnd-kit
+- 日历 / 日期选择：react-day-picker — https://github.com/gpbl/react-day-picker
+- 文件上传：react-dropzone — https://github.com/react-dropzone/react-dropzone
+- 表格（无样式，需自己渲染）：TanStack Table — https://github.com/TanStack/table
+- Tooltip / Popover 定位（碰撞处理）：Floating UI — https://github.com/floating-ui/floating-ui
+
+**动态图标（SVG / Lottie，可直接拿资源）**
+
+- pqoqubbw/icons — https://github.com/pqoqubbw/icons
+- itshover — https://github.com/itshover/itshover
+- AnimateIcons — https://github.com/Avijit07x/animateicons
+- Heroicons Animated — https://github.com/Aniket-508/heroicons-animated
+- jis3r/icons — https://github.com/jis3r/icons
+- Meteocons（天气图标）— https://github.com/basmilius/meteocons
+- line-md — https://github.com/cyberalien/line-md
+- react-useanimations — https://github.com/useAnimations/react-useanimations
+
+使用约定：
+- 复制任何图标/代码前确认 license（MIT/ISC 等）并在文件头或 `kb/` 文章中注明来源；不要整套搬运。
+- 不引 CDN（CSP 为 `script-src 'self'`），需要时把单个文件放进 `icons/` 或页面本地目录。
+- 交互只借"形态"（如 toast 的进出场、cmdk 的键盘导航），视觉必须按 `DESIGN.md` 的潮间带 tokens 实现。
+- 设计体系只认 IBM Carbon；Apple HIG / Material 3 / Fluent 2 / Atlassian / Ant Design 仅作对照，不混用规则（选型理由见 `DESIGN.md` 第 1 节）。
+- 站内参考文章：`kb/open-source-animated-icons.html`（8 个动态图标库）、`kb/opennana-prompt-gallery.html`（AI 提示词图库）；完整清单在个人知识库 `knowledge/工具/`。
+
+## 7. 交付
 
 最终说明给 3 件事：改了什么文件、lint/截图/语法检查结果、是否需要上线同步。
