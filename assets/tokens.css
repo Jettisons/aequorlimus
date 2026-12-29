@@ -97,7 +97,6 @@
   --page-margin: clamp(var(--space-05), 3.2vw, var(--space-08));
 
   --size-page: 1120px;
-  --size-page-wide: 1440px;
   --size-reading: 780px;
   --size-search: 760px;
   --size-summary: 82ch;

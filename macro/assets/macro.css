@@ -70,7 +70,7 @@ a, button, summary, .segmented label { touch-action: manipulation; }
 
 .wrap {
   width: 100%;
-  max-width: var(--size-page-wide);
+  max-width: var(--size-page);
   margin: 0 auto;
   flex: 1;
   display: flex;
@@ -338,8 +338,8 @@ a, button, summary, .segmented label { touch-action: manipulation; }
 }
 .obs-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0 var(--space-05);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 var(--space-06);
   margin-top: var(--space-05);
 }
 .obs-card {
@@ -818,8 +818,8 @@ a, button, summary, .segmented label { touch-action: manipulation; }
 
 .asset-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0 var(--space-05);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 var(--space-06);
   margin-top: var(--space-06);
 }
 .asset-card {
