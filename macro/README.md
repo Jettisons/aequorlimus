@@ -10,8 +10,10 @@ https://aequorlimus.top/macro/
 - `assets/macro.css`、`assets/macro.js`：版式、交互、筛选与详情抽屉
 - `data/atlas.json`：数据源，直接编辑这一份
 - `data/observations.json`：最新 PMI / CPI 等标准化观察值
+- `data/liquidity.json`：全球流动性领先指标的公开数据代理与月度历史序列
 - `data/atlas.js`：浏览器直接加载的副本，由脚本生成，不要手改
 - `refresh_observations.py`：抓取公开数据、合并手动输入
+- `refresh_liquidity.py`：抓取全球流动性分项、计算代理指数并写入 `liquidity.json`
 - `build_atlas.py`：校验 JSON、合并 observations、生成 `atlas.js`
 
 ## 更新
@@ -38,6 +40,15 @@ python3 macro/build_atlas.py
 - 美债 10Y−2Y、10Y 实际收益率、10Y 盈亏平衡通胀：FRED / 美国财政部
 - 美国未偿有息债务平均利率：U.S. Treasury Fiscal Data
 - FAO 食品价格指数：联合国粮农组织 CSV
+- 全球流动性领先指标（公开数据代理）：FRED（美联储 / 欧央行 / 日本央行资产负债表、美国 M2、美元指数、实际利率、2Y 美债、Baa 信用利差、NFCI、VIX、纳指）与东方财富（中国 M2 同比）
+
+`refresh_observations.py` 默认会顺带运行 `refresh_liquidity.py`；只刷新流动性序列时可以单独运行：
+
+```bash
+python3 macro/refresh_liquidity.py
+```
+
+洪灏团队没有公开其“白线”全球流动性指标的完整成分与权重，`liquidity.json` 是按公开框架构造的透明代理，不是原版复刻。当前代理包含 11 个分项：滚动 60 个月标准化、截尾 ±2.5σ、等权合成后再做 3 个月 EMA 平滑；页面用纳指前移 3 / 6 个月作领先关系对照。
 
 如果某个来源取数失败，脚本会保留旧值并继续重建页面。美国 ISM PMI 或其他指标可先写成一个 JSON 文件再并入：
 
@@ -66,6 +77,7 @@ python3 -m http.server 8000
 - `indicatorGroups`：观察指标清单，点击条目可下钻。
 - `details`：传导链节点的详细解释，支持 `body`、`watch`、`risks`、`links`。
 - `observations`：由 `observations.json` 合并进来的最新观察值，页面顶部“最新数据”会显示。
+- `liquidity`：由 `liquidity.json` 合并进来的全球流动性代理、分项说明、统计摘要和纳指对照序列。
 
 ## 更新建议
 

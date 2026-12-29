@@ -769,6 +769,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="刷新周期图谱的最新宏观观察值")
     parser.add_argument("--input", type=Path, help="额外并入一个手动 JSON 文件（list 或 {items: []}）")
     parser.add_argument("--no-fetch", action="store_true", help="只并入 --input，不请求公开数据源")
+    parser.add_argument("--skip-liquidity", action="store_true", help="跳过全球流动性历史序列刷新")
     parser.add_argument("--no-build", action="store_true", help="只写 observations.json，不运行 build_atlas.py")
     args = parser.parse_args()
 
@@ -838,6 +839,16 @@ def main() -> None:
         print(f"wrote: {OBSERVATIONS} ({len(merged)} items, {'changed' if changed else 'no change'})")
     else:
         print("no new observations; keeping existing file")
+
+    if not args.no_fetch and not args.skip_liquidity:
+        try:
+            subprocess.run(
+                [sys.executable, str(ROOT / "refresh_liquidity.py"), "--no-build"],
+                check=True,
+            )
+        except Exception as error:
+            errors.append(f"全球流动性序列: {error}")
+            print(f"warn: 全球流动性序列刷新失败，保留旧值：{error}", file=sys.stderr)
 
     if errors and not incoming and not existing:
         raise SystemExit(1)

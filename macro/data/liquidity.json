@@ -1,0 +1,1197 @@
+{
+  "generatedAt": "2026-12-28T21:16:18+08:00",
+  "start": "2009-01",
+  "end": "2026-12",
+  "frequency": "monthly",
+  "unit": "σ",
+  "method": "11 个公开分项先做滚动 60 个月标准化（截尾 ±2.5σ），等权合成后再做 3 个月 EMA 平滑。",
+  "boundary": "洪灏团队没有公开其“白线”的完整成分、权重和平滑参数；本图是按其公开框架构造的公开数据代理，不是原版复刻。",
+  "asset": {
+    "id": "nasdaq",
+    "name": "纳指",
+    "series": "NASDAQCOM",
+    "source": "FRED · Nasdaq Composite",
+    "sourceUrl": "https://fred.stlouisfed.org/series/NASDAQCOM"
+  },
+  "summary": {
+    "latestDate": "2026-12",
+    "latest": -0.29,
+    "threeMonthChange": -0.1,
+    "status": "中性 · 边际走弱",
+    "tone": "caution",
+    "cycleLowDate": "2022-10",
+    "cycleLow": -0.92
+  },
+  "components": [
+    {
+      "id": "fed_net_liq_yoy",
+      "name": "美联储净流动性同比",
+      "transform": "12 个月同比",
+      "direction": "positive",
+      "source": "FRED · WALCL / WTREGEN / RRPONTSYD",
+      "sourceUrl": "https://fred.stlouisfed.org/series/WALCL"
+    },
+    {
+      "id": "ecb_assets_yoy",
+      "name": "欧央行总资产同比",
+      "transform": "12 个月同比",
+      "direction": "positive",
+      "source": "FRED · ECBASSETSW",
+      "sourceUrl": "https://fred.stlouisfed.org/series/ECBASSETSW"
+    },
+    {
+      "id": "boj_assets_yoy",
+      "name": "日本央行总资产同比",
+      "transform": "12 个月同比",
+      "direction": "positive",
+      "source": "FRED · JPNASSETS",
+      "sourceUrl": "https://fred.stlouisfed.org/series/JPNASSETS"
+    },
+    {
+      "id": "us_m2_yoy",
+      "name": "美国 M2 同比",
+      "transform": "12 个月同比",
+      "direction": "positive",
+      "source": "FRED · M2SL",
+      "sourceUrl": "https://fred.stlouisfed.org/series/M2SL"
+    },
+    {
+      "id": "cn_m2_yoy",
+      "name": "中国 M2 同比",
+      "transform": "原始同比",
+      "direction": "positive",
+      "source": "中国人民银行 · 东方财富",
+      "sourceUrl": "https://data.eastmoney.com/cjsj/hbgyl.html"
+    },
+    {
+      "id": "dollar_6m",
+      "name": "美元指数 6 个月变化",
+      "transform": "6 个月涨跌幅（反向）",
+      "direction": "inverse",
+      "source": "FRED · DTWEXBGS",
+      "sourceUrl": "https://fred.stlouisfed.org/series/DTWEXBGS"
+    },
+    {
+      "id": "real_yield_6m",
+      "name": "美国 10Y 实际利率 6 个月变化",
+      "transform": "6 个月变化（反向）",
+      "direction": "inverse",
+      "source": "FRED · DFII10",
+      "sourceUrl": "https://fred.stlouisfed.org/series/DFII10"
+    },
+    {
+      "id": "ust2y_6m",
+      "name": "美国 2Y 国债收益率 6 个月变化",
+      "transform": "6 个月变化（反向）",
+      "direction": "inverse",
+      "source": "FRED · DGS2",
+      "sourceUrl": "https://fred.stlouisfed.org/series/DGS2"
+    },
+    {
+      "id": "credit_6m",
+      "name": "美国 Baa 信用利差 6 个月变化",
+      "transform": "6 个月变化（反向）",
+      "direction": "inverse",
+      "source": "FRED · BAA10Y",
+      "sourceUrl": "https://fred.stlouisfed.org/series/BAA10Y"
+    },
+    {
+      "id": "nfci_6m",
+      "name": "芝加哥联储金融条件 6 个月变化",
+      "transform": "6 个月变化（反向）",
+      "direction": "inverse",
+      "source": "FRED · NFCI",
+      "sourceUrl": "https://fred.stlouisfed.org/series/NFCI"
+    },
+    {
+      "id": "vix_3m",
+      "name": "VIX 3 个月变化",
+      "transform": "3 个月变化（反向）",
+      "direction": "inverse",
+      "source": "FRED · VIXCLS",
+      "sourceUrl": "https://fred.stlouisfed.org/series/VIXCLS"
+    }
+  ],
+  "points": [
+    {
+      "date": "2009-01",
+      "liquidity": 0.361,
+      "asset": -2.33
+    },
+    {
+      "date": "2009-02",
+      "liquidity": 0.324,
+      "asset": -2.299
+    },
+    {
+      "date": "2009-03",
+      "liquidity": 0.47,
+      "asset": -2.024
+    },
+    {
+      "date": "2009-04",
+      "liquidity": 0.765,
+      "asset": -1.632
+    },
+    {
+      "date": "2009-05",
+      "liquidity": 0.944,
+      "asset": -1.349
+    },
+    {
+      "date": "2009-06",
+      "liquidity": 0.977,
+      "asset": -1.123
+    },
+    {
+      "date": "2009-07",
+      "liquidity": 0.857,
+      "asset": -0.836
+    },
+    {
+      "date": "2009-08",
+      "liquidity": 0.789,
+      "asset": -0.652
+    },
+    {
+      "date": "2009-09",
+      "liquidity": 0.572,
+      "asset": -0.422
+    },
+    {
+      "date": "2009-10",
+      "liquidity": 0.184,
+      "asset": -0.398
+    },
+    {
+      "date": "2009-11",
+      "liquidity": -0.006,
+      "asset": -0.263
+    },
+    {
+      "date": "2009-12",
+      "liquidity": -0.159,
+      "asset": -0.041
+    },
+    {
+      "date": "2010-01",
+      "liquidity": -0.205,
+      "asset": -0.083
+    },
+    {
+      "date": "2010-02",
+      "liquidity": -0.212,
+      "asset": 0.011
+    },
+    {
+      "date": "2010-03",
+      "liquidity": -0.336,
+      "asset": 0.262
+    },
+    {
+      "date": "2010-04",
+      "liquidity": -0.37,
+      "asset": 0.464
+    },
+    {
+      "date": "2010-05",
+      "liquidity": -0.471,
+      "asset": 0.295
+    },
+    {
+      "date": "2010-06",
+      "liquidity": -0.496,
+      "asset": 0.014
+    },
+    {
+      "date": "2010-07",
+      "liquidity": -0.447,
+      "asset": 0.07
+    },
+    {
+      "date": "2010-08",
+      "liquidity": -0.323,
+      "asset": -0.093
+    },
+    {
+      "date": "2010-09",
+      "liquidity": -0.207,
+      "asset": 0.174
+    },
+    {
+      "date": "2010-10",
+      "liquidity": -0.118,
+      "asset": 0.494
+    },
+    {
+      "date": "2010-11",
+      "liquidity": -0.065,
+      "asset": 0.634
+    },
+    {
+      "date": "2010-12",
+      "liquidity": -0.068,
+      "asset": 0.907
+    },
+    {
+      "date": "2011-01",
+      "liquidity": -0.14,
+      "asset": 1.091
+    },
+    {
+      "date": "2011-02",
+      "liquidity": -0.197,
+      "asset": 1.274
+    },
+    {
+      "date": "2011-03",
+      "liquidity": -0.14,
+      "asset": 1.342
+    },
+    {
+      "date": "2011-04",
+      "liquidity": -0.091,
+      "asset": 1.473
+    },
+    {
+      "date": "2011-05",
+      "liquidity": -0.102,
+      "asset": 1.465
+    },
+    {
+      "date": "2011-06",
+      "liquidity": -0.066,
+      "asset": 1.363
+    },
+    {
+      "date": "2011-07",
+      "liquidity": -0.03,
+      "asset": 1.276
+    },
+    {
+      "date": "2011-08",
+      "liquidity": -0.019,
+      "asset": 0.996
+    },
+    {
+      "date": "2011-09",
+      "liquidity": -0.087,
+      "asset": 0.639
+    },
+    {
+      "date": "2011-10",
+      "liquidity": -0.066,
+      "asset": 0.809
+    },
+    {
+      "date": "2011-11",
+      "liquidity": -0.001,
+      "asset": 0.803
+    },
+    {
+      "date": "2011-12",
+      "liquidity": 0.123,
+      "asset": 0.775
+    },
+    {
+      "date": "2012-01",
+      "liquidity": 0.116,
+      "asset": 1.024
+    },
+    {
+      "date": "2012-02",
+      "liquidity": 0.164,
+      "asset": 1.319
+    },
+    {
+      "date": "2012-03",
+      "liquidity": 0.137,
+      "asset": 1.586
+    },
+    {
+      "date": "2012-04",
+      "liquidity": 0.12,
+      "asset": 1.632
+    },
+    {
+      "date": "2012-05",
+      "liquidity": 0.068,
+      "asset": 1.379
+    },
+    {
+      "date": "2012-06",
+      "liquidity": 0.101,
+      "asset": 1.367
+    },
+    {
+      "date": "2012-07",
+      "liquidity": 0.059,
+      "asset": 1.349
+    },
+    {
+      "date": "2012-08",
+      "liquidity": 0.011,
+      "asset": 1.466
+    },
+    {
+      "date": "2012-09",
+      "liquidity": 0.023,
+      "asset": 1.558
+    },
+    {
+      "date": "2012-10",
+      "liquidity": 0.066,
+      "asset": 1.44
+    },
+    {
+      "date": "2012-11",
+      "liquidity": 0.057,
+      "asset": 1.403
+    },
+    {
+      "date": "2012-12",
+      "liquidity": 0.015,
+      "asset": 1.379
+    },
+    {
+      "date": "2013-01",
+      "liquidity": 0.04,
+      "asset": 1.472
+    },
+    {
+      "date": "2013-02",
+      "liquidity": -0.04,
+      "asset": 1.506
+    },
+    {
+      "date": "2013-03",
+      "liquidity": -0.065,
+      "asset": 1.599
+    },
+    {
+      "date": "2013-04",
+      "liquidity": -0.063,
+      "asset": 1.67
+    },
+    {
+      "date": "2013-05",
+      "liquidity": -0.137,
+      "asset": 1.787
+    },
+    {
+      "date": "2013-06",
+      "liquidity": -0.268,
+      "asset": 1.755
+    },
+    {
+      "date": "2013-07",
+      "liquidity": -0.274,
+      "asset": 1.894
+    },
+    {
+      "date": "2013-08",
+      "liquidity": -0.301,
+      "asset": 1.882
+    },
+    {
+      "date": "2013-09",
+      "liquidity": -0.283,
+      "asset": 1.979
+    },
+    {
+      "date": "2013-10",
+      "liquidity": -0.275,
+      "asset": 2.096
+    },
+    {
+      "date": "2013-11",
+      "liquidity": -0.216,
+      "asset": 2.214
+    },
+    {
+      "date": "2013-12",
+      "liquidity": -0.159,
+      "asset": 2.304
+    },
+    {
+      "date": "2014-01",
+      "liquidity": -0.195,
+      "asset": 2.245
+    },
+    {
+      "date": "2014-02",
+      "liquidity": -0.115,
+      "asset": 2.327
+    },
+    {
+      "date": "2014-03",
+      "liquidity": -0.16,
+      "asset": 2.24
+    },
+    {
+      "date": "2014-04",
+      "liquidity": -0.145,
+      "asset": 2.092
+    },
+    {
+      "date": "2014-05",
+      "liquidity": -0.097,
+      "asset": 2.074
+    },
+    {
+      "date": "2014-06",
+      "liquidity": -0.064,
+      "asset": 2.138
+    },
+    {
+      "date": "2014-07",
+      "liquidity": -0.123,
+      "asset": 2.092
+    },
+    {
+      "date": "2014-08",
+      "liquidity": -0.163,
+      "asset": 2.164
+    },
+    {
+      "date": "2014-09",
+      "liquidity": -0.311,
+      "asset": 2.088
+    },
+    {
+      "date": "2014-10",
+      "liquidity": -0.375,
+      "asset": 2.095
+    },
+    {
+      "date": "2014-11",
+      "liquidity": -0.492,
+      "asset": 2.149
+    },
+    {
+      "date": "2014-12",
+      "liquidity": -0.615,
+      "asset": 2.086
+    },
+    {
+      "date": "2015-01",
+      "liquidity": -0.657,
+      "asset": 1.95
+    },
+    {
+      "date": "2015-02",
+      "liquidity": -0.62,
+      "asset": 2.039
+    },
+    {
+      "date": "2015-03",
+      "liquidity": -0.494,
+      "asset": 1.996
+    },
+    {
+      "date": "2015-04",
+      "liquidity": -0.436,
+      "asset": 1.952
+    },
+    {
+      "date": "2015-05",
+      "liquidity": -0.487,
+      "asset": 1.962
+    },
+    {
+      "date": "2015-06",
+      "liquidity": -0.422,
+      "asset": 1.882
+    },
+    {
+      "date": "2015-07",
+      "liquidity": -0.416,
+      "asset": 1.885
+    },
+    {
+      "date": "2015-08",
+      "liquidity": -0.579,
+      "asset": 1.658
+    },
+    {
+      "date": "2015-09",
+      "liquidity": -0.578,
+      "asset": 1.434
+    },
+    {
+      "date": "2015-10",
+      "liquidity": -0.569,
+      "asset": 1.545
+    },
+    {
+      "date": "2015-11",
+      "liquidity": -0.471,
+      "asset": 1.6
+    },
+    {
+      "date": "2015-12",
+      "liquidity": -0.549,
+      "asset": 1.541
+    },
+    {
+      "date": "2016-01",
+      "liquidity": -0.511,
+      "asset": 1.268
+    },
+    {
+      "date": "2016-02",
+      "liquidity": -0.404,
+      "asset": 1.084
+    },
+    {
+      "date": "2016-03",
+      "liquidity": -0.152,
+      "asset": 1.152
+    },
+    {
+      "date": "2016-04",
+      "liquidity": 0.013,
+      "asset": 1.113
+    },
+    {
+      "date": "2016-05",
+      "liquidity": 0.08,
+      "asset": 1.172
+    },
+    {
+      "date": "2016-06",
+      "liquidity": 0.182,
+      "asset": 1.123
+    },
+    {
+      "date": "2016-07",
+      "liquidity": 0.243,
+      "asset": 1.261
+    },
+    {
+      "date": "2016-08",
+      "liquidity": 0.235,
+      "asset": 1.337
+    },
+    {
+      "date": "2016-09",
+      "liquidity": 0.09,
+      "asset": 1.413
+    },
+    {
+      "date": "2016-10",
+      "liquidity": -0.115,
+      "asset": 1.359
+    },
+    {
+      "date": "2016-11",
+      "liquidity": -0.205,
+      "asset": 1.392
+    },
+    {
+      "date": "2016-12",
+      "liquidity": -0.282,
+      "asset": 1.424
+    },
+    {
+      "date": "2017-01",
+      "liquidity": -0.304,
+      "asset": 1.552
+    },
+    {
+      "date": "2017-02",
+      "liquidity": -0.33,
+      "asset": 1.706
+    },
+    {
+      "date": "2017-03",
+      "liquidity": -0.3,
+      "asset": 1.794
+    },
+    {
+      "date": "2017-04",
+      "liquidity": -0.283,
+      "asset": 1.876
+    },
+    {
+      "date": "2017-05",
+      "liquidity": -0.165,
+      "asset": 1.963
+    },
+    {
+      "date": "2017-06",
+      "liquidity": -0.148,
+      "asset": 1.937
+    },
+    {
+      "date": "2017-07",
+      "liquidity": -0.162,
+      "asset": 2.001
+    },
+    {
+      "date": "2017-08",
+      "liquidity": -0.194,
+      "asset": 2.033
+    },
+    {
+      "date": "2017-09",
+      "liquidity": -0.197,
+      "asset": 2.043
+    },
+    {
+      "date": "2017-10",
+      "liquidity": -0.265,
+      "asset": 2.128
+    },
+    {
+      "date": "2017-11",
+      "liquidity": -0.376,
+      "asset": 2.198
+    },
+    {
+      "date": "2017-12",
+      "liquidity": -0.442,
+      "asset": 2.202
+    },
+    {
+      "date": "2018-01",
+      "liquidity": -0.536,
+      "asset": 2.351
+    },
+    {
+      "date": "2018-02",
+      "liquidity": -0.709,
+      "asset": 2.341
+    },
+    {
+      "date": "2018-03",
+      "liquidity": -0.865,
+      "asset": 2.187
+    },
+    {
+      "date": "2018-04",
+      "liquidity": -0.878,
+      "asset": 2.073
+    },
+    {
+      "date": "2018-05",
+      "liquidity": -0.808,
+      "asset": 2.149
+    },
+    {
+      "date": "2018-06",
+      "liquidity": -0.837,
+      "asset": 2.169
+    },
+    {
+      "date": "2018-07",
+      "liquidity": -0.849,
+      "asset": 2.199
+    },
+    {
+      "date": "2018-08",
+      "liquidity": -0.774,
+      "asset": 2.344
+    },
+    {
+      "date": "2018-09",
+      "liquidity": -0.729,
+      "asset": 2.322
+    },
+    {
+      "date": "2018-10",
+      "liquidity": -0.919,
+      "asset": 1.953
+    },
+    {
+      "date": "2018-11",
+      "liquidity": -1.02,
+      "asset": 1.75
+    },
+    {
+      "date": "2018-12",
+      "liquidity": -1.004,
+      "asset": 1.327
+    },
+    {
+      "date": "2019-01",
+      "liquidity": -0.719,
+      "asset": 1.377
+    },
+    {
+      "date": "2019-02",
+      "liquidity": -0.574,
+      "asset": 1.481
+    },
+    {
+      "date": "2019-03",
+      "liquidity": -0.305,
+      "asset": 1.585
+    },
+    {
+      "date": "2019-04",
+      "liquidity": -0.142,
+      "asset": 1.753
+    },
+    {
+      "date": "2019-05",
+      "liquidity": -0.076,
+      "asset": 1.541
+    },
+    {
+      "date": "2019-06",
+      "liquidity": 0.062,
+      "asset": 1.635
+    },
+    {
+      "date": "2019-07",
+      "liquidity": 0.017,
+      "asset": 1.715
+    },
+    {
+      "date": "2019-08",
+      "liquidity": -0.009,
+      "asset": 1.636
+    },
+    {
+      "date": "2019-09",
+      "liquidity": -0.091,
+      "asset": 1.584
+    },
+    {
+      "date": "2019-10",
+      "liquidity": -0.005,
+      "asset": 1.642
+    },
+    {
+      "date": "2019-11",
+      "liquidity": 0.091,
+      "asset": 1.777
+    },
+    {
+      "date": "2019-12",
+      "liquidity": 0.099,
+      "asset": 1.913
+    },
+    {
+      "date": "2020-01",
+      "liquidity": 0.081,
+      "asset": 1.997
+    },
+    {
+      "date": "2020-02",
+      "liquidity": -0.137,
+      "asset": 1.786
+    },
+    {
+      "date": "2020-03",
+      "liquidity": -0.128,
+      "asset": 1.34
+    },
+    {
+      "date": "2020-04",
+      "liquidity": -0.016,
+      "asset": 1.528
+    },
+    {
+      "date": "2020-05",
+      "liquidity": 0.312,
+      "asset": 1.791
+    },
+    {
+      "date": "2020-06",
+      "liquidity": 0.607,
+      "asset": 2.056
+    },
+    {
+      "date": "2020-07",
+      "liquidity": 0.789,
+      "asset": 2.278
+    },
+    {
+      "date": "2020-08",
+      "liquidity": 0.947,
+      "asset": 2.389
+    },
+    {
+      "date": "2020-09",
+      "liquidity": 1.241,
+      "asset": 2.427
+    },
+    {
+      "date": "2020-10",
+      "liquidity": 1.203,
+      "asset": 2.307
+    },
+    {
+      "date": "2020-11",
+      "liquidity": 1.273,
+      "asset": 2.403
+    },
+    {
+      "date": "2020-12",
+      "liquidity": 1.266,
+      "asset": 2.452
+    },
+    {
+      "date": "2021-01",
+      "liquidity": 1.112,
+      "asset": 2.476
+    },
+    {
+      "date": "2021-02",
+      "liquidity": 0.931,
+      "asset": 2.488
+    },
+    {
+      "date": "2021-03",
+      "liquidity": 0.807,
+      "asset": 2.477
+    },
+    {
+      "date": "2021-04",
+      "liquidity": 0.674,
+      "asset": 2.489
+    },
+    {
+      "date": "2021-05",
+      "liquidity": 0.476,
+      "asset": 2.426
+    },
+    {
+      "date": "2021-06",
+      "liquidity": 0.227,
+      "asset": 2.463
+    },
+    {
+      "date": "2021-07",
+      "liquidity": 0.121,
+      "asset": 2.442
+    },
+    {
+      "date": "2021-08",
+      "liquidity": 0.081,
+      "asset": 2.46
+    },
+    {
+      "date": "2021-09",
+      "liquidity": -0.018,
+      "asset": 2.264
+    },
+    {
+      "date": "2021-10",
+      "liquidity": -0.058,
+      "asset": 2.287
+    },
+    {
+      "date": "2021-11",
+      "liquidity": -0.227,
+      "asset": 2.243
+    },
+    {
+      "date": "2021-12",
+      "liquidity": -0.218,
+      "asset": 2.183
+    },
+    {
+      "date": "2022-01",
+      "liquidity": -0.372,
+      "asset": 1.887
+    },
+    {
+      "date": "2022-02",
+      "liquidity": -0.492,
+      "asset": 1.634
+    },
+    {
+      "date": "2022-03",
+      "liquidity": -0.564,
+      "asset": 1.557
+    },
+    {
+      "date": "2022-04",
+      "liquidity": -0.749,
+      "asset": 1.195
+    },
+    {
+      "date": "2022-05",
+      "liquidity": -0.73,
+      "asset": 0.96
+    },
+    {
+      "date": "2022-06",
+      "liquidity": -0.842,
+      "asset": 0.656
+    },
+    {
+      "date": "2022-07",
+      "liquidity": -0.74,
+      "asset": 0.718
+    },
+    {
+      "date": "2022-08",
+      "liquidity": -0.775,
+      "asset": 0.64
+    },
+    {
+      "date": "2022-09",
+      "liquidity": -0.907,
+      "asset": 0.379
+    },
+    {
+      "date": "2022-10",
+      "liquidity": -0.916,
+      "asset": 0.308
+    },
+    {
+      "date": "2022-11",
+      "liquidity": -0.757,
+      "asset": 0.346
+    },
+    {
+      "date": "2022-12",
+      "liquidity": -0.556,
+      "asset": 0.177
+    },
+    {
+      "date": "2023-01",
+      "liquidity": -0.365,
+      "asset": 0.282
+    },
+    {
+      "date": "2023-02",
+      "liquidity": -0.315,
+      "asset": 0.301
+    },
+    {
+      "date": "2023-03",
+      "liquidity": -0.09,
+      "asset": 0.438
+    },
+    {
+      "date": "2023-04",
+      "liquidity": 0.027,
+      "asset": 0.495
+    },
+    {
+      "date": "2023-05",
+      "liquidity": -0.061,
+      "asset": 0.642
+    },
+    {
+      "date": "2023-06",
+      "liquidity": -0.129,
+      "asset": 0.86
+    },
+    {
+      "date": "2023-07",
+      "liquidity": -0.227,
+      "asset": 1.053
+    },
+    {
+      "date": "2023-08",
+      "liquidity": -0.204,
+      "asset": 1.072
+    },
+    {
+      "date": "2023-09",
+      "liquidity": -0.31,
+      "asset": 0.913
+    },
+    {
+      "date": "2023-10",
+      "liquidity": -0.411,
+      "asset": 0.751
+    },
+    {
+      "date": "2023-11",
+      "liquidity": -0.289,
+      "asset": 0.92
+    },
+    {
+      "date": "2023-12",
+      "liquidity": -0.141,
+      "asset": 1.143
+    },
+    {
+      "date": "2024-01",
+      "liquidity": -0.184,
+      "asset": 1.265
+    },
+    {
+      "date": "2024-02",
+      "liquidity": -0.204,
+      "asset": 1.484
+    },
+    {
+      "date": "2024-03",
+      "liquidity": -0.175,
+      "asset": 1.62
+    },
+    {
+      "date": "2024-04",
+      "liquidity": -0.212,
+      "asset": 1.52
+    },
+    {
+      "date": "2024-05",
+      "liquidity": -0.3,
+      "asset": 1.66
+    },
+    {
+      "date": "2024-06",
+      "liquidity": -0.452,
+      "asset": 1.885
+    },
+    {
+      "date": "2024-07",
+      "liquidity": -0.474,
+      "asset": 1.931
+    },
+    {
+      "date": "2024-08",
+      "liquidity": -0.424,
+      "asset": 1.94
+    },
+    {
+      "date": "2024-09",
+      "liquidity": -0.359,
+      "asset": 1.999
+    },
+    {
+      "date": "2024-10",
+      "liquidity": -0.315,
+      "asset": 1.974
+    },
+    {
+      "date": "2024-11",
+      "liquidity": -0.297,
+      "asset": 2.124
+    },
+    {
+      "date": "2024-12",
+      "liquidity": -0.324,
+      "asset": 2.163
+    },
+    {
+      "date": "2025-01",
+      "liquidity": -0.319,
+      "asset": 2.186
+    },
+    {
+      "date": "2025-02",
+      "liquidity": -0.409,
+      "asset": 2.023
+    },
+    {
+      "date": "2025-03",
+      "liquidity": -0.51,
+      "asset": 1.645
+    },
+    {
+      "date": "2025-04",
+      "liquidity": -0.476,
+      "asset": 1.469
+    },
+    {
+      "date": "2025-05",
+      "liquidity": -0.381,
+      "asset": 1.671
+    },
+    {
+      "date": "2025-06",
+      "liquidity": -0.177,
+      "asset": 1.956
+    },
+    {
+      "date": "2025-07",
+      "liquidity": -0.075,
+      "asset": 2.168
+    },
+    {
+      "date": "2025-08",
+      "liquidity": -0.047,
+      "asset": 2.257
+    },
+    {
+      "date": "2025-09",
+      "liquidity": -0.021,
+      "asset": 2.379
+    },
+    {
+      "date": "2025-10",
+      "liquidity": -0.051,
+      "asset": 2.439
+    },
+    {
+      "date": "2025-11",
+      "liquidity": -0.088,
+      "asset": 2.438
+    },
+    {
+      "date": "2025-12",
+      "liquidity": -0.099,
+      "asset": 2.346
+    },
+    {
+      "date": "2026-01",
+      "liquidity": -0.038,
+      "asset": 2.265
+    },
+    {
+      "date": "2026-02",
+      "liquidity": -0.081,
+      "asset": 2.065
+    },
+    {
+      "date": "2026-03",
+      "liquidity": -0.285,
+      "asset": 1.787
+    },
+    {
+      "date": "2026-04",
+      "liquidity": -0.207,
+      "asset": 2.021
+    },
+    {
+      "date": "2026-05",
+      "liquidity": -0.09,
+      "asset": 2.26
+    },
+    {
+      "date": "2026-06",
+      "liquidity": -0.07,
+      "asset": 2.256
+    },
+    {
+      "date": "2026-07",
+      "liquidity": -0.215,
+      "asset": 2.104
+    },
+    {
+      "date": "2026-08",
+      "liquidity": -0.226,
+      "asset": 2.082
+    },
+    {
+      "date": "2026-09",
+      "liquidity": -0.193,
+      "asset": 2.066
+    },
+    {
+      "date": "2026-10",
+      "liquidity": -0.233,
+      "asset": 1.87
+    },
+    {
+      "date": "2026-11",
+      "liquidity": -0.347,
+      "asset": 1.646
+    },
+    {
+      "date": "2026-12",
+      "liquidity": -0.292,
+      "asset": 1.576
+    }
+  ]
+}

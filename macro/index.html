@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E2624'/%3E%3Cpath d='M5 19c4-4 7-4 11 0s7 4 11 0' fill='none' stroke='%23E9EEEB' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/assets/tokens.css">
-<link rel="stylesheet" href="assets/macro.css?v=6">
+<link rel="stylesheet" href="assets/macro.css?v=9">
 </head>
 <body>
 <a class="skip" href="#main">跳到主要内容</a>
@@ -34,9 +34,10 @@
       <div class="hero-copy">
         <p class="hero-meta">知识框架 · 非实时行情 · 更新于 <time id="updated">—</time></p>
         <h1 id="page-title">经济潮汐图谱</h1>
-        <p class="lede">把流动性、周期、政策与资产价格放在同一张图上。先选时间尺度，再沿着传导链往下看。</p>
+        <p class="lede"><span>把流动性、周期、政策与资产价格放在同一张图上。</span><span>先选时间尺度，再沿着传导链往下看。</span></p>
         <nav class="section-links" aria-label="页面章节">
           <a href="#latest">最新数据</a>
+          <a href="#liquidity">流动性</a>
           <a href="#overview">总览</a>
           <a href="#chains">传导链</a>
           <a href="#assets">资产地图</a>
@@ -99,6 +100,42 @@
         <p class="latest-meta" id="latest-meta">正在读取最新观察值…</p>
       </div>
       <div class="obs-grid" id="observation-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="section liquidity-section" id="liquidity" aria-labelledby="liquidity-title">
+      <header class="section-head section-head--split">
+        <div>
+          <p class="card-kicker">洪灏框架 · 公开数据代理</p>
+          <h2 id="liquidity-title">全球流动性领先指标</h2>
+          <p class="section-intro">洪灏所说的“白线”没有公开完整公式。这里用央行扩表、美元、实际利率、信用利差和金融条件构造透明代理，观察它如何领先风险资产约 3–6 个月。</p>
+        </div>
+        <div class="liquidity-control">
+          <span class="liquidity-control-label">领先月数</span>
+          <div class="segmented" id="liquidity-lead" role="radiogroup" aria-label="选择领先月数">
+            <label><input type="radio" name="liquidity-lead" value="3"><span>3 个月</span></label>
+            <label><input type="radio" name="liquidity-lead" value="6" checked><span>6 个月</span></label>
+          </div>
+        </div>
+      </header>
+      <div class="liquidity-board">
+        <div class="liquidity-stats" id="liquidity-stats" aria-live="polite"></div>
+        <figure class="liquidity-figure" aria-label="全球流动性代理指数与纳指领先对照图">
+          <div class="liquidity-legend">
+            <span class="liquidity-legend-item"><i class="liquidity-swatch liquidity-swatch--index"></i>流动性代理</span>
+            <span class="liquidity-legend-item"><i class="liquidity-swatch liquidity-swatch--asset"></i>纳指（左移 <b id="liquidity-lead-label">6</b> 个月）</span>
+            <span class="liquidity-legend-note">右侧浅色区 = 领先窗口</span>
+          </div>
+          <div class="liquidity-chart-shell">
+            <svg class="liquidity-chart" id="liquidity-chart" role="img" aria-label="全球流动性代理指数与纳指对照图"></svg>
+            <div class="liquidity-tooltip" id="liquidity-tooltip" hidden></div>
+          </div>
+          <figcaption class="liquidity-caption" id="liquidity-caption"></figcaption>
+        </figure>
+        <details class="liquidity-method">
+          <summary>口径、分项与数据源</summary>
+          <div class="liquidity-method-body" id="liquidity-method-body"></div>
+        </details>
+      </div>
     </section>
 
     <section class="section" id="overview" aria-labelledby="overview-title">
@@ -181,7 +218,7 @@
           <li><span>建</span><code>python3 macro/build_atlas.py</code></li>
           <li><span>预览</span><code>http://127.0.0.1:8000/macro/</code></li>
         </ol>
-        <p class="method-note">当前刷新脚本覆盖中国 PMI/CPI/PPI/M1−M2、美国 CPI/PPI、美国国债平均利率与收益率曲线、美联储净流动性、SOFR−EFFR、OFR FSI、FAO 食品价格指数；其他指标可通过 <code>--input</code> 并入手工 JSON。</p>
+        <p class="method-note">当前刷新脚本覆盖中国 PMI/CPI/PPI/M1−M2、美国 CPI/PPI、美国国债平均利率与收益率曲线、美联储净流动性、SOFR−EFFR、OFR FSI、FAO 食品价格指数，并生成全球流动性领先指标的公开数据代理历史序列；其他指标可通过 <code>--input</code> 并入手工 JSON。</p>
       </div>
       <aside class="method-side">
         <div class="method-box">
@@ -225,8 +262,8 @@
 </div>
 
 <noscript><p class="status">这个页面需要启用 JavaScript 才能展示周期图谱。</p></noscript>
-<script src="data/atlas.js?v=3"></script>
-<script src="assets/macro.js?v=3"></script>
+<script src="data/atlas.js?v=4"></script>
+<script src="assets/macro.js?v=6"></script>
 <script src="/pwa.js" defer></script>
 </body>
 </html>

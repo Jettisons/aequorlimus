@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -12,6 +13,7 @@ ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "data" / "atlas.json"
 TARGET = ROOT / "data" / "atlas.js"
 OBSERVATIONS = ROOT / "data" / "observations.json"
+LIQUIDITY = ROOT / "data" / "liquidity.json"
 
 
 def fail(message: str) -> None:
@@ -29,6 +31,10 @@ def unique_ids(items: list[dict], label: str) -> set[str]:
     require(all(isinstance(item_id, str) and item_id for item_id in ids), f"{label} has an empty id")
     require(len(ids) == len(set(ids)), f"{label} has duplicate ids")
     return set(ids)
+
+
+def finite_number(value: object) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
 def main() -> None:
@@ -108,6 +114,23 @@ def main() -> None:
             "items": observations,
         }
 
+    liquidity_points = 0
+    if LIQUIDITY.exists():
+        liquidity = json.loads(LIQUIDITY.read_text(encoding="utf-8"))
+        points = liquidity.get("points", [])
+        components = liquidity.get("components", [])
+        require(isinstance(points, list) and len(points) >= 12, "liquidity points must be a list with history")
+        require(isinstance(components, list) and len(components) >= 6, "liquidity components must be a list")
+        require(isinstance(liquidity.get("summary"), dict), "liquidity summary is missing")
+        dates = [point.get("date") for point in points]
+        require(all(isinstance(date, str) and date for date in dates), "liquidity point has an empty date")
+        require(len(dates) == len(set(dates)), "liquidity points have duplicate dates")
+        require(dates == sorted(dates), "liquidity points must be sorted by date")
+        for point in points:
+            require(finite_number(point.get("liquidity")), f"liquidity point {point.get('date')} has no value")
+        data["liquidity"] = liquidity
+        liquidity_points = len(points)
+
     payload = json.dumps(data, ensure_ascii=False, indent=2)
     TARGET.write_text("window.MACRO_ATLAS = " + payload + ";\n", encoding="utf-8")
 
@@ -118,7 +141,8 @@ def main() -> None:
         f"{len(data['regions'])} regions, "
         f"{len(data['details'])} detail nodes, "
         f"{sum(len(g['items']) for g in data['indicatorGroups'])} indicators, "
-        f"{len(observations)} observations"
+        f"{len(observations)} observations, "
+        f"{liquidity_points} liquidity months"
     )
     print(f"updated: {data['meta'].get('updated', 'unknown')}")
     print(f"wrote: {TARGET}")

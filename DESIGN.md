@@ -31,10 +31,11 @@
 ## 2. 栅格与布局（Carbon 2x Grid）
 
 - **基础单位**：8px mini unit；所有列宽、间距、组件尺寸都是 2/4/8 的倍数。
-- **栅格**：**16 列**，最大内容宽 **`.size-page = 1120px`**（`--size-page`），桌面端沟槽 **32px**（`--grid-gutter`），≤672px 时沟槽 16px。
+- **栅格**：**16 列**，常规最大内容宽 **1120px**（`--size-page`），数据密集页可使用 **1440px**（`--size-page-wide`）；桌面端沟槽 **32px**（`--grid-gutter`），≤672px 时沟槽 16px。
 - **页面边距**：`--page-margin: clamp(16px, 3.2vw, 40px)`，移动端最小 16px。
 - **内容宽度令牌**：
   - 页面容器 `--size-page: 1120px`
+  - 宽屏数据容器 `--size-page-wide: 1440px`（`/macro/` 周期图谱）
   - 文章正文 `--size-reading: 780px`（居中）
   - 搜索框 `--size-search: 760px`
   - 摘要行宽 `--size-summary: 82ch`
@@ -161,7 +162,7 @@ Carbon spacing scale，全部通过 `--space-*` token 使用，**禁止写裸数
 | sm | `--bp-sm` | 320px | 最小支持宽度；单列 |
 | md | `--bp-md` | 672px | 主断点：页边距收紧、图表高度 480→360、导航换行、顶栏顶对齐 |
 | lg | `--bp-lg` | 1056px | 桌面完整布局（16 列、32px 沟槽） |
-| xlg | `--bp-xlg` | 1312px | 宽屏，内容仍限制 1120px |
+| xlg | `--bp-xlg` | 1312px | 宽屏，数据密集页可使用 `--size-page-wide: 1440px` |
 | max | `--bp-max` | 1584px | Carbon 最大栅格宽（本站内容不扩展到） |
 
 - 采用 **desktop-first 的 max-width 媒体查询**（现有 CSS 约定），统一使用 672px 单断点；新增复杂布局才使用 1056px。
