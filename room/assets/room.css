@@ -383,6 +383,32 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   0%, 100% { transform: translateY(0); opacity: .55; }
   50% { transform: translateY(-6px); opacity: 1; }
 }
+.room-zones {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.room-zone {
+  position: absolute;
+  bottom: var(--space-03);
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-01) var(--space-03);
+  border: 1px solid var(--room-ink);
+  border-radius: var(--radius-xs);
+  background: color-mix(in srgb, var(--room-wood-dark) 86%, transparent);
+  box-shadow: var(--shadow-1);
+  color: var(--room-paper-light);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-12);
+  letter-spacing: var(--tracking-wide);
+  line-height: var(--line-height-snug);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.room-zone--bed { left: 18%; }
+.room-zone--studio { left: 55%; }
+.room-zone--study { left: 86%; }
 
 .room-dialogue {
   display: flex;

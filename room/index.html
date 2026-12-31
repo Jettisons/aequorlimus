@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OpenClaw 的小屋 · Aequorlimus</title>
-<meta name="description" content="OpenClaw 的像素拍照小屋：她在相机前为你生产图片，实时显示工作状态与今日出片。">
+<meta name="description" content="OpenClaw 的像素小屋：卧室、照相房和电脑房，实时显示她是睡觉、查资料还是在相机前出片。">
 <meta name="theme-color" content="#E9EEEB">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E2624'/%3E%3Cpath d='M5 19c4-4 7-4 11 0s7 4 11 0' fill='none' stroke='%23E9EEEB' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/assets/tokens.css">
-<link rel="stylesheet" href="assets/room.css?v=3">
+<link rel="stylesheet" href="assets/room.css?v=5">
 </head>
 <body class="room-app" data-mode="shooting">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -35,7 +35,7 @@
       <div>
         <p class="room-kicker"><span class="room-kicker-dot" aria-hidden="true"></span> OPENCLAW 的小屋 · 更新于 <time id="room-updated">—</time></p>
         <h1 id="page-title">OpenClaw 的小屋</h1>
-        <p class="room-lede">灯亮着，相机架好了。她在这里为你拍照、出片，再把成片一张张收好。</p>
+        <p class="room-lede">小屋分成卧室、照相房和电脑房。她会在相机前出片，也会去电脑前查资料，累了就回床上睡一会儿。</p>
       </div>
       <p class="room-key-hint"><kbd>空格</kbd> 可以让她试拍一张</p>
     </section>
@@ -55,6 +55,11 @@
             <span id="room-online">连接中…</span>
           </div>
           <span class="room-zzz" aria-hidden="true">z z</span>
+          <div class="room-zones" aria-hidden="true">
+            <span class="room-zone room-zone--bed">卧室</span>
+            <span class="room-zone room-zone--studio">照相房</span>
+            <span class="room-zone room-zone--study">电脑房</span>
+          </div>
         </div>
 
         <div class="room-dialogue" aria-live="polite">
@@ -83,7 +88,7 @@
         </div>
       </div>
       <div class="room-caption-row">
-        <p class="room-caption">画面里的她在相机前出片；右侧数据来自 OpenClaw 状态快照，每 15 秒自动刷新，不包含 token。</p>
+        <p class="room-caption">卧室睡觉、电脑房查资料、照相房出片；状态来自 OpenClaw 快照，每 15 秒自动刷新，不包含 token。</p>
         <p class="room-caption" id="room-sync-note">正在连接状态快照…</p>
       </div>
     </section>
@@ -92,7 +97,7 @@
       <header class="room-dashboard-head">
         <div>
           <h2 id="room-dashboard-title">她的工作台</h2>
-          <p class="room-section-intro">状态来自 OpenClaw 网关与本机相册快照。场景负责陪伴，数据负责说明她刚刚做了什么。</p>
+          <p class="room-section-intro">状态来自 OpenClaw 网关与本机相册快照；她所在的房间会随状态切换：卧室休息、电脑房查资料、照相房出片。</p>
         </div>
         <p class="room-sync-note" id="room-dashboard-sync">等待状态快照…</p>
       </header>
@@ -127,7 +132,7 @@
     <span>更新于 <time id="room-footer-updated">—</time></span>
   </footer>
 </div>
-<script src="assets/room-scene.js?v=5"></script>
+<script src="assets/room-scene.js?v=6"></script>
 <script src="assets/room.js?v=2"></script>
 <script src="/pwa.js" defer></script>
 </body>

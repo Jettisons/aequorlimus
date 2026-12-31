@@ -2,6 +2,8 @@
 
 `room/` 是 Aequorlimus 的像素风状态页：OpenClaw 站在小房间的相机前拍照出片，页面同时展示在线状态、当前活动、今日出片、相册总数与会话信息。
 
+房间分为三个区域：卧室（离线时 Kiko 在床上睡觉）、照相房（出片时站在相机前）、电脑房（查阅资料时坐在电脑前工作）。`status.json` 的 `mode` 取值为 `shooting` / `research` / `idle` / `offline`，`room-scene.js` 根据它切换人物所在区域。
+
 ## 文件
 
 - `index.html`：页面结构与 Canvas 像素场景容器

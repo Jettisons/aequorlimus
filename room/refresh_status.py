@@ -132,16 +132,15 @@ def build_snapshot(args: argparse.Namespace) -> dict:
 
     photos_today, photos_total, last_photo = media_stats(args.media_dirs)
 
-    recent_activity = None
-    for candidate in (last_activity, last_photo):
-        if candidate and (recent_activity is None or candidate > recent_activity):
-            recent_activity = candidate
-    actively_working = bool(
-        recent_activity and now - recent_activity <= dt.timedelta(minutes=30)
+    recent_photo = bool(
+        last_photo and now - last_photo <= dt.timedelta(minutes=15)
+    )
+    recent_activity = bool(
+        last_activity and now - last_activity <= dt.timedelta(minutes=30)
     )
 
     if online:
-        if actively_working:
+        if recent_photo:
             mode = "shooting"
             status_label = "正在拍照"
             headline = "正在为你生产图片"
@@ -152,11 +151,16 @@ def build_snapshot(args: argparse.Namespace) -> dict:
                 )
             else:
                 detail = "布好光、按下快门，再把照片整理进今天的相册。"
+        elif recent_activity:
+            mode = "research"
+            status_label = "查阅资料"
+            headline = "正在电脑房查阅资料"
+            detail = "翻资料、对数据、做笔记；电脑屏幕亮着，她在电脑前专注工作。"
         else:
             mode = "idle"
             status_label = "待机中"
-            headline = "相机架好了，在等你派活"
-            detail = "灯和相机都就位；有新的出片任务，她会马上开拍。"
+            headline = "小屋收拾好了，在等你派活"
+            detail = "卧室、照相房和电脑房都亮着灯；有新任务，她就会去忙。"
     else:
         mode = "offline"
         status_label = "离线休息"

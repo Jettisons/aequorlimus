@@ -145,7 +145,7 @@
     desk: { ax: 413, ay: 244, nx: 414, ny: 246, s: 0.66 },
     camera: { ax: 146, ay: 250, nx: 212, ny: 250, s: 0.62 },
     rug: { ax: 268, ay: 239, nx: 268, ny: 239, s: 0.78 },
-    cat: { ax: 340, ay: 268, nx: 348, ny: 260, s: 0.72 },
+    cat: { ax: 340, ay: 268, nx: 100, ny: 272, s: 0.72 },
     prop: { ax: 28, ay: 274, nx: 132, ny: 274, s: 0.68 },
     photos: { ax: 152, ay: 38, nx: 174, ny: 64, s: 1.0 }
   };
@@ -237,6 +237,11 @@
     for (var i = 0; i < 8; i++) {
       R(g, 40 + i * 56, 134 + (i % 3) * 3, 22, 1, alpha(paperLight, 0.16));
     }
+    // subtle zone washes: bedroom | studio | computer room
+    R(g, 0, 0, 176, 126, alpha(accent, 0.045));
+    R(g, 0, 126, 176, H - 126, alpha(accent, 0.035));
+    R(g, 352, 0, W - 352, 126, alpha(secondary, 0.075));
+    R(g, 352, 126, W - 352, H - 126, alpha(secondary, 0.055));
   }
 
   function drawRug(g) {
@@ -384,16 +389,43 @@
       R(g, 407, dy + 7, 8, 4, P.woodDark);
       R(g, 409, dy + 8, 4, 2, P.apron);
     }
-    R(g, 386, 140, 48, 30, P.camera);
-    R(g, 386, 140, 48, 3, P.cameraLight);
-    R(g, 386, 166, 48, 4, P.cameraMid);
-    R(g, 392, 134, 30, 8, P.paperLight);
-    R(g, 394, 132, 26, 3, P.wallShade);
-    R(g, 392, 148, 36, 9, P.woodDark);
-    R(g, 395, 151, 30, 2, P.cameraMid);
-    R(g, 392, 145, 6, 3, P.apron);
-    R(g, 426, 144, 4, 4, P.paperLight);
-    R(g, 406, 142, 8, 2, P.cameraMid);
+    // computer monitor
+    R(g, 386, 138, 48, 28, P.camera);
+    R(g, 386, 138, 48, 3, P.cameraLight);
+    R(g, 386, 162, 48, 4, P.cameraMid);
+    R(g, 390, 142, 40, 18, P.outline);
+    R(g, 391, 143, 38, 16, P.skyNightTop);
+    R(g, 404, 166, 12, 4, P.cameraMid);
+    R(g, 398, 170, 24, 4, P.cameraMid);
+    R(g, 398, 170, 24, 1, P.cameraLight);
+    R(g, 426, 140, 4, 3, P.apron);
+    R(g, 428, 142, 2, 1, P.apronLight);
+    // keyboard and mouse
+    R(g, 388, 171, 38, 7, P.outline);
+    R(g, 389, 172, 36, 5, P.paperLight);
+    R(g, 389, 176, 36, 1, P.wallShade);
+    for (var kx = 392; kx < 424; kx += 4) {
+      R(g, kx, 173, 2, 1, P.wallShade);
+      R(g, kx + 1, 175, 2, 1, P.wallShade);
+    }
+    R(g, 430, 172, 6, 5, P.outline);
+    R(g, 431, 173, 4, 3, P.paperLight);
+    // PC tower beside the desk
+    R(g, 448, 196, 24, 40, P.outline);
+    R(g, 450, 198, 20, 36, P.camera);
+    R(g, 450, 198, 20, 3, P.cameraLight);
+    R(g, 453, 203, 14, 2, P.cameraMid);
+    R(g, 453, 207, 14, 2, P.cameraMid);
+    R(g, 453, 212, 8, 10, P.woodDark);
+    R(g, 455, 214, 4, 4, P.glass);
+    R(g, 463, 200, 3, 3, P.apron);
+    R(g, 463, 224, 4, 6, P.apron);
+    R(g, 463, 226, 4, 2, P.apronLight);
+    // notebook
+    R(g, 372, 165, 14, 8, P.outline);
+    R(g, 373, 166, 12, 6, P.paperLight);
+    R(g, 373, 166, 12, 2, P.apron);
+    R(g, 375, 169, 8, 1, P.wallShade);
     R(g, 358, 158, 12, 12, P.apron);
     R(g, 358, 158, 12, 2, P.apronLight);
     R(g, 370, 161, 3, 6, P.apron);
@@ -403,8 +435,6 @@
     R(g, 448, 134, 22, 12, P.apron);
     R(g, 448, 134, 22, 3, P.apronLight);
     R(g, 452, 146, 14, 2, P.apronDark);
-    R(g, 438, 160, 32, 10, P.woodDark);
-    R(g, 440, 162, 28, 2, P.wood);
   }
 
   function drawForegroundProps(g) {
@@ -513,14 +543,78 @@
     R(g, 110, 238, 8, 2, P.blouseShade);
   }
 
+  function drawZoneMats(g) {
+    // bedroom rug under the bed and cat
+    R(g, 18, 214, 86, 60, P.rugDark);
+    R(g, 21, 217, 80, 54, P.rugCream);
+    R(g, 25, 221, 72, 46, P.rug);
+    R(g, 28, 224, 66, 40, P.rugField);
+    for (var bx = 30; bx < 92; bx += 12) {
+      R(g, bx, 219, 5, 2, P.rugSea);
+      R(g, bx, 265, 5, 2, P.rugSea);
+    }
+    R(g, 60, 238, 12, 8, P.rugSea);
+    R(g, 64, 242, 4, 4, P.rugCream);
+    // computer room rug (cooler teal)
+    R(g, 356, 214, 118, 60, P.seaDeep);
+    R(g, 359, 217, 112, 54, P.rugCream);
+    R(g, 363, 221, 104, 46, P.rugSea);
+    R(g, 366, 224, 98, 40, P.seaLight);
+    for (var cx = 370; cx < 462; cx += 14) {
+      R(g, cx, 219, 6, 2, P.seaDeep);
+      R(g, cx, 265, 6, 2, P.seaDeep);
+    }
+    R(g, 410, 240, 14, 8, P.rugSea);
+    R(g, 414, 244, 6, 4, P.rugCream);
+  }
+
+  function drawDivider(g, x) {
+    R(g, x + 4, 4, 8, 150, alpha(ink, 0.10));
+    R(g, x - 5, 0, 10, 156, P.outline);
+    R(g, x - 4, 0, 8, 154, P.woodDark);
+    R(g, x - 3, 0, 2, 154, P.woodLight);
+    R(g, x + 2, 0, 2, 154, P.woodMid);
+    R(g, x - 9, 0, 18, 8, P.woodDark);
+    R(g, x - 8, 1, 16, 2, P.woodLight);
+    R(g, x - 4, 58, 8, 3, P.woodMid);
+    R(g, x - 11, 146, 22, 10, P.outline);
+    R(g, x - 10, 148, 20, 7, P.woodDark);
+    R(g, x - 9, 148, 18, 2, P.woodLight);
+  }
+
+  function drawPhotoCart(g) {
+    shadowRows(g, 341, 242, 20, 4, 0.16);
+    R(g, 326, 208, 30, 6, P.woodDark);
+    R(g, 328, 208, 26, 3, P.woodLight);
+    R(g, 328, 214, 4, 28, P.woodDark);
+    R(g, 350, 214, 4, 28, P.woodDark);
+    R(g, 334, 220, 16, 20, P.wood);
+    R(g, 334, 220, 16, 2, P.woodHi);
+    R(g, 340, 228, 4, 3, P.apron);
+    // instant photo printer
+    R(g, 328, 184, 26, 24, P.camera);
+    R(g, 328, 184, 26, 3, P.cameraLight);
+    R(g, 328, 204, 26, 4, P.cameraMid);
+    R(g, 333, 180, 16, 4, P.paperLight);
+    R(g, 335, 178, 12, 2, P.wallShade);
+    R(g, 330, 195, 20, 7, P.woodDark);
+    R(g, 333, 197, 14, 2, P.cameraMid);
+    R(g, 331, 190, 4, 3, P.apron);
+    R(g, 347, 189, 4, 4, P.paperLight);
+  }
+
   function drawStaticBackground() {
     drawWallAndFloor(bg);
+    drawZoneMats(bg);
+    drawDivider(bg, 176);
+    drawDivider(bg, 350);
     drawBed(bg);
     withT(bg, T.rug, drawRug);
     withT(bg, T.backdrop, drawBackdrop);
     withT(bg, T.cabinet, drawCabinet);
     withT(bg, T.shelf, drawShelf);
     withT(bg, T.desk, drawDesk);
+    drawPhotoCart(bg);
     withT(bg, T.prop, drawForegroundProps);
     drawFloorPhotos(bg);
     withT(bg, T.window, drawWindowHardware);
@@ -701,6 +795,15 @@
   }
   function shoot() {
     if (state.mode === "offline") return;
+    if (state.mode === "research") {
+      state.mode = "shooting";
+      state.returnMode = "research";
+      window.clearTimeout(state.returnTimer);
+      state.returnTimer = window.setTimeout(function () {
+        if (state.returnMode === "research" && state.mode === "shooting") state.mode = "research";
+        state.returnMode = null;
+      }, 1600);
+    }
     state.flashT = 0.72;
     state.poseT = 1.15;
     spawnPrint();
@@ -737,7 +840,7 @@
       state.blinkT = 0.16;
       state.nextBlink = 2.4 + Math.random() * 2.8;
     }
-    if (state.poseT <= 0 && state.waveT <= 0 && state.mode !== "offline" && Math.sin(state.t * 0.31) > 0.985) {
+    if (state.poseT <= 0 && state.waveT <= 0 && (state.mode === "shooting" || state.mode === "idle") && Math.sin(state.t * 0.31) > 0.985) {
       state.waveT = 1.8;
     }
     for (var i = state.prints.length - 1; i >= 0; i--) {
@@ -1059,7 +1162,7 @@
     }
   }
   function drawAssistant(g) {
-    if (state.mode === "offline") return;
+    if (state.mode === "offline" || state.mode === "research") return;
     var t = state.t;
     var pose = "idle";
     if (state.poseT > 0) pose = "pose";
@@ -1141,6 +1244,84 @@
     R(g, 68, by + 11, 6, 4, P.skin);
     R(g, 68, by + 11, 4, 1, P.skinLight);
   }
+  function drawKikoAtComputer(g) {
+    var frame = reduceMotion ? 0 : (Math.floor(state.t * 4) % 2);
+    var hy = frame ? 2 : 0;
+    // wooden chair
+    shadowRows(g, 394, 252, 18, 4, 0.18);
+    R(g, 378, 238, 4, 16, P.outline);
+    R(g, 380, 238, 2, 14, P.woodDark);
+    R(g, 404, 238, 4, 16, P.outline);
+    R(g, 406, 238, 2, 14, P.woodDark);
+    R(g, 372, 206, 10, 28, P.outline);
+    R(g, 374, 208, 6, 24, P.woodDark);
+    R(g, 375, 208, 2, 22, P.woodLight);
+    R(g, 378, 212, 1, 16, P.wood);
+    R(g, 375, 230, 34, 9, P.outline);
+    R(g, 377, 231, 30, 7, P.wood);
+    R(g, 377, 231, 30, 2, P.woodLight);
+    R(g, 377, 236, 30, 1, P.woodDark);
+    // cat ears
+    R(g, 380, 192, 10, 12, P.outline);
+    R(g, 382, 188, 6, 4, P.outline);
+    R(g, 382, 194, 8, 10, P.kikoHair);
+    R(g, 384, 190, 4, 4, P.kikoHair);
+    R(g, 384, 196, 4, 6, P.pink);
+    R(g, 394, 192, 10, 12, P.outline);
+    R(g, 398, 188, 6, 4, P.outline);
+    R(g, 396, 194, 8, 10, P.kikoHair);
+    R(g, 400, 190, 4, 4, P.kikoHair);
+    R(g, 400, 196, 4, 6, P.pink);
+    // black bob hair
+    R(g, 376, 196, 34, 28, P.outline);
+    R(g, 378, 198, 30, 26, P.kikoHair);
+    R(g, 380, 198, 12, 2, P.kikoHairHi);
+    // face, turned toward the screen
+    R(g, 392, 204, 20, 16, P.outline);
+    R(g, 394, 206, 16, 14, P.skin);
+    R(g, 408, 210, 2, 9, P.skinShade);
+    R(g, 378, 202, 14, 20, P.kikoHair);
+    R(g, 388, 200, 22, 8, P.kikoHair);
+    R(g, 394, 206, 2, 4, P.kikoHair);
+    R(g, 400, 206, 2, 3, P.kikoHair);
+    R(g, 406, 206, 4, 10, P.kikoHair);
+    R(g, 401, 210, 4, 4, P.ink);
+    R(g, 402, 212, 3, 2, P.amber);
+    R(g, 403, 210, 1, 1, P.glint);
+    R(g, 399, 216, 4, 2, P.pink);
+    R(g, 407, 217, 2, 1, P.apron);
+    // neck and white outfit
+    R(g, 394, 220, 4, 4, P.skinShade);
+    R(g, 394, 220, 4, 2, P.skin);
+    R(g, 384, 236, 20, 10, P.outline);
+    R(g, 386, 238, 16, 7, P.blouse);
+    R(g, 390, 239, 1, 5, P.blouseShade);
+    R(g, 395, 239, 1, 5, P.blouseShade);
+    R(g, 400, 239, 1, 5, P.blouseShade);
+    R(g, 386, 234, 14, 3, P.skin);
+    R(g, 398, 234, 2, 3, P.skinShade);
+    R(g, 384, 222, 18, 13, P.outline);
+    R(g, 386, 224, 14, 10, P.blouse);
+    R(g, 398, 224, 2, 10, P.blouseShade);
+    R(g, 392, 224, 4, 2, P.skin);
+    // leg tucked forward
+    R(g, 402, 242, 10, 5, P.outline);
+    R(g, 404, 243, 8, 3, P.skin);
+    R(g, 408, 243, 6, 4, P.blouse);
+    R(g, 408, 246, 6, 1, P.blouseShade);
+    // typing arm
+    R(g, 402, 223, 10, 5, P.outline);
+    R(g, 403, 224, 8, 3, P.blouse);
+    linePixels(g, 409, 226, 415, 207 + hy, 3, P.outline);
+    linePixels(g, 409, 226, 415, 207 + hy, 1, P.blouse);
+    R(g, 412, 204 + hy, 7, 5, P.outline);
+    R(g, 413, 205 + hy, 5, 3, P.skin);
+    R(g, 413, 205 + hy, 3, 1, P.skinLight);
+    // monitor glow on her bangs
+    g.globalAlpha = 0.14;
+    R(g, 393, 200, 18, 8, P.glass);
+    g.globalAlpha = 1;
+  }
   function drawPolaroid(g, variant) {
     R(g, 0, 0, 18, 22, P.outline);
     R(g, 1, 1, 16, 20, P.paperLight);
@@ -1175,7 +1356,7 @@
     var stack = Math.min(6, 2 + Math.floor(state.photosToday / 3));
     for (var i = 0; i < stack; i++) {
       g.save();
-      g.translate(438 + (i % 2) * 1.5, 196 - i * 1.6);
+      g.translate(341 + (i % 2) * 1.5, 181 - i * 1.6);
       g.rotate((i % 3 - 1) * 0.04);
       R(g, -5, -4, 10, 5, P.outline);
       R(g, -4, -3, 8, 3, P.paperLight);
@@ -1190,10 +1371,10 @@
       var e = 1 - Math.pow(1 - u, 3);
       var sx = 219;
       var sy = 198;
-      var ex = 438;
-      var ey = 192;
-      var cx = 330;
-      var cy = 78;
+      var ex = 341;
+      var ey = 180;
+      var cx = 300;
+      var cy = 88;
       var x = (1 - e) * (1 - e) * sx + 2 * (1 - e) * e * cx + e * e * ex;
       var y = (1 - e) * (1 - e) * sy + 2 * (1 - e) * e * cy + e * e * ey;
       var rot = Math.sin(e * Math.PI) * pr.spin;
@@ -1255,10 +1436,27 @@
       g.globalAlpha = 1;
     }
   }
-  function drawPrinterLed(g) {
-    if (reduceMotion) return;
-    var on = Math.sin(state.t * 4.5) > 0;
-    R(g, 429, 144, 3, 3, on ? P.paperLight : P.apron);
+  function drawComputerScreen(g) {
+    if (state.mode === "offline") return;
+    var research = state.mode === "research";
+    var t = state.t;
+    if (research) {
+      g.globalAlpha = 0.16;
+      R(g, 384, 136, 52, 32, P.glass);
+      g.globalAlpha = 1;
+    }
+    R(g, 393, 145, 34, 2, research ? P.apron : P.cameraMid);
+    var rows = research ? 5 : 3;
+    for (var i = 0; i < rows; i++) {
+      var w = research
+        ? 7 + Math.round((Math.sin(t * 1.25 + i * 1.7) * 0.5 + 0.5) * (26 - i * 3))
+        : 12 + (i % 3) * 5;
+      var color = research ? (i % 2 ? P.glint : P.rugSea) : P.cameraMid;
+      R(g, 394, 149 + i * 3, w, 2, color);
+    }
+    if (research && !reduceMotion && Math.floor(t * 2.2) % 2 === 0) {
+      R(g, 414, 158, 2, 2, P.glint);
+    }
   }
   function drawSparks(g) {
     for (var i = 0; i < state.sparks.length; i++) {
@@ -1294,7 +1492,7 @@
     withT(ctx, T.desk, function (g) {
       drawLampGlow(g);
       drawMugSteam(g);
-      drawPrinterLed(g);
+      drawComputerScreen(g);
     });
     drawSunBeam(ctx);
     withT(ctx, T.shelf, drawShelfPlant);
@@ -1303,6 +1501,7 @@
     withT(ctx, T.camera, drawCamera);
     drawAssistant(ctx);
     if (state.mode === "offline") drawSleepingKiko(ctx);
+    else if (state.mode === "research") drawKikoAtComputer(ctx);
     withT(ctx, T.cat, drawCat);
     withT(ctx, T.prop, drawForegroundPlant);
     drawSparks(ctx);
@@ -1316,6 +1515,8 @@
       shoot();
     },
     setMode: function (mode) {
+      state.returnMode = null;
+      window.clearTimeout(state.returnTimer);
       state.mode = mode || "shooting";
       state.online = state.mode !== "offline";
       if (state.mode === "offline") {
