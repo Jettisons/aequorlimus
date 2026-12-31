@@ -13,6 +13,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -80,6 +81,23 @@ def iso(value: dt.datetime | None) -> str | None:
     return value.isoformat(timespec="seconds") if value else None
 
 
+def latest_transcript_state(openclaw_root: Path, agent: str) -> tuple[str | None, float | None]:
+    """Return the role and epoch-ms timestamp of the newest user/assistant message."""
+    path = openclaw_root / "agents" / agent / "agent" / "openclaw-agent.sqlite"
+    try:
+        with sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True, timeout=2) as source:
+            row = source.execute(
+                "SELECT role, timestamp FROM session_transcript_fts "
+                "WHERE role IN ('user', 'assistant') AND message_id IS NOT NULL "
+                "ORDER BY timestamp DESC LIMIT 1"
+            ).fetchone()
+    except (OSError, sqlite3.Error, ValueError):
+        return None, None
+    if not row or not isinstance(row[1], (int, float)):
+        return None, None
+    return str(row[0]), float(row[1])
+
+
 def build_snapshot(args: argparse.Namespace) -> dict:
     now = dt.datetime.now().astimezone()
     openclaw = args.openclaw or shutil.which("openclaw") or "/usr/bin/openclaw"
@@ -138,9 +156,13 @@ def build_snapshot(args: argparse.Namespace) -> dict:
     recent_photo = bool(
         last_photo and now - last_photo <= dt.timedelta(minutes=15)
     )
-    recent_activity = bool(
-        last_activity and now - last_activity <= dt.timedelta(minutes=30)
+    last_role, last_role_ms = latest_transcript_state(args.openclaw_root, args.agent)
+    working = bool(
+        last_role == "user"
+        and last_role_ms is not None
+        and 0 <= now.timestamp() * 1000 - last_role_ms <= 30 * 60 * 1000
     )
+    sleep_hours = now.hour >= 23 or now.hour < 8
 
     if online:
         if recent_photo:
@@ -154,16 +176,21 @@ def build_snapshot(args: argparse.Namespace) -> dict:
                 )
             else:
                 detail = "布好光、按下快门，再把照片整理进今天的相册。"
-        elif recent_activity:
+        elif sleep_hours:
+            mode = "sleep"
+            status_label = "夜间休眠"
+            headline = "熄灯了，她在卧室睡着"
+            detail = "北京时间 23:00–08:00 是小屋的休息时间；灯留了一盏，明早见。"
+        elif working:
             mode = "research"
             status_label = "查阅资料"
             headline = "正在电脑房查阅资料"
-            detail = "翻资料、对数据、做笔记；电脑屏幕亮着，她在电脑前专注工作。"
+            detail = "上一条消息还在处理中；电脑屏幕亮着，她在电脑前专注工作。"
         else:
             mode = "idle"
             status_label = "待机中"
             headline = "小屋收拾好了，在等你派活"
-            detail = "卧室、照相房和电脑房都亮着灯；有新任务，她就会去忙。"
+            detail = "任务已经做完，她在门廊待命；有新任务，她就会去忙。"
     else:
         mode = "offline"
         status_label = "离线休息"

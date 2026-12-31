@@ -8,7 +8,8 @@
   const rooms = {
     idle: { place: '门廊', line: '我在这儿，等你回来。', activity: '在小屋待命', evidence: '网关在线，最近没有新的图片或会话活动。' },
     shooting: { place: '照相房', line: '看镜头，这张照片就要显影了。', activity: '最近有新图片', evidence: '相册里出现了近期更新的图片，小屋用拍照动作表示出片。' },
-    research: { place: '电脑房', line: '这一页先夹个书签，再查下一条。', activity: '最近有会话活动', evidence: '检测到近期会话更新，小屋用查资料的动作表示工作。' },
+    research: { place: '电脑房', line: '这一页先夹个书签，再查下一条。', activity: '任务进行中', evidence: '上一条消息还在处理中，小屋用查资料的动作表示工作。' },
+    sleep: { place: '卧室', line: '灯留着呢，我已经睡着啦。', activity: '夜间休眠', evidence: '北京时间 23:00–08:00 是小屋的休息时间。' },
     offline: { place: '卧室', line: '灯留一盏。我先睡啦。', activity: '离线休息', evidence: '快照显示网关不可达，Kiko 在卧室休息。' }
   };
   const formatTime = new Intl.DateTimeFormat('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });

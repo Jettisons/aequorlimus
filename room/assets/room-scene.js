@@ -5,7 +5,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const narrow = matchMedia('(max-width: 672px)');
   const positions = {
-    idle: [166, 146], offline: [33, 91], shooting: [180, 97], research: [286, 93]
+    idle: [166, 146], offline: [33, 91], sleep: [33, 91], shooting: [180, 97], research: [286, 93]
   };
   const full = [4, 38, 344, 167];
   const passage = 116;
@@ -22,7 +22,7 @@
     if (wide || (!closeUp && !narrow.matches)) return full;
     const width = narrow.matches ? (closeUp ? 147 : 217) : 210;
     const height = width * (narrow.matches ? 0.71 : full[3] / full[2]);
-    const center = { offline: 54, shooting: 174, research: 292 }[mode] ?? 176;
+    const center = { offline: 54, sleep: 54, shooting: 174, research: 292 }[mode] ?? 176;
     return [Math.max(4, Math.min(348 - width, center - width / 2)), (closeUp ? 116 : 125) - height / 2, width, height];
   }
 

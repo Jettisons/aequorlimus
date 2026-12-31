@@ -126,9 +126,9 @@ footer a:last-child { margin-inline-start: auto; }
 .body-working, .body-sleeping, .dream, .monitor, .new-print, .shutter-glint { display: none; }
 .body-standing { animation: breathe 3.6s steps(1,end) infinite; }
 [data-pose="walking"] .body-standing { animation: stride .32s steps(1,end) infinite; }
-[data-pose="offline"] :is(.body-sleeping,.dream), [data-pose="research"] :is(.body-working,.monitor) { display: inline; }
-[data-pose="offline"] .body-standing, [data-pose="research"] .body-standing { display: none; }
-[data-pose="offline"] .blanket { animation: breathe 3.6s steps(1,end) infinite; }
+:is([data-pose="offline"],[data-pose="sleep"]) :is(.body-sleeping,.dream), [data-pose="research"] :is(.body-working,.monitor) { display: inline; }
+:is([data-pose="offline"],[data-pose="sleep"]) .body-standing, [data-pose="research"] .body-standing { display: none; }
+:is([data-pose="offline"],[data-pose="sleep"]) .blanket { animation: breathe 3.6s steps(1,end) infinite; }
 .dream { animation: drift 3s steps(4,end) infinite; }
 .cursor { animation: wink 1.2s steps(1,end) infinite; }
 .typing { animation: stride .6s steps(1,end) infinite; }
