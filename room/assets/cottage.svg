@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 192" shape-rendering="crispEdges">
+  <defs>
+    <g id="window">
+      <path fill="var(--wood-shadow)" d="M-2 0h35v24h-35z"/>
+      <path fill="var(--sky)" d="M0 2h31v18H0z"/>
+      <path fill="var(--paper)" opacity=".8" d="M2 5h3V4h6v2h3v1H2zm20 3h3V7h3v1h3v2h-9z"/>
+      <path fill="var(--leaf-light)" d="M0 15h4v-2h4v-2h4v2h4v2h5v-2h5v-2h5v9H0z"/>
+      <path fill="var(--leaf)" d="M0 16h6v2h10v-2h9v-3h6v7H0z"/>
+      <path fill="var(--timber)" d="M14 1h2v19h-2zM0 11h31v1H0z"/>
+      <path fill="var(--wood-light)" d="M-3 21h37v2H-3z"/>
+      <path fill="var(--linen)" d="M-1 1h8v3H6v5H4v5H2v7h-3zm25 0h8v20h-3v-7h-2V8h-2V4h-1z"/>
+      <path fill="var(--linen-shadow)" d="M1 2h2v8H1zm28 0h2v9h-2z"/>
+    </g>
+    <g id="plant">
+      <path fill="var(--wood-shadow)" d="M-6 -1h12v3H5v7H-4V7h-1V2h-1z"/>
+      <path fill="var(--clay)" d="M-5 0H5v2H4v5h-7V2h-2z"/>
+      <path fill="var(--wood-light)" d="M-4 1h8v1h-8zm1 3h2v3h-2z"/>
+      <path fill="var(--leaf-dark)" d="M-1 -13h2V0h-2zM-7 -10h4v2h3v4h-4v-2h-3zm8 3h2v-3h4v5H5v2H1z"/>
+      <path fill="var(--leaf)" d="M-6 -12h3v2h2v2h-3v-2h-2zm7-2h2v-3h3v4H4v3H1zm3 5h4v2H4z"/>
+      <path fill="var(--leaf-light)" d="M-6 -12h2v1h-2zm10-5h2v2H4z"/>
+    </g>
+    <g id="books">
+      <path fill="var(--wood-shadow)" d="M0 -1h26v2H0z"/>
+      <path fill="var(--clay)" d="M1 -10h4v9H1zm15 2h3v7h-3z"/>
+      <path fill="var(--leaf)" d="M6 -12h3v11H6zm14 4h3v7h-3z"/>
+      <path fill="var(--wood-light)" d="M10 -9h4v8h-4zm14 3h2v5h-2z"/>
+      <path fill="var(--linen)" d="M2 -8h2v1H2zm5-2h1v1H7zm4 4h2v1h-2zm6 0h1v3h-1z"/>
+    </g>
+    <g id="photo">
+      <path fill="var(--wood-shadow)" d="M0 0h10v12H0z"/>
+      <path fill="var(--paper)" d="M0 0h9v11H0z"/>
+      <path fill="var(--sky)" d="M1 1h7v6H1z"/>
+      <path fill="var(--leaf)" d="M1 6h1V5h2V3h2v2h2v3H1z"/>
+      <path fill="var(--sun)" d="M2 2h2v2H2z"/>
+    </g>
+    <g id="sprig">
+      <path fill="var(--leaf-dark)" d="M0 0h2v-4H0zm3-2h2v-4H3z"/>
+      <path fill="var(--leaf-light)" d="M-2-4h2v2h-2zm6-4h2v3H4z"/>
+    </g>
+    <g id="blossom">
+      <use href="#sprig"/>
+      <path fill="var(--petal)" d="M-2-8h2v-2h2v2h2v2H2v2H0v-2h-2z"/>
+      <path fill="var(--sun)" d="M0-8h2v2H0z"/>
+    </g>
+    <g id="face">
+      <path fill="var(--ink)" d="M1 1h2v1h2v1h2V2h7v1h2V2h2V1h2v14h-1v4h-3v1H5v-1H2v-3H1z"/>
+      <path fill="var(--petal)" d="M3 3h1v1h2v1H3zm13 2h2V3h-1v1h-1z"/>
+      <path fill="var(--hair)" d="M4 6h2V5h9v1h3v9h-2v3H5v-2H3V8h1z"/>
+      <path fill="var(--skin-shadow)" d="M5 10h12v6h-2v2H7v-1H5z"/>
+      <path fill="var(--skin)" d="M5 10h11v6h-2v1H7v-2H5z"/>
+      <path fill="var(--ink)" d="M4 8h12v2h-2v1h-2V9h-1v3h-1v-1H8V9H7v2H5v4H4zm11 2h2v7h-1v-3h-1z"/>
+      <path fill="var(--hair-light)" d="M4 7h1V6h4v1H6v1H4zm8-2h3v1h-3z"/>
+      <path fill="var(--petal)" d="M6 14h2v1H6zm8 0h2v1h-2z"/>
+      <path fill="var(--wood-shadow)" d="M10 15h2v1h-2z"/>
+    </g>
+    <g id="eyes">
+      <path fill="var(--wood-shadow)" d="M7 11h2v3H7zm6 0h2v3h-2z"/>
+      <path fill="var(--amber)" d="M7 13h2v1H7zm6 0h2v1h-2z"/>
+      <path fill="var(--paper)" d="M7 11h1v1H7zm6 0h1v1h-1z"/>
+    </g>
+    <g id="kiko">
+      <path fill="var(--ink)" d="M6 17h9v1h2v3h1v4h-2v3h1v3h-5v-3h-2v3H5v-3h1v-3H3v-5h1v-2h2z"/>
+      <path fill="var(--skin)" d="M7 24h7v5h-2v-3h-2v3H7zM4 21h2v3H4zm12 0h1v3h-1z"/>
+      <path fill="var(--paper)" d="M6 18h9v2h1v2H5v-3h1zm1 5h7v1h1v2H6v-2h1zM6 29h3v1H6zm7 0h3v1h-3z"/>
+      <path fill="var(--linen-shadow)" d="M7 21h7v1H7zm0 4h1v1H7zm3-1h1v2h-1zm3 0h1v2h-1z"/>
+      <use href="#face"/><use href="#eyes"/>
+    </g>
+    <g id="kiko-rest">
+      <use href="#face"/>
+      <path fill="var(--wood-shadow)" d="M6 12h1v1h2v-1h1v2H6zm6 0h1v1h2v-1h1v2h-4z"/>
+    </g>
+    <g id="kiko-desk">
+      <path fill="var(--ink)" d="M5 16h11v3h2v4h-2v4H5v-2H3v-6h2z"/>
+      <path fill="var(--paper)" d="M6 18h8v1h2v4H5v-4h1zm-1 6h10v2H5z"/>
+      <path fill="var(--linen-shadow)" d="M6 22h9v1H6zm2 2h1v2H8zm4 0h1v2h-1z"/>
+      <path fill="var(--ink)" d="M1 1h2v1h2v1h2V2h7v1h2V2h2V1h2v13h-1v3h-2v2H5v-1H3v-2H1z"/>
+      <path fill="var(--petal)" d="M3 3h1v1h2v1H3zm13 2h2V3h-1v1h-1z"/>
+      <path fill="var(--hair)" d="M4 6h2V5h9v1h2v2h1v7h-2v2H7v-1H4z"/>
+      <path fill="var(--hair-light)" d="M5 7h2V6h5v1H8v1H5zm10 2h1v4h-1z"/>
+      <path fill="var(--skin)" d="M16 13h2v2h-2z"/>
+    </g>
+    <g id="quilt">
+      <path fill="var(--leaf-dark)" d="M0 0h29v29H0z"/>
+      <path fill="var(--leaf)" d="M1 1h27v25H1z"/>
+      <path fill="var(--leaf-light)" d="M2 5h25v1H2zm0 15h25v1H2zM5 7h1v12H5zm18 0h1v12h-1z"/>
+      <path fill="var(--linen)" d="M2 0h25v4H2zm11 8h3v2h2v2h2v2h-2v2h-2v2h-3v-2h-2v-2H9v-2h2v-2h2zM2 23h25v1H2z"/>
+      <path fill="var(--leaf)" d="M14 11h1v1h2v2h-2v1h-1v-1h-2v-2h2z"/>
+    </g>
+    <g id="slates">
+      <path fill="var(--leaf)" d="M0 0h9v2H8v1H1V2H0zm10 0h9v2h-1v1h-7V2h-1zm10 0h9v2h-1v1h-7V2h-1zm10 0h9v2h-1v1h-7V2h-1z"/>
+      <path fill="var(--leaf-light)" d="M1 0h4v1H1zm10 0h5v1h-5zm10 0h3v1h-3zm10 0h4v1h-4z"/>
+    </g>
+    <g id="roof-row"><use href="#slates"/><use href="#slates" x="40"/><use href="#slates" x="80"/><use href="#slates" x="120"/><use href="#slates" x="160"/><use href="#slates" x="200"/><use href="#slates" x="240"/><use href="#slates" x="280"/></g>
+    <g id="board-row">
+      <path fill="var(--board)" d="M0 0h322v1H0zm19 1h1v6h-1zm53 0h1v6h-1zm48 0h1v6h-1zm52 0h1v6h-1zm47 0h1v6h-1zm54 0h1v6h-1zm38 0h1v6h-1z"/>
+      <path fill="var(--wood-light)" d="M2 2h12v1H2zm36 1h9v1h-9zm38-2h20v1H76zm71 4h11v1h-11zm50-4h12v1h-12zm59 3h8v1h-8zm32-3h10v1h-10z"/>
+      <path fill="var(--board)" d="M23 4h3v1h-3zm70 0h5v1h-5zm45-2h2v1h-2zm87 3h4v1h-4zm62-1h4v1h-4z"/>
+    </g>
+    <g id="wallpaper">
+      <path fill="var(--linen-shadow)" opacity=".65" d="M2 5h1v2h2v1H3v2H2V8H0V7h2zm10 12h1v2h2v1h-2v2h-1v-2h-2v-1h2zm11-12h1v2h2v1h-2v2h-1V8h-2V7h2zm10 12h1v2h2v1h-2v2h-1v-2h-2v-1h2z"/>
+    </g>
+    <g id="wall-row"><use href="#wallpaper"/><use href="#wallpaper" x="42"/><use href="#wallpaper" x="84"/><use href="#wallpaper" x="126"/><use href="#wallpaper" x="168"/><use href="#wallpaper" x="210"/><use href="#wallpaper" x="252"/><use href="#wallpaper" x="294"/></g>
+    <g id="creeper">
+      <path fill="var(--leaf-dark)" d="M0 0h2v2h7v2H6v6H5v4H3V8h1V4H0zm9 2h6V1h4v3h-6v5h-1v4h-2V7h1V4H9z"/>
+      <path fill="var(--leaf)" d="M0 1h4v2H0zm2 4h3v3H2zm3 3h3v2H5zm4-6h4v2H9zm4 3h3v2h-3zm-3 6h2v2h-2z"/>
+      <path fill="var(--petal)" d="M2 9h2v2H2zm12-3h2v2h-2z"/>
+    </g>
+    <g id="foundation">
+      <path fill="var(--stone)" d="M0 0h147v9H0z"/>
+      <path fill="var(--wood-shadow)" d="M0 4h147v1H0zm10-4h1v4h-1zm21 0h1v4h-1zm23 0h1v4h-1zm21 0h1v4h-1zm25 0h1v4h-1zm24 0h1v4h-1zm16 0h1v4h-1zM2 5h1v4H2zm22 0h1v4h-1zm20 0h1v4h-1zm21 0h1v4h-1zm22 0h1v4h-1zm22 0h1v4h-1zm21 0h1v4h-1z"/>
+    </g>
+  </defs>
+  <g id="cottage">
+    <path fill="var(--sky)" d="M0 0h352v192H0z"/>
+    <path fill="var(--sun)" d="M274 5h8v2h3v8h-3v2h-8v-2h-2V7h2z"/>
+    <path fill="var(--linen)" opacity=".65" d="M8 11h5V9h7V7h8v2h6v2h4v2H8zm98-6h5V3h10v2h7v2h-22zm211 8h4v-3h9v1h5v2h5v2h-23z"/>
+    <path fill="var(--leaf-light)" d="M0 29h5v-4h8v-4h8v2h7v3h8v-2h10v-5h9v2h8v4h20v-4h8v-4h12v3h8v4h16v-2h9v-5h13v3h8v5h19v-3h11v-3h8v-3h12v2h6v4h22v-4h9v2h9v4h16v-8h10v-4h8v3h9v4h8v2h21v-6h8v-3h10v4h9v3h10v58H0z"/>
+    <path fill="var(--meadow)" d="M0 41h352v151H0z"/>
+    <path fill="var(--leaf)" d="M0 35h7v-5h7v4h5v7h5v4H0zm330 6h4v-9h3v-6h4v-6h3v6h3v6h3v6h2v8h-22z"/>
+    <path fill="var(--leaf-dark)" d="M9 40h2v9H9zm331-2h3v12h-3z"/>
+    <path fill="var(--leaf)" opacity=".55" d="M8 165h337v8h-6v4H18v-4H8z"/>
+    <path fill="var(--wood-shadow)" d="M9 39h334v162H9z"/>
+    <path fill="var(--plaster)" d="M15 41h322v51H15z"/>
+    <use href="#wall-row" x="12" y="48"/><use href="#wall-row" x="12" y="70"/>
+    <path fill="var(--linen-shadow)" d="M15 85h322v6H15z"/>
+    <path fill="var(--timber)" d="M15 87h322v4H15z"/>
+    <path fill="var(--floor)" d="M15 92h322v99H15z"/>
+    <use href="#board-row" x="15" y="94"/><use href="#board-row" transform="translate(337 101) scale(-1 1)"/>
+    <use href="#board-row" x="15" y="108"/><use href="#board-row" transform="translate(337 115) scale(-1 1)"/>
+    <use href="#board-row" x="15" y="122"/><use href="#board-row" transform="translate(337 129) scale(-1 1)"/>
+    <use href="#board-row" x="15" y="136"/><use href="#board-row" transform="translate(337 143) scale(-1 1)"/>
+    <use href="#board-row" x="15" y="150"/>
+    <use href="#board-row" transform="translate(337 157) scale(-1 1)"/><use href="#board-row" x="15" y="164"/>
+    <use href="#board-row" transform="translate(337 171) scale(-1 1)"/><use href="#board-row" x="15" y="178"/>
+    <use href="#board-row" transform="translate(337 185) scale(-1 1)"/>
+    <path fill="var(--timber)" d="M10 147h4v44h-4zm328 0h4v44h-4z"/>
+    <path fill="var(--wood-light)" d="M11 147h1v43h-1zm328 0h1v43h-1z"/>
+    <path fill="var(--wood-shadow)" opacity=".18" d="M15 92h322v3H15zm0 3h3v57h-3z"/>
+    <path fill="var(--timber)" d="M10 44h4v114h-4zm328 0h4v114h-4zM116 46h6v66h-6zm113 0h6v66h-6z"/>
+    <path fill="var(--wood-light)" d="M11 48h1v106h-1zm106 0h1v61h-1zm113 0h1v61h-1zm109 0h1v106h-1z"/>
+    <path fill="var(--wood-shadow)" d="M114 109h10v5h-10zm113 0h10v5h-10z"/>
+    <path fill="var(--wood-shadow)" d="M27 9h12v21H27zm-2-2h16v5H25z"/>
+    <path fill="var(--stone)" d="M28 12h10v14H28z"/>
+    <path fill="var(--wood-shadow)" d="M28 15h10v1H28zm3-3h1v3h-1zm4 4h1v3h-1z"/>
+    <path fill="var(--wood-light)" d="M26 8h14v2H26z"/>
+    <path fill="var(--wood-shadow)" d="M6 43v-5h3v-6h3v-5h3v-5h3v-4h316v4h3v5h3v5h3v6h3v8H6z"/>
+    <path fill="var(--leaf-dark)" d="M10 39v-5h3v-6h3v-5h4v-3h312v3h4v5h3v6h3v5z"/>
+    <use href="#roof-row" transform="translate(20 21) scale(.975 1)"/>
+    <use href="#roof-row" x="16" y="25"/><use href="#roof-row" x="18" y="29"/>
+    <use href="#roof-row" x="14" y="33"/><use href="#roof-row" x="16" y="37"/>
+    <path fill="var(--leaf-light)" d="M20 18h312v2H20z"/>
+    <path fill="var(--timber)" d="M6 40h340v4H6z"/>
+    <path fill="var(--wood-light)" d="M7 40h338v1H7z"/>
+    <path fill="var(--wood-shadow)" d="M10 45h332v3H10z"/>
+    <path fill="var(--wood-shadow)" d="M149 38v-4h4v-4h4v-4h4v-4h4v-4h4v-4h4v-4h5v4h4v4h4v4h4v4h4v4h4v4h4v4z"/>
+    <path fill="var(--timber)" d="M155 37v-3h4v-4h4v-4h4v-4h4v-4h4v-3h2v3h4v4h4v4h4v4h4v4h4v3z"/>
+    <path fill="var(--wood-light)" d="M170 26h11v9h-11z"/>
+    <path fill="var(--leaf-dark)" d="M172 27h7v6h-7z"/>
+    <path fill="var(--sun)" d="M173 28h2v4h-2zm3 0h2v4h-2z"/>
+    <use href="#creeper" x="17" y="45"/><use href="#creeper" x="38" y="45"/><use href="#creeper" x="313" y="45"/>
+    <use href="#window" x="31" y="57"/>
+    <use href="#books" x="79" y="69"/>
+    <path fill="var(--timber)" d="M75 70h33v3H75zm3 3h3v3h-3zm23 0h3v3h-3z"/>
+    <path fill="var(--wood-shadow)" d="M74 94h23v18H74zm-2-3h27v4H72z"/>
+    <path fill="var(--timber)" d="M76 96h19v5H76zm0 7h19v6H76z"/>
+    <path fill="var(--wood-light)" d="M73 92h25v2H73zm11 6h4v1h-4zm0 7h4v1h-4z"/>
+    <use href="#plant" x="85" y="84" transform="translate(17 17) scale(.8)"/>
+    <path fill="var(--wood-shadow)" opacity=".25" d="M29 99h36v46H29z"/>
+    <path fill="var(--wood-shadow)" d="M26 91h35v49h-2v4h-3v-4H31v4h-3v-5h-2z"/>
+    <path fill="var(--timber)" d="M28 92h31v6H28zm0 43h31v4H28z"/>
+    <path fill="var(--wood-light)" d="M27 92h33v2H27zm1 43h31v1H28z"/>
+    <path fill="var(--linen-shadow)" d="M29 98h29v37H29z"/>
+    <path fill="var(--paper)" d="M32 99h22v8H32z"/>
+    <path fill="var(--linen)" d="M33 105h20v2H33z"/>
+    <use href="#quilt" x="29" y="108"/>
+    <path fill="var(--timber)" d="M135 58h2v2h8v1h15v-1h7v-2h2v3h-8v1h-17v-1h-9z"/>
+    <use href="#photo" x="137" y="61"/><use href="#photo" x="149" y="63"/><use href="#photo" x="161" y="61"/>
+    <path fill="var(--wood-shadow)" d="M181 61h22v20h-22z"/>
+    <path fill="var(--wood-light)" d="M182 62h20v18h-20z"/>
+    <path fill="var(--sky)" d="M184 64h16v13h-16z"/>
+    <path fill="var(--leaf)" d="M184 72h3v-2h3v-3h3v3h4v2h3v5h-16z"/>
+    <path fill="var(--sun)" d="M196 65h3v3h-3z"/>
+    <path fill="var(--wood-shadow)" d="M129 123h87v17h-87z"/>
+    <path fill="var(--clay)" d="M130 123h85v15h-85z"/>
+    <path fill="var(--linen)" d="M132 125h81v1h-81zm0 10h81v1h-81z"/>
+    <path fill="var(--petal)" d="M144 129h3v2h-3zm12 0h3v2h-3zm12 0h3v2h-3zm12 0h3v2h-3zm12 0h3v2h-3zm12 0h3v2h-3z"/>
+    <path fill="var(--wood-shadow)" d="M175 87h33v3h-2v34h2v2h-7v-2h2V91h-24v33h2v2h-7v-2h2V90h-1z"/>
+    <path fill="var(--linen-shadow)" d="M179 90h24v33h-24z"/>
+    <path fill="var(--linen)" d="M181 91h20v30h-20z"/>
+    <path fill="var(--paper)" d="M183 92h3v28h-3zm10 0h1v28h-1z"/>
+    <path fill="var(--wood-light)" d="M175 87h33v1h-33z"/>
+    <path fill="var(--wood-shadow)" d="M155 112h2v10h2v5h2v4h-2v-3h-2v-3h-2v5h-2v-6h-1v4h-2v3h-2v-4h2v-4h2v-3h2z"/>
+    <path fill="var(--ink)" d="M146 105h4v-2h6v2h5v2h4v6h-5v2h-14z"/>
+    <path fill="var(--hair-light)" d="M147 106h12v2h-12zm13 2h3v4h-3z"/>
+    <path fill="var(--sun)" d="M148 109h3v2h-3z"/>
+    <path fill="var(--timber)" d="M211 120h15v3h-1v9h-2v-8h-10v8h-2z"/>
+    <path fill="var(--ink)" d="M213 114h11v6h-11z"/>
+    <path fill="var(--paper)" d="M215 112h7v3h-7zm1 6h6v1h-6z"/>
+    <use href="#window" x="285" y="53"/>
+    <use href="#books" x="244" y="71"/>
+    <path fill="var(--timber)" d="M240 72h35v3h-35zm3 3h3v3h-3zm26 0h3v3h-3z"/>
+    <path fill="var(--wood-shadow)" d="M246 84h7v2h-7zm0 2h1v9h-1zm6 0h1v9h-1z"/>
+    <path fill="var(--leaf-dark)" d="M248 87h3v6h-3z"/>
+    <path fill="var(--leaf-dark)" d="M255 116h68v22h-68z"/>
+    <path fill="var(--leaf-light)" d="M257 117h64v19h-64z"/>
+    <path fill="var(--leaf)" d="M259 119h60v15h-60z"/>
+    <path fill="var(--wood-shadow)" d="M267 103h55v5h-2v13h-3v-12h-45v12h-3v-13h-2z"/>
+    <path fill="var(--timber)" d="M268 100h53v6h-53z"/>
+    <path fill="var(--wood-light)" d="M269 100h51v2h-51z"/>
+    <path fill="var(--ink)" d="M291 85h22v13h-9v2h4v1h-12v-1h5v-2h-10z"/>
+    <path fill="var(--leaf-dark)" d="M293 87h18v9h-18z"/>
+    <path fill="var(--leaf-light)" d="M294 89h10v1h-10zm0 3h6v1h-6z"/>
+    <path fill="var(--linen-shadow)" d="M292 102h16v2h-16zm18 0h3v2h-3z"/>
+    <path fill="var(--paper)" d="M273 99h7v2h-7zm43-2h4v4h-4z"/>
+    <path fill="var(--wood-shadow)" d="M283 98h2V87h-2v-2h-4v-2h6v3h2v12h2v2h-8v-2z"/>
+    <path fill="var(--clay)" d="M275 84h7v2h2v3h-11v-3h2z"/>
+    <path fill="var(--sun)" d="M274 89h9v1h-9z"/>
+    <path fill="var(--wood-shadow)" d="M291 114h14v5h-1v8h-2v-7h-8v7h-2v-7h-1z"/>
+    <path fill="var(--timber)" d="M292 114h12v3h-12z"/>
+    <use href="#plant" x="324" y="118"/>
+    <path fill="var(--board)" d="M33 156h43v20H33z"/>
+    <path fill="var(--leaf)" d="M32 154h43v20H32z"/>
+    <path fill="var(--leaf-light)" d="M34 156h39v16H34z"/>
+    <path fill="var(--leaf)" d="M35 157h37v14H35z"/>
+    <path fill="var(--linen)" d="M45 161h2v2h2v2h-2v2h-2v-2h-2v-2h2zm16 0h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/>
+    <use href="#plant" x="23" y="176"/>
+    <path fill="var(--wood-shadow)" d="M246 155h16v12h-16zm1 12h2v5h-2zm12 0h2v5h-2z"/>
+    <path fill="var(--leaf)" d="M247 156h14v8h-14z"/>
+    <path fill="var(--leaf-light)" d="M248 157h12v2h-12z"/>
+    <path fill="var(--wood-shadow)" d="M267 150h31v17h-2v5h-3v-5h-22v5h-3v-5h-1z"/>
+    <path fill="var(--timber)" d="M268 151h29v13h-29z"/>
+    <path fill="var(--wood-light)" d="M269 151h27v2h-27z"/>
+    <path fill="var(--linen)" d="M273 154h7v1h2v-1h7v7h-7v1h-2v-1h-7z"/>
+    <path fill="var(--board)" d="M275 156h4v1h-4zm8 1h4v1h-4z"/>
+    <path fill="var(--clay)" d="M291 154h4v4h-4z"/>
+    <path fill="var(--linen-shadow)" d="M156 174h37v12h-37z"/>
+    <path fill="var(--clay)" d="M158 176h33v8h-33z"/>
+    <path fill="var(--linen)" d="M161 177h27v1h-27zm0 5h27v1h-27z"/>
+    <g transform="translate(0 36)">
+    <use href="#foundation" x="9" y="156"/><use href="#foundation" x="194" y="156"/>
+    <path fill="var(--timber)" d="M8 153h149v3H8zm185 0h151v3H193z"/>
+    <path fill="var(--wood-light)" d="M9 153h147v1H9zm185 0h149v1H194z"/>
+    <path fill="var(--stone)" d="M157 155h36v5h-36zm-3 7h42v3h-42zm8 6h26v4h-26zm-4 8h23v4h-23zm-5 10h27v4h-27z"/>
+    <path fill="var(--wood-shadow)" d="M156 160h38v2h-38zm-3 5h44v2h-44z"/>
+    <use href="#plant" x="147" y="158"/><use href="#plant" x="201" y="158"/>
+    <use href="#blossom" x="13" y="177"/><use href="#sprig" x="28" y="178"/><use href="#blossom" x="45" y="170"/>
+    <use href="#sprig" x="75" y="186"/><use href="#blossom" x="111" y="175"/><use href="#sprig" x="128" y="177"/>
+    <use href="#blossom" x="221" y="177"/><use href="#sprig" x="227" y="181"/><use href="#sprig" x="263" y="176"/>
+    <use href="#blossom" x="283" y="184"/><use href="#sprig" x="314" y="173"/><use href="#blossom" x="340" y="177"/>
+    </g>
+    <path fill="var(--wood-shadow)" d="M70 128h3v2h6v-3h2v2h2v3h4v2h-2v2H73v-1h-5v-2h-1v-3h2v2h2z"/>
+    <path fill="var(--clay)" d="M71 131h9v-1h2v2h3v1H72v1h-3v-1h2z"/>
+    <path fill="var(--linen)" d="M74 133h7v1h-7zm6-3h1v1h-1z"/>
+  </g>
+</svg>

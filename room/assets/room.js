@@ -1,228 +1,191 @@
-(function () {
-  "use strict";
-
-  var fallback = {
-    preview: true,
-    updatedAt: null,
-    online: true,
-    mode: "shooting",
-    statusLabel: "本地预览",
-    headline: "正在为你生产图片…",
-    detail: "相机已就位，正在布光和取景；新照片会一张张出现在工作台上。",
-    photosToday: null,
-    photosTotal: null,
-    lastPhotoAt: null,
-    lastActivityAt: null,
-    sessionCount: null,
-    model: "—",
-    gateway: "preview"
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const write = (id, value) => {
+    const node = byId(id);
+    if (node.textContent !== value) node.textContent = value;
   };
+  const rooms = {
+    idle: { place: '门廊', line: '我在这儿，等你回来。', activity: '在小屋待命', evidence: '网关在线，最近没有新的图片或会话活动。' },
+    shooting: { place: '照相房', line: '看镜头，这张照片就要显影了。', activity: '最近有新图片', evidence: '相册里出现了近期更新的图片，小屋用拍照动作表示出片。' },
+    research: { place: '电脑房', line: '这一页先夹个书签，再查下一条。', activity: '最近有会话活动', evidence: '检测到近期会话更新，小屋用查资料的动作表示工作。' },
+    offline: { place: '卧室', line: '灯留一盏。我先睡啦。', activity: '离线休息', evidence: '快照显示网关不可达，Kiko 在卧室休息。' }
+  };
+  const formatTime = new Intl.DateTimeFormat('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
+  const formatDay = new Intl.DateTimeFormat('zh-CN', { month: 'long', day: 'numeric', weekday: 'short' });
+  const ledgerClock = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false, hour: '2-digit', minute: '2-digit' });
+  const count = value => Number.isSafeInteger(value) && value >= 0 ? value.toLocaleString('zh-CN') : '—';
+  const date = value => Number.isFinite(Date.parse(value)) ? formatTime.format(new Date(value)) : '—';
+  const choices = [...document.querySelectorAll('[data-visit]')];
+  const maxAge = 5 * 60_000;
+  let snapshot = null;
+  let selected = null;
+  let failed = false;
+  let checked = false;
+  let pending = false;
+  let timer = 0;
+  let shownEvents = '';
 
-  var current = fallback;
-  var loadedFromFile = false;
-  var autoShootTimer = null;
-  var shootTimer = null;
-  var captionTimer = null;
-  var firstShotTimer = null;
-  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  function byId(id) {
-    return document.getElementById(id);
-  }
-
-  function setText(id, value) {
-    var node = byId(id);
-    if (node) node.textContent = value === null || value === undefined || value === "" ? "—" : String(value);
-  }
-
-  function formatNumber(value) {
-    if (value === null || value === undefined || value === "" || !isFinite(Number(value))) return "—";
-    return Number(value).toLocaleString("zh-CN");
-  }
-
-  function formatDateTime(value) {
-    if (!value) return "—";
-    var date = new Date(value);
-    if (isNaN(date.getTime())) return "—";
-    return new Intl.DateTimeFormat("zh-CN", {
-      month: "2-digit",
-      day: "2-digit",
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false
-    }).format(date);
-  }
-
-  function relativeTime(value) {
-    if (!value) return "还没有";
-    var then = new Date(value).getTime();
-    if (!isFinite(then)) return "—";
-    var diff = Math.max(0, Date.now() - then);
-    var minutes = Math.floor(diff / 60000);
-    if (minutes < 1) return "刚刚";
-    if (minutes < 60) return minutes + " 分钟前";
-    var hours = Math.floor(minutes / 60);
-    if (hours < 24) return hours + " 小时前";
-    var days = Math.floor(hours / 24);
-    if (days < 7) return days + " 天前";
-    return formatDateTime(value);
-  }
-
-  function updateClock() {
-    setText("room-clock", new Intl.DateTimeFormat("zh-CN", {
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false
-    }).format(new Date()));
-  }
-
-  function renderDialogue() {
-    setText("room-headline", current.headline);
-    setText("room-detail", current.detail);
-  }
-
-  function stopAutoShoot() {
-    if (autoShootTimer) {
-      window.clearInterval(autoShootTimer);
-      autoShootTimer = null;
+  function renderTelemetry(fresh) {
+    const data = snapshot?.telemetry;
+    const usage = data?.usage;
+    const percent = value => Number.isFinite(value) && value >= 0 && value <= 100 ? `${value}%` : '—';
+    write('affection', percent(data?.affection));
+    write('trust', percent(data?.trust));
+    write('energy', percent(data?.energy));
+    write('mood', data?.mood || '—');
+    write('tunnel', !fresh ? '待确认' : ({up: '已连通', down: '未连通'}[data?.tunnel] || '未配置'));
+    write('tunnel-since', data?.lastTunnelChange ? `本段观测起于 ${date(data.lastTunnelChange)}` : '每次快照探测 SSH 响应，不尝试登录。');
+    write('journal-day', usage?.day ? `${usage.day} · 北京时间${fresh && data.ledgerFresh ? '' : ' · 上次归档'}` : '按北京时间记录');
+    write('token-total', count(usage?.total));
+    write('token-io', usage ? `${count(usage.input)} / ${count(usage.output)}` : '—');
+    write('token-cache', count(usage?.cache));
+    write('message-count', usage ? `· 当日 ${count(usage.messages)} 条` : '');
+    const events = Array.isArray(usage?.recentWork) ? usage.recentWork : [];
+    write('log-note', !usage ? '日志尚未接入。' : events.length ? '最近六个有记录的时段（北京时间）' : '当日尚无工具调用。');
+    const key = JSON.stringify(events);
+    if (shownEvents !== key) {
+      shownEvents = key;
+      byId('work-events').replaceChildren(...events.map(event => {
+        const line = document.createElement('li');
+        line.textContent = `${event.time}　${event.items.map(item => `${item.kind} × ${count(item.count)}`).join('、')}`;
+        return line;
+      }));
     }
   }
 
-  function startAutoShoot() {
-    if (reduceMotion || autoShootTimer) return;
-    autoShootTimer = window.setInterval(function () {
-      if (!document.hidden && document.body.dataset.mode === "shooting") triggerShoot(false);
-    }, 5400);
+  function render(replay = false) {
+    const fresh = snapshot && !failed && Date.now() - Date.parse(snapshot.updatedAt) <= maxAge;
+    const observed = fresh && !snapshot.errors?.includes('status_unavailable');
+    const actual = observed ? (snapshot.online ? snapshot.mode : 'offline') : null;
+    const mode = selected || actual || 'idle';
+    const room = rooms[mode];
+    const source = selected ? '房间演示' : observed ? '跟随状态' : fresh ? '网关待确认' : snapshot ? '历史快照' : checked ? '未接入快照' : '等待快照';
+    document.body.dataset.source = selected ? 'demo' : fresh ? 'snapshot' : 'unknown';
+    write('view-source', source);
+    write('place', `／ ${room.place}`);
+    write('speech', !selected && !observed ? '进来坐坐吧。点房间可以看看我的一天。' : room.line);
+    write('world-description', `${source}。Kiko 在${room.place}。从左向右是卧室、照相房和电脑房。`);
+    choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.visit === selected)));
+    byId('follow').hidden = !selected;
+    window.RoomScene.show(mode, Boolean(selected), replay);
+
+    write('link-state', observed ? (snapshot.online ? '网关在线' : '网关离线') : snapshot ? '状态待确认' : '尚无快照');
+    write('activity', observed ? rooms[actual].activity : fresh ? '网关状态未知' : snapshot ? '快照暂未更新' : '还没有工作记录');
+    write('evidence', observed ? rooms[actual].evidence : snapshot ? '暂时不能确认 Kiko 此刻的活动。' : '收到 OpenClaw 的状态快照后，再显示真实的活动与图片数量。');
+    write('today', count(snapshot?.photosToday));
+    write('total', count(snapshot?.photosTotal));
+    write('last-photo', date(snapshot?.lastPhotoAt));
+    write('last-active', date(snapshot?.lastActivityAt));
+    write('sessions', count(snapshot?.sessionCount));
+    write('model', typeof snapshot?.model === 'string' && snapshot.model ? snapshot.model : '—');
+    write('sync', snapshot ? `快照 ${date(snapshot.updatedAt)} · 每 15 秒检查` : '等待 ECS 快照 · 每 15 秒检查');
+    write('calendar', formatDay.format(new Date()));
+    renderTelemetry(fresh);
   }
 
-  function triggerShoot(manual) {
-    if (current.online === false || document.body.dataset.mode === "offline") return;
-    var screen = byId("room-screen");
-    if (!screen) return;
-
-    screen.classList.remove("is-shooting");
-    void screen.offsetWidth;
-    screen.classList.add("is-shooting");
-    if (window.RoomScene) window.RoomScene.shoot();
-    window.clearTimeout(shootTimer);
-    shootTimer = window.setTimeout(function () {
-      screen.classList.remove("is-shooting");
-    }, 1750);
-
-    if (manual) {
-      setText("room-headline", "咔嚓——这一张的光线刚好。");
-      setText("room-detail", "照片正在出炉，稍后会归档到相册里。");
-      window.clearTimeout(captionTimer);
-      captionTimer = window.setTimeout(renderDialogue, 2200);
-    }
+  let fileRevision = 0;
+  const picker = byId('journal-file');
+  function forgetFile() {
+    fileRevision++;
+    picker.value = '';
+    byId('transcript').replaceChildren();
+    write('file-note', '');
   }
-
-  function applyStatus(data) {
-    current = Object.assign({}, fallback, data || {});
-    var online = current.online !== false && current.gateway !== "offline";
-    var preview = current.preview === true;
-    var mode = online ? (current.mode || "shooting") : "offline";
-    if (!online) mode = "offline";
-    document.body.dataset.mode = mode;
-    document.body.dataset.online = online ? "true" : "false";
-    if (window.RoomScene) {
-      window.RoomScene.setMode(mode);
-      window.RoomScene.setPhotos(Number(current.photosToday) || 0);
-    }
-
-    setText("room-online", preview ? "预览" : online ? "在线" : "离线");
-    setText("room-activity-label", current.statusLabel || (online ? "正在拍照" : "离线休息"));
-    renderDialogue();
-    setText("room-logbook-headline", current.headline);
-    setText("room-logbook-detail", current.detail);
-    setText("room-photos-today", formatNumber(current.photosToday));
-    setText("room-photos-total", formatNumber(current.photosTotal));
-    setText("room-sessions", formatNumber(current.sessionCount));
-    setText("room-gateway", preview ? "未接入" : online ? "在线" : "离线");
-    setText("room-last-active", relativeTime(current.lastActivityAt));
-    setText("room-last-photo", relativeTime(current.lastPhotoAt));
-    setText("room-model", current.model || "—");
-
-    var updatedText = formatDateTime(current.updatedAt);
-    setText("room-updated", updatedText);
-    setText("room-footer-updated", updatedText);
-    setText("room-sync-note", current.updatedAt
-      ? "快照 " + updatedText + " · 每 15 秒自动刷新"
-      : "本地预览 · 正在等待状态快照");
-    setText("room-dashboard-sync", current.updatedAt
-      ? "最近刷新 " + updatedText
-      : "等待状态快照…");
-
-    var shutter = byId("room-shutter");
-    if (shutter) {
-      shutter.disabled = !online;
-      shutter.textContent = online ? "试拍" : "离线中";
-      shutter.setAttribute("aria-label", online ? "让 OpenClaw 试拍一张" : "OpenClaw 当前离线");
-    }
-
-    if (online && mode === "shooting") {
-      startAutoShoot();
-      if (!firstShotTimer && !reduceMotion) {
-        firstShotTimer = window.setTimeout(function () {
-          firstShotTimer = null;
-          triggerShoot(false);
-        }, 1200);
-      }
-    } else {
-      stopAutoShoot();
-    }
-  }
-
-  function fetchStatus() {
-    return fetch("status.json?ts=" + Date.now(), { cache: "no-store" })
-      .then(function (response) {
-        if (!response.ok) throw new Error("status " + response.status);
-        return response.json();
-      })
-      .then(function (data) {
-        loadedFromFile = true;
-        applyStatus(data);
-      })
-      .catch(function () {
-        if (!loadedFromFile) {
-          applyStatus(fallback);
-          setText("room-sync-note", "本地预览 · 正在等待状态快照");
-          setText("room-dashboard-sync", "状态快照暂未接入");
-        } else {
-          setText("room-dashboard-sync", "状态快照暂时不可用，保留上一次结果");
+  byId('private-log').addEventListener('toggle', () => {
+    if (!byId('private-log').open) forgetFile();
+  });
+  window.addEventListener('pagehide', forgetFile);
+  picker.addEventListener('change', async () => {
+    const file = picker.files[0];
+    const revision = ++fileRevision;
+    const list = byId('transcript');
+    list.replaceChildren();
+    if (!file) return;
+    try {
+      if (file.size > 24 * 1024 * 1024) throw new Error();
+      const report = JSON.parse(await file.text());
+      if (revision !== fileRevision) return;
+      if (report.format !== 'kiko-private-journal-v1' || !Array.isArray(report.messages) || !/^\d{4}-\d{2}-\d{2}$/.test(report.day)) throw new Error();
+      const turns = report.messages.filter(turn => turn && ['user','assistant'].includes(turn.role) && typeof turn.text === 'string' && Number.isFinite(new Date(turn.stamp).getTime()));
+      write('file-note', `${report.day} · ${turns.length} 条消息。仅在此页显示，收起即清除。`);
+      let offset = 0;
+      const more = document.createElement('button');
+      more.type = 'button';
+      more.textContent = '继续阅读';
+      function append() {
+        more.remove();
+        for (const turn of turns.slice(offset, offset + 30)) {
+          const entry = document.createElement('article');
+          const heading = document.createElement('strong');
+          const text = document.createElement('p');
+          heading.textContent = `${ledgerClock.format(new Date(turn.stamp))}　${turn.role === 'user' ? '用户' : 'Kiko'}`;
+          text.textContent = turn.text;
+          entry.append(heading, text);
+          list.append(entry);
         }
-      });
-  }
-
-  function init() {
-    updateClock();
-    window.setInterval(updateClock, 30000);
-    applyStatus(fallback);
-
-    var shutter = byId("room-shutter");
-    if (shutter) {
-      shutter.addEventListener("click", function () {
-        triggerShoot(true);
-      });
+        offset += 30;
+        if (offset < turns.length) list.append(more);
+      }
+      more.addEventListener('click', append);
+      append();
+    } catch {
+      if (revision === fileRevision) write('file-note', '无法读取：请选择小于 24 MB 的私有日记 JSON。');
     }
+  });
 
-    document.addEventListener("keydown", function (event) {
-      if (event.code !== "Space" || event.metaKey || event.ctrlKey || event.altKey) return;
-      var target = event.target;
-      if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON|A|SUMMARY)$/.test(target.tagName))) return;
-      event.preventDefault();
-      triggerShoot(true);
-    });
-
-    document.addEventListener("visibilitychange", function () {
-      if (!document.hidden) fetchStatus();
-    });
-
-    fetchStatus();
-    window.setInterval(function () {
-      if (!document.hidden) fetchStatus();
-    }, 15000);
+  async function refresh() {
+    if (pending || document.hidden) return;
+    clearTimeout(timer);
+    pending = true;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    try {
+      const response = await fetch('status.json', { cache: 'no-store', signal: controller.signal });
+      if (!response.ok) throw new Error();
+      const data = await response.json();
+      const updated = Date.parse(data?.updatedAt);
+      if (data?.schemaVersion !== 1 || typeof data.online !== 'boolean' || !Object.hasOwn(rooms, data.mode) ||
+          !Number.isFinite(updated) || updated > Date.now() + maxAge) throw new Error();
+      snapshot = data;
+      failed = false;
+    } catch {
+      failed = true;
+    } finally {
+      clearTimeout(timeout);
+      pending = false;
+      checked = true;
+      render();
+      if (!document.hidden) timer = setTimeout(refresh, 15_000);
+    }
   }
 
-  init();
+  function visit(mode) {
+    selected = mode;
+    render(true);
+  }
+
+  function leave() {
+    if (!selected) return;
+    const previous = choices.find(button => button.dataset.visit === selected);
+    selected = null;
+    render();
+    previous?.focus({ preventScroll: true });
+  }
+
+  choices.forEach(button => button.addEventListener('click', () => visit(button.dataset.visit)));
+  byId('follow').addEventListener('click', leave);
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
+    if (event.key === 'Escape') leave();
+    if (event.code !== 'Space' || event.target !== document.body) return;
+    event.preventDefault();
+    visit('shooting');
+  });
+  document.addEventListener('visibilitychange', () => {
+    clearTimeout(timer);
+    if (!document.hidden) refresh();
+  });
+  render();
+  refresh();
 })();

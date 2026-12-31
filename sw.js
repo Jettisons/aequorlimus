@@ -1,5 +1,5 @@
 /* Aequorlimus service worker: offline shell + static asset cache. */
-const CACHE = 'aequorlimus-v20';
+const CACHE = 'aequorlimus-v22';
 const CORE = [
   '/',
   '/food/',
@@ -11,9 +11,11 @@ const CORE = [
   '/macro/assets/macro.js?v=6',
   '/macro/data/atlas.js?v=4',
   '/room/',
-  '/room/assets/room.css?v=5',
-  '/room/assets/room-scene.js?v=6',
-  '/room/assets/room.js?v=2',
+  '/assets/tokens.css',
+  '/room/assets/room.css?v=7',
+  '/room/assets/cottage.svg?v=2',
+  '/room/assets/room-scene.js?v=8',
+  '/room/assets/room.js?v=4',
   '/manifest.webmanifest',
   '/pwa.js',
   '/icons/icon-192.png',
@@ -46,6 +48,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname === '/room/status.json') return;
 
   if (req.mode === 'navigate') {
     event.respondWith(

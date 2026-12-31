@@ -15,6 +15,9 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
+
+from room_journal import PRIVATE, collect
 
 
 ROOT = Path(__file__).resolve().parent
@@ -86,8 +89,8 @@ def build_snapshot(args: argparse.Namespace) -> dict:
     errors: list[str] = []
     try:
         status = run_json([openclaw, "status", "--json"])
-    except Exception as error:
-        errors.append(f"status: {error}")
+    except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired):
+        errors.append("status_unavailable")
     try:
         sessions = run_json([
             openclaw,
@@ -98,8 +101,8 @@ def build_snapshot(args: argparse.Namespace) -> dict:
             "--limit",
             "10",
         ])
-    except Exception as error:
-        errors.append(f"sessions: {error}")
+    except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired):
+        errors.append("sessions_unavailable")
 
     gateway = status.get("gateway") if isinstance(status.get("gateway"), dict) else {}
     online = bool(gateway.get("reachable"))
@@ -183,6 +186,7 @@ def build_snapshot(args: argparse.Namespace) -> dict:
         "lastActivityAt": iso(last_activity),
         "sessionCount": session_count,
         "model": model or "—",
+        "telemetry": collect(args.openclaw_root, args.journal_dir, args.agent, args.tunnel_port, mode, now),
         "errors": errors,
     }
 
@@ -198,15 +202,20 @@ def main() -> None:
         help="统计图片数量的目录，可重复指定",
     )
     parser.add_argument("--agent", default="main", help="OpenClaw agent id")
+    parser.add_argument("--openclaw-root", type=Path, default=Path.home() / ".openclaw")
+    parser.add_argument("--journal-dir", type=Path, default=PRIVATE)
+    parser.add_argument("--tunnel-port", type=int, default=0, help="本机反向转发的 SSH 服务端口；0 表示未配置")
     parser.add_argument("--openclaw", default=None, help="openclaw 可执行文件路径")
     args = parser.parse_args()
     args.media_dirs = args.media_dirs or list(DEFAULT_MEDIA_DIRS)
 
     payload = build_snapshot(args)
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    temporary = args.out.with_suffix(args.out.suffix + ".tmp")
-    temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    os.replace(temporary, args.out)
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=args.out.parent, delete=False) as temporary:
+        json.dump(payload, temporary, ensure_ascii=False)
+        temporary.write("\n")
+    os.chmod(temporary.name, 0o644)
+    os.replace(temporary.name, args.out)
     print(
         f"wrote {args.out}: online={payload['online']} mode={payload['mode']} "
         f"today={payload['photosToday']} total={payload['photosTotal']}"
