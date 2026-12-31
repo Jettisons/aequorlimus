@@ -1,5 +1,5 @@
 /* Aequorlimus service worker: offline shell + static asset cache. */
-const CACHE = 'aequorlimus-v12';
+const CACHE = 'aequorlimus-v18';
 const CORE = [
   '/',
   '/food/',
@@ -10,6 +10,10 @@ const CORE = [
   '/macro/assets/macro.css?v=10',
   '/macro/assets/macro.js?v=6',
   '/macro/data/atlas.js?v=4',
+  '/room/',
+  '/room/assets/room.css?v=3',
+  '/room/assets/room-scene.js?v=5',
+  '/room/assets/room.js?v=2',
   '/manifest.webmanifest',
   '/pwa.js',
   '/icons/icon-192.png',
@@ -58,6 +62,7 @@ self.addEventListener('fetch', (event) => {
             (await caches.match('/')) ||
             (await caches.match('/food/')) ||
             (await caches.match('/macro/')) ||
+            (await caches.match('/room/')) ||
             (await caches.match('/kb/')) ||
             Response.error();
         })

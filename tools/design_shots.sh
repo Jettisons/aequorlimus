@@ -18,7 +18,7 @@ mkdir -p "$OUT"
 SRV=$!
 trap 'kill "$SRV" 2>/dev/null || true' EXIT
 sleep 1
-pages=("index.html" "kb/index.html" "food/index.html" "macro/index.html")
+pages=("index.html" "kb/index.html" "food/index.html" "macro/index.html" "room/index.html")
 for p in "${pages[@]}"; do
   [ -f "$ROOT/$p" ] || continue
   name=$(echo "$p" | sed 's#/#_#g; s#\.html$##')

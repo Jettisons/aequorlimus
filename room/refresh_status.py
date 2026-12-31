@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""Write a public OpenClaw room snapshot from the local OpenClaw CLI.
+
+Run this on the ECS host where OpenClaw is installed. It reads only status,
+session metadata and media mtimes; it never exposes gateway tokens.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+
+ROOT = Path(__file__).resolve().parent
+DEFAULT_OUT = ROOT / "status.json"
+DEFAULT_MEDIA_DIRS = (
+    "/root/.openclaw/media",
+    "/root/.openclaw/delivery-queue-media",
+)
+IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".heic"}
+
+
+def run_json(command: list[str], timeout: int = 25) -> dict:
+    env = dict(os.environ)
+    env.setdefault("NO_COLOR", "1")
+    process = subprocess.run(
+        command,
+        capture_output=True,
+        text=True,
+        timeout=timeout,
+        check=False,
+        env=env,
+    )
+    if process.returncode != 0:
+        detail = (process.stderr or process.stdout or "").strip().splitlines()
+        raise RuntimeError(detail[-1] if detail else f"exit {process.returncode}")
+    payload = json.loads(process.stdout)
+    if not isinstance(payload, dict):
+        raise RuntimeError("CLI did not return a JSON object")
+    return payload
+
+
+def media_stats(directories: list[str]) -> tuple[int, int, dt.datetime | None]:
+    now = dt.datetime.now().astimezone()
+    today = now.date()
+    total = 0
+    today_count = 0
+    latest: dt.datetime | None = None
+    for directory in directories:
+        base = Path(directory)
+        if not base.is_dir():
+            continue
+        for root, _, files in os.walk(base):
+            for name in files:
+                if Path(name).suffix.lower() not in IMAGE_EXTS:
+                    continue
+                path = Path(root) / name
+                try:
+                    mtime = dt.datetime.fromtimestamp(path.stat().st_mtime).astimezone()
+                except OSError:
+                    continue
+                total += 1
+                if mtime.date() == today:
+                    today_count += 1
+                if latest is None or mtime > latest:
+                    latest = mtime
+    return today_count, total, latest
+
+
+def iso(value: dt.datetime | None) -> str | None:
+    return value.isoformat(timespec="seconds") if value else None
+
+
+def build_snapshot(args: argparse.Namespace) -> dict:
+    now = dt.datetime.now().astimezone()
+    openclaw = args.openclaw or shutil.which("openclaw") or "/usr/bin/openclaw"
+
+    status: dict = {}
+    sessions: dict = {}
+    errors: list[str] = []
+    try:
+        status = run_json([openclaw, "status", "--json"])
+    except Exception as error:
+        errors.append(f"status: {error}")
+    try:
+        sessions = run_json([
+            openclaw,
+            "sessions",
+            "--agent",
+            args.agent,
+            "--json",
+            "--limit",
+            "10",
+        ])
+    except Exception as error:
+        errors.append(f"sessions: {error}")
+
+    gateway = status.get("gateway") if isinstance(status.get("gateway"), dict) else {}
+    online = bool(gateway.get("reachable"))
+
+    rows = sessions.get("sessions") if isinstance(sessions.get("sessions"), list) else []
+    latest_row = None
+    latest_ms = 0
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        updated = row.get("updatedAt")
+        if isinstance(updated, (int, float)) and updated > latest_ms:
+            latest_ms = updated
+            latest_row = row
+
+    last_activity = None
+    if latest_ms:
+        last_activity = dt.datetime.fromtimestamp(latest_ms / 1000, tz=now.tzinfo)
+
+    session_count = None
+    sessions_summary = status.get("sessions") if isinstance(status.get("sessions"), dict) else {}
+    if isinstance(sessions_summary.get("count"), int):
+        session_count = sessions_summary["count"]
+    elif isinstance(sessions.get("totalCount"), int):
+        session_count = sessions["totalCount"]
+
+    model = None
+    if latest_row and latest_row.get("model"):
+        model = str(latest_row["model"])
+
+    photos_today, photos_total, last_photo = media_stats(args.media_dirs)
+
+    recent_activity = None
+    for candidate in (last_activity, last_photo):
+        if candidate and (recent_activity is None or candidate > recent_activity):
+            recent_activity = candidate
+    actively_working = bool(
+        recent_activity and now - recent_activity <= dt.timedelta(minutes=30)
+    )
+
+    if online:
+        if actively_working:
+            mode = "shooting"
+            status_label = "正在拍照"
+            headline = "正在为你生产图片"
+            if photos_today:
+                detail = (
+                    f"今天已经出了 {photos_today} 张照片。"
+                    "布光、按快门、整理成片，她都在小屋里完成。"
+                )
+            else:
+                detail = "布好光、按下快门，再把照片整理进今天的相册。"
+        else:
+            mode = "idle"
+            status_label = "待机中"
+            headline = "相机架好了，在等你派活"
+            detail = "灯和相机都就位；有新的出片任务，她会马上开拍。"
+    else:
+        mode = "offline"
+        status_label = "离线休息"
+        headline = "小屋暂时熄灯了"
+        detail = "OpenClaw 网关没有响应；灯重新亮起后会自动恢复。"
+
+    return {
+        "schemaVersion": 1,
+        "assistant": "OpenClaw",
+        "updatedAt": iso(now),
+        "online": online,
+        "gateway": "online" if online else "offline",
+        "mode": mode,
+        "statusLabel": status_label,
+        "headline": headline,
+        "detail": detail,
+        "photosToday": photos_today,
+        "photosTotal": photos_total,
+        "lastPhotoAt": iso(last_photo),
+        "lastActivityAt": iso(last_activity),
+        "sessionCount": session_count,
+        "model": model or "—",
+        "errors": errors,
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="生成 OpenClaw 小屋的公开状态快照")
+    parser.add_argument("--out", type=Path, default=DEFAULT_OUT, help="输出 JSON 路径")
+    parser.add_argument(
+        "--media-dir",
+        action="append",
+        dest="media_dirs",
+        default=None,
+        help="统计图片数量的目录，可重复指定",
+    )
+    parser.add_argument("--agent", default="main", help="OpenClaw agent id")
+    parser.add_argument("--openclaw", default=None, help="openclaw 可执行文件路径")
+    args = parser.parse_args()
+    args.media_dirs = args.media_dirs or list(DEFAULT_MEDIA_DIRS)
+
+    payload = build_snapshot(args)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    temporary = args.out.with_suffix(args.out.suffix + ".tmp")
+    temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(temporary, args.out)
+    print(
+        f"wrote {args.out}: online={payload['online']} mode={payload['mode']} "
+        f"today={payload['photosToday']} total={payload['photosTotal']}"
+    )
+    if payload["errors"]:
+        print("warn: " + "; ".join(payload["errors"]), file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()

@@ -8,6 +8,8 @@ https://aequorlimus.top
 
 周期图谱：https://aequorlimus.top/macro/（把流动性、周期、政策与资产短中长期放在同一张图上，数据与更新见 `macro/README.md`）
 
+OpenClaw 的小屋：https://aequorlimus.top/room/（像素小屋实时展示助手状态与出片进度，状态快照与部署见 `room/README.md`）
+
 备用入口（火山引擎 ECS，上海）：http://118.196.82.56
 
 开发规范见 `AGENTS.md`；提交前跑 `python3 tools/design_lint.py .` 和 `bash tools/design_shots.sh .`。

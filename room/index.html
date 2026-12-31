@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenClaw 的小屋 · Aequorlimus</title>
+<meta name="description" content="OpenClaw 的像素拍照小屋：她在相机前为你生产图片，实时显示工作状态与今日出片。">
+<meta name="theme-color" content="#E9EEEB">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Aequorlimus">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E2624'/%3E%3Cpath d='M5 19c4-4 7-4 11 0s7 4 11 0' fill='none' stroke='%23E9EEEB' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="assets/room.css?v=3">
+</head>
+<body class="room-app" data-mode="shooting">
+<a class="skip" href="#main">跳到主要内容</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/">Aequorlimus</a>
+    <nav aria-label="站点导航">
+      <a href="/">首页</a>
+      <a href="/kb/">知识库</a>
+      <a href="/food/">美食</a>
+      <a href="/macro/">周期图谱</a>
+      <a href="/room/" aria-current="page">小屋</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="room-hero" aria-labelledby="page-title">
+      <div>
+        <p class="room-kicker"><span class="room-kicker-dot" aria-hidden="true"></span> OPENCLAW 的小屋 · 更新于 <time id="room-updated">—</time></p>
+        <h1 id="page-title">OpenClaw 的小屋</h1>
+        <p class="room-lede">灯亮着，相机架好了。她在这里为你拍照、出片，再把成片一张张收好。</p>
+      </div>
+      <p class="room-key-hint"><kbd>空格</kbd> 可以让她试拍一张</p>
+    </section>
+
+    <section class="room-stage" aria-label="OpenClaw 的像素拍照小屋">
+      <div class="room-frame">
+        <div class="room-screen" id="room-screen">
+          <canvas id="room-canvas" class="room-scene" width="480" height="280" role="img" aria-label="星露谷风格的像素小屋：OpenClaw 站在背景布前摆姿势，三脚架相机对着她闪光，拍立得照片飞向右侧工作台。房间里有海景窗、串灯、照片墙、书架、绿植和一只打盹的猫。">
+            你的浏览器不支持 Canvas，无法显示像素小屋。
+          </canvas>
+          <div class="room-hud room-hud--left" aria-hidden="true">
+            <span>STUDIO</span>
+            <span id="room-clock">--:--</span>
+          </div>
+          <div class="room-hud room-hud--right" aria-hidden="true">
+            <span class="room-status-dot" id="room-status-dot"></span>
+            <span id="room-online">连接中…</span>
+          </div>
+          <span class="room-zzz" aria-hidden="true">z z</span>
+        </div>
+
+        <div class="room-dialogue" aria-live="polite">
+          <svg class="room-dialogue-avatar" viewBox="0 0 48 48" aria-hidden="true" shape-rendering="crispEdges">
+            <rect width="48" height="48" class="px-backdrop"/>
+            <polygon points="11,13 14,1 25,9" class="px-hair"/>
+            <polygon points="37,13 34,1 23,9" class="px-hair"/>
+            <polygon points="14,12 16,4 22,9" class="px-pink"/>
+            <polygon points="34,12 32,4 26,9" class="px-pink"/>
+            <rect x="12" y="8" width="24" height="26" class="px-hair"/>
+            <rect x="16" y="14" width="16" height="22" class="px-skin"/>
+            <rect x="15" y="10" width="18" height="8" class="px-hair"/>
+            <rect x="18" y="22" width="4" height="5" class="px-eye"/>
+            <rect x="18" y="24" width="4" height="3" class="px-amber"/>
+            <rect x="30" y="22" width="4" height="5" class="px-eye"/>
+            <rect x="30" y="24" width="4" height="3" class="px-amber"/>
+            <rect x="22" y="31" width="8" height="3" class="px-mouth"/>
+            <rect x="4" y="39" width="40" height="9" class="px-blouse"/>
+          </svg>
+          <div class="room-dialogue-body">
+            <p class="room-dialogue-head"><span class="room-name">OpenClaw</span><span class="room-chip" id="room-activity-label">正在拍照</span></p>
+            <p class="room-headline" id="room-headline">正在为你生产图片…</p>
+            <p class="room-detail" id="room-detail">正在读取 OpenClaw 状态快照。</p>
+          </div>
+          <button class="room-shutter" id="room-shutter" type="button" aria-label="让 OpenClaw 试拍一张">试拍</button>
+        </div>
+      </div>
+      <div class="room-caption-row">
+        <p class="room-caption">画面里的她在相机前出片；右侧数据来自 OpenClaw 状态快照，每 15 秒自动刷新，不包含 token。</p>
+        <p class="room-caption" id="room-sync-note">正在连接状态快照…</p>
+      </div>
+    </section>
+
+    <section class="room-dashboard" aria-labelledby="room-dashboard-title">
+      <header class="room-dashboard-head">
+        <div>
+          <h2 id="room-dashboard-title">她的工作台</h2>
+          <p class="room-section-intro">状态来自 OpenClaw 网关与本机相册快照。场景负责陪伴，数据负责说明她刚刚做了什么。</p>
+        </div>
+        <p class="room-sync-note" id="room-dashboard-sync">等待状态快照…</p>
+      </header>
+      <div class="room-dashboard-grid">
+        <article class="room-logbook">
+          <p class="room-card-kicker">正在做什么</p>
+          <p class="room-logbook-headline" id="room-logbook-headline">正在为你生产图片…</p>
+          <p class="room-logbook-detail" id="room-logbook-detail">相机已经架好，灯光正亮着。</p>
+          <ul class="room-meta-list">
+            <li><span>最近活动</span><strong id="room-last-active">—</strong></li>
+            <li><span>最近出片</span><strong id="room-last-photo">—</strong></li>
+            <li><span>使用模型</span><strong id="room-model">—</strong></li>
+          </ul>
+        </article>
+        <div class="room-stat-grid">
+          <article class="room-stat"><span class="room-stat-k">今日出片</span><strong class="room-stat-v" id="room-photos-today">—</strong><span class="room-stat-note">张</span></article>
+          <article class="room-stat"><span class="room-stat-k">相册总数</span><strong class="room-stat-v" id="room-photos-total">—</strong><span class="room-stat-note">张图片</span></article>
+          <article class="room-stat"><span class="room-stat-k">会话</span><strong class="room-stat-v" id="room-sessions">—</strong><span class="room-stat-note">个</span></article>
+          <article class="room-stat"><span class="room-stat-k">网关</span><strong class="room-stat-v room-stat-v--text" id="room-gateway">—</strong><span class="room-stat-note">OpenClaw</span></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="room-footer">
+    <a href="/">首页</a>
+    <a href="/kb/">知识库</a>
+    <a href="/food/">美食</a>
+    <a href="/macro/">周期图谱</a>
+    <a href="https://github.com/Jettisons/aequorlimus">源码</a>
+    <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2026093416号-1</a>
+    <span>更新于 <time id="room-footer-updated">—</time></span>
+  </footer>
+</div>
+<script src="assets/room-scene.js?v=5"></script>
+<script src="assets/room.js?v=2"></script>
+<script src="/pwa.js" defer></script>
+</body>
+</html>
