@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-31",
   "articles": [
     {
       "id": "silver-lease-rates",
@@ -45,6 +45,15 @@
       "tags": ["开源", "动态图标", "SVG", "Lottie", "前端资源"],
       "summary": "8 个开源动态图标库整理（lucide-animated、itshover、animateicons、heroicons-animated、movingicons、meteocons、line-md、react-useanimations），补全截断链接并核对协议、星标与选型建议。",
       "date": "2026-12-27"
+    },
+    {
+      "id": "browser-windows-games-teardown",
+      "file": "browser-windows-games-teardown.html",
+      "title": "浏览器里跑 Windows 游戏：WASM 模拟器与 x86 HLE 拆解",
+      "category": "技术拆解",
+      "tags": ["浏览器", "WebAssembly", "模拟器", "HLE", "WebGPU", "逆向拆解"],
+      "summary": "拆解一个把 Windows XP 桌面和 112 个老游戏搬进浏览器的站点：mGBA/melonDS/FBNeo/js-dos 编成 WASM，BottleShip 用 x86 HLE 重写 Win32 与 DirectX，Service Worker 注入 COOP/COEP 打开 SharedArrayBuffer，票据 + Range 分片按需读取 GB 级素材。",
+      "date": "2026-12-31"
     }
   ],
   "website_source": {

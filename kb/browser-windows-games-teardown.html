@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>浏览器里跑 Windows 游戏：WASM 模拟器与 x86 HLE 拆解</title>
+<meta name="description" content="拆解一个把 Windows XP 桌面和 112 个老游戏搬进浏览器的站点：mGBA/melonDS/FBNeo/js-dos 编成 WASM，BottleShip 用 x86 HLE 重写 Win32 与 DirectX，Service Worker 注入 COOP/COEP 打开 SharedArrayBuffer，票据 + Range 分片按需读取 GB 级素材。">
+<meta name="theme-color" content="#E9EEEB">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Aequorlimus">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E2624'/%3E%3Cpath d='M5 19c4-4 7-4 11 0s7 4 11 0' fill='none' stroke='%23E9EEEB' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="assets/kb.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/">Aequorlimus</a>
+    <nav aria-label="站点导航">
+      <a href="/">首页</a>
+      <a href="/kb/" aria-current="page">知识库</a>
+      <a href="/food/">美食</a>
+      <a href="/macro/">周期图谱</a>
+      <a href="/room/">小屋</a>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="kb-article">
+      <a class="back" href="/kb/">返回知识库</a>
+      <h1>浏览器里跑 Windows 游戏：<span class="nw">WASM</span> 模拟器与 <span class="nw">x86 HLE</span> 拆解</h1>
+      <p class="lede">一个把 Windows XP 桌面和 112 个老游戏搬进浏览器的站点：不是云游戏，也不是虚拟机，而是把模拟器内核编译成 WebAssembly，再用 HLE 重写 Win32 与 DirectX，让原始 exe 在本地跑起来。</p>
+      <p class="meta"><span>2026-12-31</span><span>技术拆解</span><span>对象：一个 Windows XP 复刻站点</span></p>
+
+      <h2>先说结论</h2>
+      <ul>
+        <li>页面 <code>&lt;meta name="xp-games" content="cloud"&gt;</code> 里的 “cloud” 指的是<strong>云端素材</strong>：游戏包与媒体文件放在对象存储里按需分片读取；CPU、GPU、音频全部在你的浏览器本地执行。</li>
+        <li>112 个游戏分成 9 种运行时：45 个 GBA、24 个 BottleShip（Win32）、20 个街机、11 个 DOS、8 个 NDS、1 个 DNF、1 个 CS 1.6、1 个外链网页游戏、1 个纯 JS 扫雷。</li>
+        <li>三条技术路线：<strong>模拟器内核 → WASM</strong>（mGBA / melonDS / FBNeo / js-dos）；<strong>x86 Win32 HLE</strong>（BottleShip / WebWindows）；<strong>引擎重写或纯 JS</strong>（Xash3D / QQ 游戏 / 扫雷）。</li>
+      </ul>
+
+      <h2>112 个游戏与 9 种运行时</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>运行时</th><th>数量</th><th>代表游戏</th><th>跑法</th></tr></thead>
+          <tbody>
+            <tr><td><code>mgba</code></td><td>45</td><td>口袋妖怪 火红 / 叶绿 / 绿宝石、火焰纹章、牧场物语</td><td>mGBA 编成 WASM</td></tr>
+            <tr><td><code>bottleship</code></td><td>24</td><td>红警 2、仙剑 98、魔兽 3、星际、暗黑 2、穿越火线、过山车大亨 3</td><td>BottleShip：x86→WASM + Win32 / DirectX HLE</td></tr>
+            <tr><td><code>fbneo</code></td><td>20</td><td>恐龙快打、三国志 II、西游释厄传、圆桌骑士</td><td>FBNeo libretro WASM</td></tr>
+            <tr><td><code>dosbox</code></td><td>11</td><td>金庸群侠传、轩辕剑贰、主题医院、大航海时代 II</td><td>js-dos / DOSBox-X WASM</td></tr>
+            <tr><td><code>melonds</code></td><td>8</td><td>口袋妖怪 珍珠、马里奥赛车 DS、逆转裁判、太鼓达人 DS</td><td>melonDS libretro WASM</td></tr>
+            <tr><td><code>dnf</code></td><td>1</td><td>地下城与勇士（70 级 · S2A3）</td><td>BottleShip 双实例（core + client）</td></tr>
+            <tr><td><code>xash3d</code></td><td>1</td><td>反恐精英 CS 1.6</td><td>Xash3D-FWGS WASM + WebGL2</td></tr>
+            <tr><td><code>web</code></td><td>1</td><td>跑跑卡丁车（KartSim 网页版）</td><td>iframe 外链</td></tr>
+            <tr><td><code>mines</code></td><td>1</td><td>扫雷</td><td>纯 JS</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>游戏目录是 <code>/games-catalog.json</code>：每条记录带 <code>runtime</code>、<code>bundle</code>、<code>container</code>（独立存档标识）、<code>size</code>、<code>cloud</code>、<code>available</code>。当 <code>available:false</code> 时，页面会提示“云端暂无游戏素材”。</p>
+
+      <h2>路线一：模拟器内核编成 WebAssembly</h2>
+      <ul>
+        <li><strong>GBA</strong> — <code>/mgba/mgba.wrapper.js</code>：Emscripten 文件系统 <code>FS.writeFile('/game.gba', …)</code> 写入 ROM，<code>loadGame()</code> 读档；<code>saveDataUpdatedCallback</code> 回写存档，<code>videoFrameEndedCallback</code> 汇报帧率。</li>
+        <li><strong>NDS</strong> — <code>/manager/worker-BB46lqWY.js</code> 在 Worker 里加载 <code>/melonds/wasm/melonds_libretro.wasm</code>；双屏 256×192 画布，支持上下/左右排布、旋转与触摸笔坐标换算。</li>
+        <li><strong>街机</strong> — <code>/fbneo/fbneo_libretro.wasm</code>（libretro 接口）；同一套 <code>retro-*</code> 壳里还列了 snes9x、nestopia、genesis、pce、mame 等核心。</li>
+        <li><strong>DOS</strong> — <code>/dos/emulators.js</code> 里是 js-dos / DOSBox-X（<code>wdosbox-x.wasm</code>、<code>wdosbox.wasm</code>、<code>wlibzip.wasm</code>），游戏以 <code>.jsdos</code> 包喂进去。</li>
+      </ul>
+      <p>这些核心原本跑在桌面或主机上，编译成 WASM 后：ROM / BIOS 通过 Emscripten 虚拟文件系统写入，画面画进 <code>&lt;canvas&gt;</code>，键盘 / 触摸映射成模拟器按键，存档由回调写回。浏览器端不需要任何后端。</p>
+
+      <h2>路线二：x86 Win32 HLE —— BottleShip</h2>
+      <p>开源项目 <a href="https://github.com/jenissimo/bottleship">BottleShip</a> 的定位是：不启动 Windows，直接加载并链接游戏的 PE 可执行文件，把 x86 代码翻译成 WebAssembly，再实现它调用的 Win32 / DirectX。</p>
+      <ul>
+        <li><strong>PE 加载</strong>：映射镜像、重定位、处理导入表（IAT）、TLS；不解析到真正的 DLL，而是把每个导入函数指向一小段 thunk stub。</li>
+        <li><strong>Thunk 陷入</strong>：stub 是几条 x86 指令 + 一条 <code>OUT</code> 到保留 I/O 端口。CPU host 捕获端口写 → TypeScript 的 thunk dispatcher 按 stdcall 从栈上取参数、调用本地实现、写回寄存器并 <code>RET N</code> 清栈。</li>
+        <li><strong>性能分层</strong>：热点 API（时间 / 计数、临界区、FPU / 数学、字符串 / 内存）走 WASM hypercall 层，不离开 WASM；其余落到 JS thunk。</li>
+        <li><strong>CPU</strong>：WebWindows（WWT）把 x86 整体翻译成 WebAssembly；默认 Fast 模式给 guest 一块平坦内存窗口，Protected 模式走页表检查；v86 是旧版 / 可选后端。</li>
+        <li><strong>翻译缓存</strong>：启动前把 exe 和 DLL 整体翻译并缓存进 OPFS（站点 URL 里的 <code>wwtAot</code>）；运行中遇到没翻译到的代码再按需翻译并回写缓存。</li>
+        <li><strong>图形</strong>：DirectDraw、Direct3D 3–9、OpenGL 固定管线实时翻译成 WebGPU（WGSL）；WebGPU 不可用时同一套渲染器跑 WebGL2（WGSL→GLSL）。Draw 调用批处理，管线与绑定组做缓存。</li>
+        <li><strong>音频</strong>：DirectSound / waveOut 在 AudioWorklet 里混音，Worker 通过 SharedArrayBuffer 环形缓冲与 worklet 对接。</li>
+        <li><strong>存储</strong>：OPFS 虚拟文件系统 —— 只读 ROM + 写时复制 overlay；注册表是内存 HLE 注册表，由包里的 <code>registry.json</code> 初始化；每个游戏独立容器，存档 / 配置持久化到 OPFS。</li>
+        <li><strong>游戏包 <code>.wgb</code></strong>：store-only ZIP，里面是 <code>manifest.json</code>（exe、分辨率、色深、guest RAM、模拟的 Windows 版本、命令行参数、跳过片头等 flag）、<code>registry.json</code> 和游戏文件。</li>
+      </ul>
+
+      <h2>路线三：引擎重写、外链与纯 JS</h2>
+      <ul>
+        <li><strong>反恐精英 CS 1.6</strong>：Xash3D-FWGS（GoldSrc 的开源重实现）编成 Emscripten WASM —— <code>xash.wasm</code>、<code>libref_webgl2.wasm</code>、<code>client_emscripten_wasm32.wasm</code>、<code>menu_…wasm</code>、<code>filesystem_stdio.wasm</code>，WebGL2 渲染。资源要用户自己导入（<code>cstrike</code> profile），站点不分发。</li>
+        <li><strong>跑跑卡丁车</strong>：直接 iframe 外链 <a href="https://kartweb.app/">kartweb.app</a>（KartSim 网页版）。</li>
+        <li><strong>QQ 游戏大厅、扫雷</strong>：纯 JS + DOM / Canvas 重写的小游戏，没有模拟器。</li>
+      </ul>
+
+      <h2>让 WASM 跑得动的浏览器底座</h2>
+      <ul>
+        <li><strong>跨源隔离</strong>：首页先注册 <code>/xp-worker.js</code>，Service Worker 给所有响应加上 <code>Cross-Origin-Opener-Policy: same-origin</code>、<code>Cross-Origin-Embedder-Policy: credentialless</code>、<code>Document-Isolation-Policy</code>，页面变成 <code>crossOriginIsolated</code> → 可以用 <code>SharedArrayBuffer</code> / <code>Atomics</code>。</li>
+        <li><strong>多线程 / Worker</strong>：BottleShip 的 <code>emulator.worker</code> 约 8.7MB，NDS 也有独立 worker，主线程只做 UI。DNF 的 <code>wall-clock.worker</code> 用 <code>Atomics.compareExchange</code> 在 worker 间校准时钟。</li>
+        <li><strong>渲染 / 声音 / 输入</strong>：WebGPU 或 WebGL2、WebAudio + AudioWorklet、Pointer Lock / Fullscreen / Keyboard。</li>
+        <li><strong>持久化</strong>：OPFS、IndexedDB（站点桌面用 <code>windows-xp</code> 库的 <code>entries</code> / <code>data</code> 存虚拟磁盘，容量 20GB + 54GB，4096 字节 extent 分配）、Cache Storage。</li>
+      </ul>
+
+      <h2>大素材怎么进浏览器：票据 + Range 分片 + 缓存</h2>
+      <ul>
+        <li>游戏包不随站点打包：DNF 3.7GB、过山车大亨 3 1.4GB、魔兽 3 1.3GB、CF 670MB、CS 1.6 224MB，GBA ROM 8–16MB。</li>
+        <li>Service Worker 拦截 <code>/packages/*.wgb</code>、<code>/wgb</code>、<code>/dnf/…</code>、<code>/xash3d/packed/</code> 等请求：先 POST 到 serverless 网关换会话票据（TTL 30–60 分钟），再向对象存储发带 <code>Range</code> 的请求（206 分片）。</li>
+        <li>每个文件授权带 <code>url</code> / <code>authorization</code> / <code>size</code> / <code>tag</code>（类似 ETag）/ <code>ttl</code>；客户端校验 origin、size、tag 后才读取。</li>
+        <li>缓存：媒体清单 <code>/assets/media-&lt;indexId&gt;.json</code> 和静态资源进 Cache Storage（<code>xp-static-&lt;indexId&gt;</code>），命中缓存时不再换票据。</li>
+        <li>页面里的 <code>&lt;meta name="xp-games" content="cloud"&gt;</code> 就是“素材走云端”的开关，不是云游戏。</li>
+      </ul>
+
+      <h2>DNF：把服务端也塞进浏览器</h2>
+      <ul>
+        <li><code>/dnf/core/</code> 是一个 BottleShip 实例，跑“服务端”进程；<code>/dnf/client/</code> 跑真实客户端 exe（<code>?game=dev&amp;wwtMode=fast&amp;wwtAot=off</code>）。</li>
+        <li><code>/dnf/solo.mjs</code> 用 iframe + postMessage 编排：core 挂载存档、启动 → <code>xp_share</code> / <code>xp_local_net</code> 把虚拟网卡的 MessagePort 交给 client（<code>xp_attach</code>）→ 两者像局域网一样通信。</li>
+        <li>存档：OPFS / IndexedDB 的 slot 每 45 秒自动保存 + 退出保存，带 WAL；失败会回滚到上一份有效存档。</li>
+      </ul>
+
+      <h2>可复现的能力清单</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>能力</th><th>关键实现</th><th>复现入口</th></tr></thead>
+          <tbody>
+            <tr><td>跑 GBA / NDS / 街机 / DOS</td><td>模拟器内核编成 WASM，Emscripten FS 喂 ROM</td><td>mGBA、melonDS libretro、FBNeo libretro、js-dos</td></tr>
+            <tr><td>跑 Win32 exe</td><td>PE 加载 + IAT thunk + x86→WASM + Win32 HLE</td><td>BottleShip</td></tr>
+            <tr><td>DirectDraw / D3D3–9 / OpenGL → WebGPU</td><td>固定管线翻译成 WGSL，WebGL2 回退</td><td>BottleShip 渲染层</td></tr>
+            <tr><td>音频</td><td>AudioWorklet + SharedArrayBuffer 环形缓冲</td><td>BottleShip / Web 标准</td></tr>
+            <tr><td>共享内存 / 多线程</td><td>SW 注入 COOP + COEP，变 <code>crossOriginIsolated</code></td><td>站点 <code>/xp-worker.js</code></td></tr>
+            <tr><td>GB 级素材按需读取</td><td>SW 拦截 + 票据网关 + Range + Cache Storage</td><td>站点 <code>/xp-worker.js</code></td></tr>
+            <tr><td>浏览器内虚拟局域网</td><td>MessagePort 传递 + 虚拟网卡</td><td>站点 <code>/dnf/solo.mjs</code></td></tr>
+            <tr><td>存档与持久化</td><td>OPFS 写时复制 overlay / IndexedDB slot + WAL</td><td>BottleShip / DNF</td></tr>
+            <tr><td>桌面外壳</td><td>窗口管理 + 虚拟 FS / 注册表 + 动态 chunk 应用注册表</td><td>站点 <code>startDesktop</code></td></tr>
+            <tr><td>纯 JS 小游戏</td><td>DOM / Canvas + 音效精灵</td><td>QQ 游戏大厅、扫雷</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>复现路线（从 0 到 1）</h2>
+      <ol>
+        <li><strong>最小闭环</strong>：静态站 + Service Worker 注入 COOP / COEP + 一个 WASM 核心（如 mGBA WASM 或 js-dos）+ canvas + 键位映射 + 存档回调。</li>
+        <li><strong>跑 Windows exe</strong>：直接用 BottleShip，或自己实现 PE 加载 + IAT thunk stub + Win32 HLE（工作量在 API 覆盖与 Direct3D 状态机）。</li>
+        <li><strong>素材分发</strong>：ROM / 镜像不进仓库，放对象存储；用授权网关签短期票据 + Range 分片 + Cache Storage，不要整包下载 3.7GB。</li>
+        <li><strong>多进程 / 联机</strong>：MessagePort 做虚拟网络（DNF 的做法）；真实联机可以用 WebRTC / WebSocket 中继。</li>
+        <li><strong>存档</strong>：OPFS 写时复制 overlay 或 IndexedDB slot + 定时 / WAL 保存，导出导入用 <code>.sav</code> / <code>.state</code> / <code>.zip</code>。</li>
+      </ol>
+
+      <h2>边界与合规</h2>
+      <ul>
+        <li>老游戏 ROM / 光盘镜像有版权：BottleShip 官方只带 demo / freeware；CS 1.6 要求用户导入自己的资源。</li>
+        <li>浏览器要求：SharedArrayBuffer 需要跨源隔离；WebGPU 需要 Chrome / Edge 113+（否则 WebGL2）；OPFS 需要现代浏览器。</li>
+        <li>本文只做技术拆解，不提供游戏资源下载。</li>
+      </ul>
+
+      <h2>参考</h2>
+      <ul class="source-list">
+        <li><a href="https://github.com/jenissimo/bottleship">BottleShip — github.com/jenissimo/bottleship</a></li>
+        <li><a href="https://github.com/mgba-emu/mgba">mGBA — github.com/mgba-emu/mgba</a></li>
+        <li><a href="https://github.com/melonDS-emu/melonDS">melonDS — github.com/melonDS-emu/melonDS</a></li>
+        <li><a href="https://github.com/finalburnneo/FBNeo">FBNeo — github.com/finalburnneo/FBNeo</a></li>
+        <li><a href="https://github.com/caiiiycuk/js-dos">js-dos — github.com/caiiiycuk/js-dos</a></li>
+        <li><a href="https://github.com/FWGS/xash3d-fwgs">Xash3D-FWGS — github.com/FWGS/xash3d-fwgs</a></li>
+        <li><a href="https://www.w3.org/TR/webgpu/">WebGPU 规范 — w3.org/TR/webgpu</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer">SharedArrayBuffer — MDN</a></li>
+      </ul>
+      <ul class="tag-list"><li>浏览器</li><li>WebAssembly</li><li>模拟器</li><li>HLE</li><li>WebGPU</li><li>逆向拆解</li></ul>
+    </article>
+  </main>
+  <footer class="kb-footer">
+    <a href="/kb/">知识库</a>
+    <a href="/">首页</a>
+    <a href="https://github.com/Jettisons/aequorlimus">源码</a>
+  </footer>
+</div>
+<script src="/pwa.js" defer></script>
+</body>
+</html>
