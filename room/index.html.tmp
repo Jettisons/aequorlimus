@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kiko 的小屋 · Aequorlimus</title>
+  <meta name="description" content="拜访 Kiko 的海边像素小屋，看她在照相房出片、在电脑房查阅资料、在书房翻书，或在卧室休息。">
+  <link rel="icon" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/tokens.css">
+  <link rel="stylesheet" href="assets/room.css?v=11">
+  <script defer src="assets/room-scene.js?v=11"></script>
+  <script defer src="assets/room.js?v=9"></script>
+  <script defer src="/pwa.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到小屋</a>
+<div class="wrap">
+  <header class="site-bar">
+    <a class="brand" href="/">Aequorlimus</a>
+    <nav aria-label="站点导航"><a href="/">首页</a><a href="/kb/">知识库</a><a href="/food/">美食</a><a href="/macro/">周期图谱</a><a href="/room/" aria-current="page">小屋</a></nav>
+  </header>
+  <main id="main">
+    <header class="welcome">
+      <div>
+        <h1><i>Kiko</i> 的小屋</h1>
+        <p>一栋靠海的木屋，一位会拍照的猫耳助手。</p>
+      </div>
+      <div class="date-stamp"><span aria-hidden="true">⌁</span><time id="calendar">海边手记</time></div>
+    </header>
+    <div class="spread">
+      <section class="house" aria-labelledby="house-title">
+        <div class="picture-head">
+          <h2 id="house-title"><span class="signal" aria-hidden="true"></span>小屋现场</h2>
+          <div class="picture-controls"><span class="view-source" id="view-source">等待快照</span><button type="button" id="wide-view" aria-pressed="false" hidden>全屋视图</button></div>
+        </div>
+        <div class="viewport">
+          <svg id="world" viewBox="4 38 464 167" role="img" aria-labelledby="world-description" shape-rendering="crispEdges">
+            <title id="world-description">Kiko 的海边小屋。从左向右是卧室、照相房、电脑房和书房。</title>
+            <use href="assets/cottage.svg?v=5#cottage"/>
+            <g class="chimney" aria-hidden="true" fill="var(--paper)"><path d="M28 5h6V3h-6z"/><path d="M32 0h4v-2h-4z"/></g>
+            <g class="monitor" aria-hidden="true" fill="var(--linen)"><path d="M294 88h13v1h-13zm0 3h7v1h-7zm0 2h10v1h-10z"/><path class="cursor" d="M306 93h1v2h-1z"/></g>
+            <g id="actor" transform="translate(166 146)">
+              <g class="body-standing"><use href="assets/cottage.svg?v=5#kiko"/></g>
+              <g class="body-working"><use href="assets/cottage.svg?v=5#kiko-desk"/><path class="typing" fill="var(--skin)" d="M17 18h3v-2h3v3h-3v2h-3z"/></g>
+              <g class="body-sleeping"><use href="assets/cottage.svg?v=5#kiko-rest"/></g>
+              <g class="body-reading"><use href="assets/cottage.svg?v=5#kiko-sit"/></g>
+            </g>
+            <use class="blanket" href="assets/cottage.svg?v=5#quilt" x="29" y="108"/>
+            <path class="dream" fill="var(--ink)" d="M52 87h5v1h-1v1h-1v1h2v1h-5v-1h1v-1h1v-1h-2zm7-5h5v1h-1v1h-1v1h2v1h-5v-1h1v-1h1v-1h-2z"/>
+            <path class="shutter-glint" fill="var(--paper)" d="M164 102h2v4h3v2h-3v4h-2v-4h-4v-2h4z"/>
+            <g class="new-print"><use href="assets/cottage.svg?v=5#photo" x="155" y="107"/></g>
+          </svg>
+        </div>
+        <div class="dialogue">
+          <svg class="portrait" viewBox="-3 -1 27 26" aria-hidden="true" shape-rendering="crispEdges"><use href="assets/cottage.svg?v=5#kiko"/></svg>
+          <div role="status" aria-atomic="true">
+            <span class="speaker">Kiko <span id="place">／ 门廊</span></span>
+            <p id="speech">进来坐坐吧。</p>
+          </div>
+        </div>
+        <div class="visit">
+          <div class="visit-bar"><h2>逛逛房间</h2><button id="follow" type="button" hidden>退出演示，返回现场 ↩</button></div>
+          <p id="visit-tip">点一个房间看近景演示，不会给 Kiko 派任务。</p>
+          <div class="choices" role="group" aria-label="房间演示" aria-describedby="visit-tip">
+            <button type="button" data-visit="offline" aria-pressed="false"><span>01</span>卧室<small>休息</small></button>
+            <button type="button" data-visit="shooting" aria-pressed="false"><span>02</span>照相房<small>试拍</small></button>
+            <button type="button" data-visit="research" aria-pressed="false"><span>03</span>电脑房<small>查资料</small></button>
+            <button type="button" data-visit="reading" aria-pressed="false"><span>04</span>书房<small>翻书</small></button>
+          </div>
+        </div>
+        <noscript><p>这是一张小屋全景图。启用 JavaScript 后可以查看状态和房间近景。</p></noscript>
+      </section>
+      <aside class="journal" aria-labelledby="journal-title">
+        <header><span class="note-mark" aria-hidden="true">✎</span><h2 id="journal-title">小屋手记</h2><span class="journal-date" id="journal-day">按北京时间记录</span></header>
+        <div class="ledger-grid">
+        <section aria-label="工作状态">
+        <p class="status-row"><span id="link-state">等待连接</span><span class="journal-rule"></span><span>OpenClaw</span></p>
+        <h3 id="activity">等待状态快照</h3>
+        <p class="entry" id="evidence">有快照后，这里会记录 Kiko 最近的活动。</p>
+        <dl class="counters">
+          <div><dt>今日图片</dt><dd id="today">—</dd></div>
+          <div><dt>相册图片</dt><dd id="total">—</dd></div>
+        </dl>
+        <p class="last-print">最近一张 <time id="last-photo">—</time></p>
+        </section>
+        <section aria-labelledby="friend-title" class="ledger-section">
+          <h3 id="friend-title">Kiko 的状态</h3>
+          <div class="bond"><span aria-hidden="true">♥</span> 好感度 <strong id="affection">—</strong></div>
+          <dl class="facts"><div><dt>心情</dt><dd id="mood">—</dd></div><div><dt>精力</dt><dd id="energy">—</dd></div><div><dt>信任度</dt><dd id="trust">—</dd></div></dl>
+        </section>
+        <section aria-labelledby="usage-title" class="ledger-section">
+          <h3 id="usage-title">今日用量</h3>
+          <p class="token-total"><strong id="token-total">—</strong> Token</p>
+          <dl class="facts"><div><dt>输入 / 输出</dt><dd id="token-io">—</dd></div><div><dt>缓存读写（已计入）</dt><dd id="token-cache">—</dd></div><div><dt>DeepSeek 余额</dt><dd id="balance">—</dd></div><div><dt>SSH 通道</dt><dd id="tunnel">—</dd></div></dl>
+          <p id="tunnel-since" class="sync"></p>
+        </section>
+        </div>
+        <details class="log">
+          <summary>查看今日工作日志</summary>
+          <p id="log-note">等待采集工作记录。</p>
+          <ol id="work-events" class="events"></ol>
+          <dl><div><dt>最近活动</dt><dd id="last-active">—</dd></div><div><dt>会话数</dt><dd id="sessions">—</dd></div><div><dt>最近模型</dt><dd id="model">—</dd></div></dl>
+          <p>按 15 分钟汇总工具调用，只展示工作类别和次数。</p>
+        </details>
+        <details class="log" id="private-log">
+          <summary>私人对话记录 <span id="message-count"></span></summary>
+          <p>原文只归档在 ECS。经 SSH 导出日记后，选择本地 JSON 查看；文件不会上传。</p>
+          <label class="file-label">打开私有日记 <input id="journal-file" type="file" accept=".json,application/json"></label>
+          <p id="file-note" role="status"></p>
+          <div id="transcript"></div>
+        </details>
+        <p class="sync" id="sync">每 15 秒检查一次快照</p>
+      </aside>
+    </div>
+    <section class="library" aria-labelledby="library-title">
+      <header>
+        <span class="note-mark" aria-hidden="true">✎</span>
+        <h2 id="library-title">Kiko 的书房</h2>
+        <p id="library-summary">正在翻阅书目…</p>
+      </header>
+      <div class="library-search">
+        <label for="book-search">检索读过的书</label>
+        <input id="book-search" type="search" placeholder="输入书名或作者" autocomplete="off" spellcheck="false">
+      </div>
+      <p class="library-note" id="book-note">支持按书名、作者检索；点开书房也能看她翻书。</p>
+      <ul id="book-list" class="book-list"></ul>
+    </section>
+    <section class="kiko-art" aria-labelledby="kiko-art-title">
+      <header>
+        <span class="note-mark" aria-hidden="true">✎</span>
+        <h2 id="kiko-art-title">Kiko 的二维形象</h2>
+        <p>三张定稿立绘：黑短发粉色挑染、粉紫瞳孔、猫耳猫尾与束腰短剑。</p>
+      </header>
+      <div class="kiko-art-grid">
+        <figure>
+          <img src="assets/kiko-2d-01.webp" width="640" height="935" loading="lazy" decoding="async" alt="Kiko 全身立绘：白色露肩荷叶边上衣、棕色束腰与白短裤，右手执短剑，黑猫尾尖泛粉。">
+          <figcaption>定稿 01 · 执剑站姿</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/kiko-2d-02.webp" width="640" height="935" loading="lazy" decoding="async" alt="Kiko 半身特写：灰色开衫搭白荷叶边上衣与棕色束腰，手叉腰，尾尖抬起。">
+          <figcaption>定稿 02 · 半身近景</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/kiko-2d-03.webp" width="640" height="935" loading="lazy" decoding="async" alt="Kiko 立绘：侧身回眸，粉色猫尾垂落，腰间系着棕色皮带。">
+          <figcaption>定稿 03 · 回眸侧姿</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <footer><a href="/">返回首页</a><a href="https://github.com/Jettisons/aequorlimus">源码</a><a href="https://beian.miit.gov.cn/" rel="noopener">京ICP备2026093416号-1</a></footer>
+</div>
+</body>
+</html>

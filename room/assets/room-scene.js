@@ -6,7 +6,7 @@
   const narrow = matchMedia('(max-width: 672px)');
   const positions = {
     idle: [166, 146], offline: [33, 91], sleep: [33, 91], shooting: [180, 97], research: [286, 93],
-    reading: [384, 120]
+    reading: [392, 121]
   };
   const full = [4, 38, 464, 167];
   const passage = 116;
@@ -18,6 +18,8 @@
   let animation = 0;
   let nextShot = 0;
   let printEnd = 0;
+  let nextPage = 0;
+  let pageEnd = 0;
 
   function framing() {
     if (wide || (!closeUp && !narrow.matches)) return full;
@@ -49,11 +51,26 @@
     nextShot = setTimeout(photograph, 8000);
   }
 
+  function stopReading() {
+    clearTimeout(pageEnd);
+    clearTimeout(nextPage);
+    world.classList.remove('turning-page');
+  }
+
+  function turnPage() {
+    stopReading();
+    if (mode !== 'reading' || document.hidden || reduced.matches) return;
+    world.classList.add('turning-page');
+    pageEnd = setTimeout(() => world.classList.remove('turning-page'), 950);
+    nextPage = setTimeout(turnPage, 5600);
+  }
+
   function settle() {
     cancelAnimationFrame(animation);
     place(positions[mode], framing());
     world.dataset.pose = mode;
     photograph();
+    turnPage();
   }
 
   function show(nextMode, zoom, replay = false) {
@@ -61,11 +78,13 @@
     if (zoom && replay && wide) setWide(false);
     if (mode === nextMode && closeUp === zoom) {
       if (replay && world.dataset.pose === 'shooting') photograph();
+      if (replay && world.dataset.pose === 'reading') turnPage();
       return;
     }
     mode = nextMode;
     closeUp = zoom;
     stopPhoto();
+    stopReading();
     cancelAnimationFrame(animation);
     if (reduced.matches || document.hidden) return settle();
     const startView = view;
