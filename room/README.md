@@ -7,7 +7,7 @@
 - `assets/cottage.svg`：原创像素木屋、家具和 Kiko 精灵；场景和对话头像复用同一张脸。沿用「潮间带」token 派生色，没有第三方游戏素材或 CDN。
 - `assets/room-scene.js`：按模式选择位置和姿态，沿过道移动并平滑切换全景／近景。减少动态效果时直接就位，不播放闪光。
 - `assets/kiko-2d-01.webp` ～ `kiko-2d-03.webp`：三张定稿二维立绘（640×935 WebP，源自 `kiko_photo/kiko_official_20261222_0*.png`），页面底部「Kiko 的二维形象」栏目展示。
-- 书房 annex 画在 `assets/cottage.svg` 右侧（书架、书桌、台灯、地毯与 `#kiko-read` 拿书姿态），`index.html` 的书房栏目读取 `status.json.books` 展示 26 份原书库并支持按书名/作者检索。
+- 书房是主屋右侧连通的一间（共用瓦顶、后墙、地板与内柱），书架、书桌、台灯、地毯与 `#kiko-read` 拿书姿态都在同一栋屋内；`index.html` 的书房栏目读取 `status.json.books` 展示 26 份原书库并支持按书名/作者检索。
 - `assets/room.js`：区分用户选择的演示与服务端快照。演示时手记仍显示真实数据；手记中的“查资料”和“出片”是活动的图像化表达，并非任务级追踪。
 
 | 现场模式 | 画面 | 当前快照依据 |
