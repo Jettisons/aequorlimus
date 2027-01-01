@@ -1,5 +1,5 @@
 /* Aequorlimus service worker: offline shell + static asset cache. */
-const CACHE = 'aequorlimus-v29';
+const CACHE = 'aequorlimus-v30';
 const CORE = [
   '/',
   '/food/',
@@ -13,8 +13,8 @@ const CORE = [
   '/room/',
   '/assets/tokens.css',
   '/room/assets/room.css?v=11',
-  '/room/assets/cottage.svg?v=5',
-  '/room/assets/room-scene.js?v=11',
+  '/room/assets/cottage.svg?v=6',
+  '/room/assets/room-scene.js?v=12',
   '/room/assets/room.js?v=9',
   '/room/assets/kiko-2d-01.webp',
   '/room/assets/kiko-2d-02.webp',
