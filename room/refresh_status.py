@@ -17,6 +17,7 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
+import urllib.request
 
 from room_journal import PRIVATE, collect
 
@@ -28,6 +29,10 @@ DEFAULT_MEDIA_DIRS = (
     "/root/.openclaw/delivery-queue-media",
 )
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".heic"}
+ART_MEDIA_DIRS = (
+    "/root/.openclaw/workspace/memory/assets",
+    "/root/.openclaw/workspace/images",
+)
 
 
 def run_json(command: list[str], timeout: int = 25) -> dict:
@@ -48,6 +53,18 @@ def run_json(command: list[str], timeout: int = 25) -> dict:
     if not isinstance(payload, dict):
         raise RuntimeError("CLI did not return a JSON object")
     return payload
+
+
+def comfy_busy(timeout: float = 1.5) -> bool:
+    """True while the local ComfyUI queue still has a running job."""
+    url = os.environ.get("KIKO_COMFY_URL", "http://127.0.0.1:8188/queue")
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as response:
+            payload = json.loads(response.read())
+    except (OSError, ValueError):
+        return False
+    running = payload.get("queue_running") if isinstance(payload, dict) else None
+    return isinstance(running, list) and len(running) > 0
 
 
 def media_stats(directories: list[str]) -> tuple[int, int, dt.datetime | None]:
@@ -153,8 +170,11 @@ def build_snapshot(args: argparse.Namespace) -> dict:
 
     photos_today, photos_total, last_photo = media_stats(args.media_dirs)
 
-    recent_photo = bool(
-        last_photo and now - last_photo <= dt.timedelta(minutes=15)
+    comfy = comfy_busy()
+    _, _, last_art = media_stats(list(ART_MEDIA_DIRS))
+    recent_photo = comfy or any(
+        stamp and now - stamp <= dt.timedelta(minutes=15)
+        for stamp in (last_photo, last_art)
     )
     last_role, last_role_ms = latest_transcript_state(args.openclaw_root, args.agent)
     working = bool(
@@ -169,7 +189,9 @@ def build_snapshot(args: argparse.Namespace) -> dict:
             mode = "shooting"
             status_label = "正在拍照"
             headline = "正在为你生产图片"
-            if photos_today:
+            if comfy:
+                detail = "她在照相房里布光、按快门，这一张马上就好。"
+            elif photos_today:
                 detail = (
                     f"今天已经出了 {photos_today} 张照片。"
                     "布光、按快门、整理成片，她都在小屋里完成。"
