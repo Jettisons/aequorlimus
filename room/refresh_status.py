@@ -11,6 +11,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import sqlite3
@@ -32,6 +33,14 @@ IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".heic"}
 ART_MEDIA_DIRS = (
     "/root/.openclaw/workspace/memory/assets",
     "/root/.openclaw/workspace/images",
+)
+# 用户消息里出现明确的"制图指令"就立刻进拍照状态。
+# 只认明确的出图动词，避免"拍照状态""制图指令"这类讨论触发。
+IMAGE_REQUEST_PATTERNS = (
+    re.compile(r"(生成|生图|出图|画|做|拍|来|重画|再画)[^，。！？]{0,10}(图|照片|立绘|插画|壁纸|头像|写真|自拍|一张)"),
+    re.compile(r"(帮我|给我|帮忙|再|重新|去)[^，。！？]{0,8}(生成|画|拍|做|出)[^，。！？]{0,6}(图|照片|立绘|插画|壁纸|头像|一张)"),
+    re.compile(r"(生图|出图|重画|再画|作图|画一张|拍一张|来一张)"),
+    re.compile(r"\b(comfyui|animagine|z-image|fusal)\b", re.IGNORECASE),
 )
 
 
@@ -96,6 +105,36 @@ def media_stats(directories: list[str]) -> tuple[int, int, dt.datetime | None]:
 
 def iso(value: dt.datetime | None) -> str | None:
     return value.isoformat(timespec="seconds") if value else None
+
+
+def wants_image(text: str) -> bool:
+    """True when a user message reads like an image-generation command."""
+    if not text:
+        return False
+    meta = ("状态", "机制", "检测", "逻辑")
+    if any(word in text for word in meta) and not any(
+        verb in text for verb in ("生成", "生图", "出图", "画", "拍")
+    ):
+        return False
+    return any(pattern.search(text) for pattern in IMAGE_REQUEST_PATTERNS)
+
+
+def latest_user_prompt(openclaw_root: Path, agent: str) -> tuple[str | None, float | None]:
+    """Return the newest user message text and its epoch-ms timestamp."""
+    path = openclaw_root / "agents" / agent / "agent" / "openclaw-agent.sqlite"
+    try:
+        with sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True, timeout=2) as source:
+            row = source.execute(
+                "SELECT text, timestamp FROM session_transcript_fts "
+                "WHERE role = 'user' AND message_id IS NOT NULL "
+                "ORDER BY timestamp DESC LIMIT 1"
+            ).fetchone()
+    except (OSError, sqlite3.Error, ValueError):
+        return None, None
+    if not row:
+        return None, None
+    stamp = row[1] if isinstance(row[1], (int, float)) else None
+    return (str(row[0]) if row[0] else None), (float(stamp) if stamp is not None else None)
 
 
 def latest_transcript_state(openclaw_root: Path, agent: str) -> tuple[str | None, float | None]:
@@ -172,11 +211,18 @@ def build_snapshot(args: argparse.Namespace) -> dict:
 
     comfy = comfy_busy()
     _, _, last_art = media_stats(list(ART_MEDIA_DIRS))
-    recent_photo = comfy or any(
+    last_role, last_role_ms = latest_transcript_state(args.openclaw_root, args.agent)
+    user_prompt, user_prompt_ms = latest_user_prompt(args.openclaw_root, args.agent)
+    image_request = bool(
+        wants_image(user_prompt or "")
+        and user_prompt_ms is not None
+        and 0 <= now.timestamp() * 1000 - user_prompt_ms <= 30 * 60 * 1000
+        and last_role == "user"
+    )
+    recent_photo = comfy or image_request or any(
         stamp and now - stamp <= dt.timedelta(minutes=15)
         for stamp in (last_photo, last_art)
     )
-    last_role, last_role_ms = latest_transcript_state(args.openclaw_root, args.agent)
     working = bool(
         last_role == "user"
         and last_role_ms is not None
@@ -189,7 +235,7 @@ def build_snapshot(args: argparse.Namespace) -> dict:
             mode = "shooting"
             status_label = "正在拍照"
             headline = "正在为你生产图片"
-            if comfy:
+            if comfy or image_request:
                 detail = "她在照相房里布光、按快门，这一张马上就好。"
             elif photos_today:
                 detail = (
