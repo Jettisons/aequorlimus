@@ -157,7 +157,7 @@
       pending = false;
       checked = true;
       render();
-      if (!document.hidden) timer = setTimeout(refresh, 15_000);
+      if (!document.hidden) timer = setTimeout(refresh, 4_000);
     }
   }
 

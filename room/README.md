@@ -25,7 +25,7 @@
 
 在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，访问 <http://127.0.0.1:8000/room/>。不需要在本机安装 OpenClaw。
 
-ECS 保留现有的每分钟刷新任务；前端在标签页可见时每 15 秒检查 `status.json`。手动生成：
+ECS 保留每分钟的 cron 兜底（处理 23:00／08:00、30 分钟窗口等时钟切换），并运行 `kiko-room-watch.service`（`room/room_watch.py`）：每 2 秒检查对话库里最新一条 user/assistant 记录，一旦变化立即重跑 `refresh_status.py`，所以消息到达或回复完成几秒内页面就会切换状态。前端在标签页可见时每 4 秒检查 `status.json`。手动生成：
 
 ```sh
 cd /root/aequorlimus
