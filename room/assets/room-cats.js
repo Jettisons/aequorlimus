@@ -3,7 +3,8 @@
   const held = document.getElementById('cats');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   if (!held) return;
-  const svg = 'assets/cottage.svg?v=8';
+  const svg = 'assets/cottage.svg?v=9';
+  const world = document.getElementById('world');
   const PX = 1.8;
   const indoor = { min: 46, max: 438, depth: [150, 178] };
   const yard = { min: 40, max: 356, depth: [244, 302] };
@@ -22,7 +23,8 @@
     sit: { sprite: 'cat-sit', frame: [10, 10], lift: 0 },
     sleep: { sprite: 'cat-sleep', frame: [13, 8], lift: 0 },
     loaf: { sprite: 'cat-loaf', frame: [14, 8], lift: 0 },
-    play: { sprite: 'cat-play', frame: [16, 8], lift: 0 }
+    play: { sprite: 'cat-play', frame: [16, 8], lift: 0 },
+    lick: { sprite: 'cat-lick', frame: [11, 10], lift: 0 }
   };
   const cats = [
     { coat: 'gold', home: 0 },
@@ -146,12 +148,60 @@
     });
   }
 
+  function groom(cat) {
+    cat.pose = 'lick';
+    draw(cat);
+    clearTimeout(cat.timer);
+    cat.timer = setTimeout(() => {
+      if (!awake) return;
+      cat.pose = 'sit';
+      draw(cat);
+      idle(cat, 900 + Math.random() * 1600);
+    }, 2400 + Math.random() * 2200);
+  }
+
   function act(cat) {
     if (!awake) return;
     const roll = Math.random();
-    if (roll < 0.34) nap(cat);
-    else if (roll < 0.7) wander(cat);
-    else play(cat);
+    if (roll < 0.3) nap(cat);
+    else if (roll < 0.64) wander(cat);
+    else if (roll < 0.82) play(cat);
+    else groom(cat);
+  }
+
+  function heartAt(x, y) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const wrap = document.createElementNS(ns, 'g');
+    wrap.setAttribute('transform', 'translate(' + Math.round(x) + ' ' + Math.round(y) + ') scale(1.6)');
+    const inner = document.createElementNS(ns, 'g');
+    inner.setAttribute('class', 'cat-heart');
+    const use = document.createElementNS(ns, 'use');
+    use.setAttribute('href', svg + '#heart');
+    inner.appendChild(use);
+    wrap.appendChild(inner);
+    held.appendChild(wrap);
+    setTimeout(() => wrap.remove(), 1200);
+  }
+
+  function pet(cat) {
+    clearTimeout(cat.timer);
+    const wasResting = cat.pose === 'sleep' || cat.pose === 'loaf';
+    heartAt(cat.x + 8, cat.y - 6);
+    if (wasResting) {
+      cat.timer = setTimeout(() => {
+        if (!awake) return;
+        cat.pose = 'loaf';
+        draw(cat);
+        idle(cat, 7000 + Math.random() * 9000);
+      }, 1800);
+      return;
+    }
+    cat.pose = 'sit';
+    draw(cat);
+    cat.timer = setTimeout(() => {
+      if (!awake) return;
+      groom(cat);
+    }, 1600);
   }
 
   const built = cats.map(makeCat);
@@ -174,6 +224,21 @@
     });
   }
 
+  let down = null;
+  if (world) {
+    world.addEventListener('pointerdown', event => { down = { x: event.clientX, y: event.clientY }; });
+    world.addEventListener('click', event => {
+      if (down && Math.hypot(event.clientX - down.x, event.clientY - down.y) > 6) return;
+      const box = world.getScreenCTM();
+      if (!box) return;
+      const pt = world.createSVGPoint();
+      pt.x = event.clientX;
+      pt.y = event.clientY;
+      const local = pt.matrixTransform(box.inverse());
+      const hit = built.find(cat => Math.abs(local.x - (cat.x + 11)) < 14 && Math.abs(local.y - (cat.y + 6)) < 10);
+      if (hit) pet(hit);
+    });
+  }
   reduced.addEventListener('change', awakeNow);
   document.addEventListener('visibilitychange', awakeNow);
   awakeNow();
