@@ -9,6 +9,7 @@
     idle: { place: '门廊', line: '我在这儿，等你回来。', activity: '在小屋待命', evidence: '网关在线，最近没有新的图片或会话活动。' },
     shooting: { place: '照相房', line: '看镜头，这张照片就要显影了。', activity: '最近有新图片', evidence: '相册里出现了近期更新的图片，小屋用拍照动作表示出片。' },
     research: { place: '电脑房', line: '这一页先夹个书签，再查下一条。', activity: '任务进行中', evidence: '上一条消息还在处理中，小屋用查资料的动作表示工作。' },
+    reading: { place: '书房', line: '在书房翻书呢，书架上的都读过。', activity: '书房翻书', evidence: '你在问读过哪些书，小屋用书房翻书的动作表示检索书库。' },
     sleep: { place: '卧室', line: '灯留着呢，我已经睡着啦。', activity: '夜间休眠', evidence: '北京时间 23:00–08:00 是小屋的休息时间。' },
     offline: { place: '卧室', line: '灯留一盏。我先睡啦。', activity: '离线休息', evidence: '快照显示网关不可达，Kiko 在卧室休息。' }
   };
@@ -26,6 +27,8 @@
   let pending = false;
   let timer = 0;
   let shownEvents = '';
+  let shownBooks = '';
+  let bookQuery = '';
 
   function renderTelemetry(fresh) {
     const data = snapshot?.telemetry;
@@ -58,6 +61,56 @@
         return line;
       }));
     }
+    renderLibrary();
+  }
+
+  function renderLibrary() {
+    const books = snapshot?.books;
+    const list = byId('book-list');
+    const summary = books && Number.isFinite(books.count)
+      ? `${count(books.bookCount)} 本书 · ${count(books.reportCount)} 份报告 · ${count(books.totalPages)} 页`
+      : '等待书库快照…';
+    write('library-summary', summary);
+    if (!books || !Array.isArray(books.items)) {
+      list.replaceChildren();
+      write('book-note', '书库快照还没到，稍后再翻翻。');
+      return;
+    }
+    const query = bookQuery.trim().toLowerCase();
+    const items = books.items.filter(item => {
+      if (!query) return true;
+      return String(item.title).toLowerCase().includes(query) ||
+        String(item.author).toLowerCase().includes(query) ||
+        String(item.key).toLowerCase().includes(query);
+    });
+    const key = query + '|' + JSON.stringify(books.items);
+    if (shownBooks !== key) {
+      shownBooks = key;
+      if (!items.length) {
+        const empty = document.createElement('li');
+        empty.className = 'book-empty';
+        empty.textContent = `没有找到和“${bookQuery.trim()}”相关的书。`;
+        list.replaceChildren(empty);
+      } else {
+        list.replaceChildren(...items.map(item => {
+          const row = document.createElement('li');
+          const kind = document.createElement('span');
+          kind.className = 'book-kind';
+          kind.textContent = item.kind;
+          const body = document.createElement('div');
+          const title = document.createElement('strong');
+          title.textContent = item.title;
+          const meta = document.createElement('span');
+          meta.textContent = `${item.author} · ${count(item.pages)} 页`;
+          body.append(title, meta);
+          row.append(kind, body);
+          return row;
+        }));
+      }
+    }
+    write('book-note', query
+      ? `“${bookQuery.trim()}” 匹配 ${count(items.length)} 份 / 共 ${count(books.count)} 份。`
+      : `全部 ${count(books.count)} 份；点开上面的书房，可以看她翻书。`);
   }
 
   function render(replay = false) {
@@ -71,7 +124,7 @@
     write('view-source', source);
     write('place', `／ ${room.place}`);
     write('speech', !selected && !observed ? '进来坐坐吧。点房间可以看看我的一天。' : room.line);
-    write('world-description', `${source}。Kiko 在${room.place}。从左向右是卧室、照相房和电脑房。`);
+    write('world-description', `${source}。Kiko 在${room.place}。从左向右是卧室、照相房、电脑房和书房。`);
     choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.visit === selected)));
     byId('follow').hidden = !selected;
     window.RoomScene.show(mode, Boolean(selected), replay);
@@ -180,6 +233,10 @@
   }
 
   choices.forEach(button => button.addEventListener('click', () => visit(button.dataset.visit)));
+  byId('book-search').addEventListener('input', event => {
+    bookQuery = event.target.value || '';
+    renderLibrary();
+  });
   byId('follow').addEventListener('click', leave);
   document.addEventListener('keydown', event => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;

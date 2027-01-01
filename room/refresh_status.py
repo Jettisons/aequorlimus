@@ -34,6 +34,13 @@ ART_MEDIA_DIRS = (
     "/root/.openclaw/workspace/memory/assets",
     "/root/.openclaw/workspace/images",
 )
+BOOK_INDEX = Path(os.environ.get("KIKO_BOOK_INDEX", "/root/.openclaw/workspace/knowledge/金融/原书/index.json"))
+BOOK_REPORT_KEYS = ("2026年中策略会", "沃什", "洪灏-", "英伟达", "达利欧", "大宗商品的长波")
+BOOK_QUERY_PATTERNS = (
+    re.compile(r"(读过|看过|阅读过|哪些书|哪几本书|多少本书|书单|原书|书籍)"),
+    re.compile(r"(藏书|书房|知识库).{0,8}(有哪些|有什么|多少|检索|查|看)"),
+    re.compile(r"(检索|查|找|列).{0,6}(书|书籍|原书)"),
+)
 # 用户消息里出现明确的"制图指令"就立刻进拍照状态。
 # 只认明确的出图动词，避免"拍照状态""制图指令"这类讨论触发。
 IMAGE_REQUEST_PATTERNS = (
@@ -214,6 +221,62 @@ def latest_user_prompt(openclaw_root: Path, agent: str) -> tuple[str | None, flo
     return (str(row[0]) if row[0] else None), (float(stamp) if stamp is not None else None)
 
 
+def wants_book(text: str) -> bool:
+    """True when a user message asks about the books Kiko has read."""
+    if not text:
+        return False
+    return any(pattern.search(text) for pattern in BOOK_QUERY_PATTERNS)
+
+
+def book_inventory() -> dict | None:
+    """Summarise the indexed original-book library for the study panel."""
+    try:
+        raw = json.loads(BOOK_INDEX.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(raw, list):
+        return None
+    books: dict[str, dict] = {}
+    for chunk in raw:
+        if not isinstance(chunk, dict):
+            continue
+        key = chunk.get("book")
+        if not isinstance(key, str) or not key:
+            continue
+        entry = books.setdefault(key, {
+            "key": key,
+            "title": chunk.get("title") or key,
+            "author": chunk.get("author") or "佚名",
+            "pages": set(),
+            "chunks": 0,
+            "kind": "报告" if any(tag in key for tag in BOOK_REPORT_KEYS) else "书",
+        })
+        if isinstance(chunk.get("page"), int):
+            entry["pages"].add(chunk["page"])
+        entry["chunks"] += 1
+    items = []
+    total_pages = 0
+    for entry in books.values():
+        pages = len(entry["pages"]) if entry["pages"] else entry["chunks"]
+        total_pages += pages
+        items.append({
+            "key": entry["key"],
+            "title": str(entry["title"]),
+            "author": str(entry["author"]),
+            "pages": pages,
+            "kind": entry["kind"],
+        })
+    if not items:
+        return None
+    return {
+        "count": len(items),
+        "bookCount": sum(1 for item in items if item["kind"] == "书"),
+        "reportCount": sum(1 for item in items if item["kind"] == "报告"),
+        "totalPages": total_pages,
+        "items": items,
+    }
+
+
 def latest_transcript_state(openclaw_root: Path, agent: str) -> tuple[str | None, float | None]:
     """Return the role and epoch-ms timestamp of the newest user/assistant message."""
     path = openclaw_root / "agents" / agent / "agent" / "openclaw-agent.sqlite"
@@ -301,12 +364,19 @@ def build_snapshot(args: argparse.Namespace) -> dict:
         and last_role_ms is not None
         and 0 <= now.timestamp() * 1000 - last_role_ms <= 30 * 60 * 1000
     )
+    book_query = bool(
+        working
+        and user_prompt_ms is not None
+        and 0 <= now.timestamp() * 1000 - user_prompt_ms <= 30 * 60 * 1000
+        and wants_book(user_prompt or "")
+    )
     # 文件只算“刚出图”的几分钟；任务收尾（已回复）后不再停留在照相房。
     fresh_photo = any(
         stamp and now - stamp <= dt.timedelta(minutes=5)
         for stamp in (last_photo, last_art)
     )
     recent_photo = comfy or image_request or (working and fresh_photo)
+    inventory = book_inventory()
     sleep_hours = now.hour >= 23 or now.hour < 8
 
     if online:
@@ -328,6 +398,12 @@ def build_snapshot(args: argparse.Namespace) -> dict:
             status_label = "夜间休眠"
             headline = "熄灯了，她在卧室睡着"
             detail = "北京时间 23:00–08:00 是小屋的休息时间；灯留了一盏，明早见。"
+        elif book_query:
+            mode = "reading"
+            status_label = "书房翻书"
+            headline = "正在书房里翻书"
+            library_total = f"{inventory['count']} 份" if inventory else "一批"
+            detail = f"她刚翻开原书库的索引；书房里有 {library_total}读过的书与报告，可以检索。"
         elif working:
             mode = "research"
             status_label = "查阅资料"
@@ -361,6 +437,7 @@ def build_snapshot(args: argparse.Namespace) -> dict:
         "sessionCount": session_count,
         "model": model or "—",
         "balance": account_balance(),
+        "books": inventory,
         "telemetry": collect(args.openclaw_root, args.journal_dir, args.agent, args.tunnel_port, mode, now),
         "errors": errors,
     }

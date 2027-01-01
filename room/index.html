@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Kiko 的小屋 · Aequorlimus</title>
-  <meta name="description" content="拜访 Kiko 的海边像素小屋，看她在照相房出片、在电脑房查阅资料，或在卧室休息。">
+  <meta name="description" content="拜访 Kiko 的海边像素小屋，看她在照相房出片、在电脑房查阅资料、在书房翻书，或在卧室休息。">
   <link rel="icon" href="/icons/icon-192.png">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="stylesheet" href="/assets/tokens.css">
-  <link rel="stylesheet" href="assets/room.css?v=9">
-  <script defer src="assets/room-scene.js?v=9"></script>
-  <script defer src="assets/room.js?v=7"></script>
+  <link rel="stylesheet" href="assets/room.css?v=10">
+  <script defer src="assets/room-scene.js?v=10"></script>
+  <script defer src="assets/room.js?v=8"></script>
   <script defer src="/pwa.js"></script>
 </head>
 <body>
@@ -36,15 +36,16 @@
           <div class="picture-controls"><span class="view-source" id="view-source">等待快照</span><button type="button" id="wide-view" aria-pressed="false" hidden>全屋视图</button></div>
         </div>
         <div class="viewport">
-          <svg id="world" viewBox="4 38 344 167" role="img" aria-labelledby="world-description" shape-rendering="crispEdges">
-            <title id="world-description">Kiko 的海边小屋。从左向右是卧室、照相房和电脑房。</title>
-            <use href="assets/cottage.svg?v=2#cottage"/>
+          <svg id="world" viewBox="4 38 464 167" role="img" aria-labelledby="world-description" shape-rendering="crispEdges">
+            <title id="world-description">Kiko 的海边小屋。从左向右是卧室、照相房、电脑房和书房。</title>
+            <use href="assets/cottage.svg?v=3#cottage"/>
             <g class="chimney" aria-hidden="true" fill="var(--paper)"><path d="M28 5h6V3h-6z"/><path d="M32 0h4v-2h-4z"/></g>
             <g class="monitor" aria-hidden="true" fill="var(--linen)"><path d="M294 88h13v1h-13zm0 3h7v1h-7zm0 2h10v1h-10z"/><path class="cursor" d="M306 93h1v2h-1z"/></g>
             <g id="actor" transform="translate(166 146)">
               <g class="body-standing"><use href="assets/cottage.svg?v=2#kiko"/></g>
               <g class="body-working"><use href="assets/cottage.svg?v=2#kiko-desk"/><path class="typing" fill="var(--skin)" d="M17 18h3v-2h3v3h-3v2h-3z"/></g>
               <g class="body-sleeping"><use href="assets/cottage.svg?v=2#kiko-rest"/></g>
+              <g class="body-reading"><use href="assets/cottage.svg?v=3#kiko-read"/></g>
             </g>
             <use class="blanket" href="assets/cottage.svg?v=2#quilt" x="29" y="108"/>
             <path class="dream" fill="var(--ink)" d="M52 87h5v1h-1v1h-1v1h2v1h-5v-1h1v-1h1v-1h-2zm7-5h5v1h-1v1h-1v1h2v1h-5v-1h1v-1h1v-1h-2z"/>
@@ -66,6 +67,7 @@
             <button type="button" data-visit="offline" aria-pressed="false"><span>01</span>卧室<small>休息</small></button>
             <button type="button" data-visit="shooting" aria-pressed="false"><span>02</span>照相房<small>试拍</small></button>
             <button type="button" data-visit="research" aria-pressed="false"><span>03</span>电脑房<small>查资料</small></button>
+            <button type="button" data-visit="reading" aria-pressed="false"><span>04</span>书房<small>翻书</small></button>
           </div>
         </div>
         <noscript><p>这是一张小屋全景图。启用 JavaScript 后可以查看状态和房间近景。</p></noscript>
@@ -112,6 +114,19 @@
         <p class="sync" id="sync">每 15 秒检查一次快照</p>
       </aside>
     </div>
+    <section class="library" aria-labelledby="library-title">
+      <header>
+        <span class="note-mark" aria-hidden="true">✎</span>
+        <h2 id="library-title">Kiko 的书房</h2>
+        <p id="library-summary">正在翻阅书目…</p>
+      </header>
+      <div class="library-search">
+        <label for="book-search">检索读过的书</label>
+        <input id="book-search" type="search" placeholder="输入书名或作者" autocomplete="off" spellcheck="false">
+      </div>
+      <p class="library-note" id="book-note">支持按书名、作者检索；点开书房也能看她翻书。</p>
+      <ul id="book-list" class="book-list"></ul>
+    </section>
     <section class="kiko-art" aria-labelledby="kiko-art-title">
       <header>
         <span class="note-mark" aria-hidden="true">✎</span>
