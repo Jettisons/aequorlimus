@@ -41,6 +41,11 @@
     write('token-total', count(usage?.total));
     write('token-io', usage ? `${count(usage.input)} / ${count(usage.output)}` : '—');
     write('token-cache', count(usage?.cache));
+    const balance = snapshot?.balance;
+    const amount = balance ? Number(balance.amount) : NaN;
+    write('balance', balance?.currency === 'CNY' && Number.isFinite(amount)
+      ? `¥${amount.toFixed(2)} · ${date(balance.updatedAt).slice(-5)}`
+      : '—');
     write('message-count', usage ? `· 当日 ${count(usage.messages)} 条` : '');
     const events = Array.isArray(usage?.recentWork) ? usage.recentWork : [];
     write('log-note', !usage ? '日志尚未接入。' : events.length ? '最近六个有记录的时段（北京时间）' : '当日尚无工具调用。');

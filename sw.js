@@ -1,5 +1,5 @@
 /* Aequorlimus service worker: offline shell + static asset cache. */
-const CACHE = 'aequorlimus-v25';
+const CACHE = 'aequorlimus-v26';
 const CORE = [
   '/',
   '/food/',

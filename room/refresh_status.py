@@ -64,6 +64,83 @@ def run_json(command: list[str], timeout: int = 25) -> dict:
     return payload
 
 
+def _env_value(path: Path, name: str) -> str | None:
+    """Read one KEY=VALUE from an env file without leaking the value."""
+    try:
+        for line in path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line.startswith("export "):
+                line = line[7:]
+            if line.startswith(name + "="):
+                return line.split("=", 1)[1].strip().strip('"').strip("'")
+    except OSError:
+        return None
+    return None
+
+
+def account_balance(ttl: int = 600) -> dict | None:
+    """DeepSeek CNY balance, cached for 10 minutes so we don't hit the API every run."""
+    cache_path = PRIVATE / "balance.json"
+    now = dt.datetime.now().astimezone()
+    cached = None
+    try:
+        raw = json.loads(cache_path.read_text(encoding="utf-8"))
+        if isinstance(raw, dict) and isinstance(raw.get("amount"), (int, float)):
+            cached = raw
+    except (OSError, ValueError):
+        cached = None
+    if cached is not None:
+        try:
+            fetched = dt.datetime.fromisoformat(str(cached.get("fetchedAt")))
+            if 0 <= (now - fetched).total_seconds() < ttl:
+                return {
+                    "currency": cached.get("currency", "CNY"),
+                    "amount": round(float(cached["amount"]), 2),
+                    "updatedAt": iso(fetched),
+                }
+        except (ValueError, TypeError):
+            pass
+    key = os.environ.get("DEEPSEEK_API_KEY") or _env_value(
+        Path.home() / ".openclaw" / ".env", "DEEPSEEK_API_KEY"
+    )
+    if key:
+        request = urllib.request.Request(
+            "https://api.deepseek.com/user/balance",
+            headers={"Authorization": "Bearer " + key, "Accept": "application/json"},
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=5) as response:
+                payload = json.loads(response.read())
+            infos = payload.get("balance_infos") if isinstance(payload, dict) else None
+            info = next(
+                (item for item in infos or [] if isinstance(item, dict) and item.get("currency") == "CNY"),
+                None,
+            )
+            if info is not None:
+                amount = round(float(info.get("total_balance", 0)), 2)
+                try:
+                    cache_path.write_text(
+                        json.dumps({"currency": "CNY", "amount": amount, "fetchedAt": iso(now)}, ensure_ascii=False),
+                        encoding="utf-8",
+                    )
+                    cache_path.chmod(0o600)
+                except OSError:
+                    pass
+                return {"currency": "CNY", "amount": amount, "updatedAt": iso(now)}
+        except (OSError, ValueError, TypeError):
+            pass
+    if cached is not None:
+        try:
+            return {
+                "currency": cached.get("currency", "CNY"),
+                "amount": round(float(cached["amount"]), 2),
+                "updatedAt": iso(dt.datetime.fromisoformat(str(cached.get("fetchedAt")))),
+            }
+        except (ValueError, TypeError):
+            return None
+    return None
+
+
 def comfy_busy(timeout: float = 1.5) -> bool:
     """True while the local ComfyUI queue still has a running job."""
     url = os.environ.get("KIKO_COMFY_URL", "http://127.0.0.1:8188/queue")
@@ -283,6 +360,7 @@ def build_snapshot(args: argparse.Namespace) -> dict:
         "lastActivityAt": iso(last_activity),
         "sessionCount": session_count,
         "model": model or "—",
+        "balance": account_balance(),
         "telemetry": collect(args.openclaw_root, args.journal_dir, args.agent, args.tunnel_port, mode, now),
         "errors": errors,
     }
