@@ -66,9 +66,9 @@ h1 i { font-weight: var(--font-weight-medium); }
 #world { display: block; width: 100%; aspect-ratio: 468 / 340; overflow: hidden; cursor: grab; touch-action: none; }
 #world.dragging { cursor: grabbing; }
 .view-tip { padding: var(--space-02) var(--space-05); background: var(--linen); color: var(--muted); font-size: var(--font-size-12); border-inline: var(--space-02) solid var(--ink); }
-.cat { --coat: var(--stone); --coat-dark: var(--muted); --coat-light: var(--paper); }
-.cat-gold { --coat: color-mix(in srgb, var(--amber) 74%, var(--sun)); --coat-dark: color-mix(in srgb, var(--timber) 58%, var(--amber)); --coat-light: color-mix(in srgb, var(--sun) 62%, var(--paper)); }
-.cat-silver { --coat: color-mix(in srgb, var(--stone) 62%, var(--paper)); --coat-dark: color-mix(in srgb, var(--muted) 46%, var(--stone)); --coat-light: color-mix(in srgb, var(--paper) 72%, var(--stone)); }
+.cat { --coat: var(--stone); --coat-dark: var(--muted); --coat-light: var(--paper); --fur-line: var(--ink); --nose: color-mix(in srgb, var(--petal) 68%, var(--clay)); }
+.cat-gold { --coat: color-mix(in srgb, var(--amber) 80%, var(--sun)); --coat-dark: color-mix(in srgb, var(--timber) 52%, var(--wood-shadow)); --coat-light: color-mix(in srgb, var(--sun) 52%, var(--paper)); --fur-line: color-mix(in srgb, var(--ink) 78%, var(--timber)); }
+.cat-silver { --coat: color-mix(in srgb, var(--stone) 52%, var(--muted)); --coat-dark: color-mix(in srgb, var(--muted) 58%, var(--ink)); --coat-light: color-mix(in srgb, var(--paper) 80%, var(--stone)); --fur-line: color-mix(in srgb, var(--ink) 84%, var(--stone)); }
 .cat { cursor: pointer; }
 .cat[data-pose="walk"] use { animation: stride .32s steps(1,end) infinite; }
 .cat[data-pose="play"] use { animation: stride .5s steps(1,end) infinite; }

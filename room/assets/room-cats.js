@@ -3,13 +3,14 @@
   const held = document.getElementById('cats');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   if (!held) return;
-  const svg = 'assets/cottage.svg?v=9';
+  const svg = 'assets/cottage.svg?v=10';
   const world = document.getElementById('world');
-  const PX = 1.8;
+  const PX = 1.2;
+  const SH = 18;
   const indoor = { min: 46, max: 438, depth: [150, 178] };
   const yard = { min: 40, max: 356, depth: [244, 302] };
   const rest = [
-    { x: 318, y: 256, place: 'bench' },
+    { x: 318, y: 262, place: 'bench' },
     { x: 150, y: 268, place: 'sun' },
     { x: 300, y: 164, place: 'sun' },
     { x: 414, y: 292, place: 'tree' }
@@ -19,12 +20,12 @@
     { x: 232, y: 254, place: 'mouse' }
   ];
   const poses = {
-    walk: { sprite: 'cat-walk', frame: [14, 8], lift: 0 },
-    sit: { sprite: 'cat-sit', frame: [10, 10], lift: 0 },
-    sleep: { sprite: 'cat-sleep', frame: [13, 8], lift: 0 },
-    loaf: { sprite: 'cat-loaf', frame: [14, 8], lift: 0 },
-    play: { sprite: 'cat-play', frame: [16, 8], lift: 0 },
-    lick: { sprite: 'cat-lick', frame: [11, 10], lift: 0 }
+    walk: { sprite: 'cat-walk', frame: [16, 18], lift: 0 },
+    sit: { sprite: 'cat-sit', frame: [16, 18], lift: 0 },
+    sleep: { sprite: 'cat-sleep', frame: [16, 18], lift: 0 },
+    loaf: { sprite: 'cat-loaf', frame: [16, 18], lift: 0 },
+    play: { sprite: 'cat-play', frame: [16, 18], lift: 0 },
+    lick: { sprite: 'cat-lick', frame: [16, 18], lift: 0 }
   };
   const cats = [
     { coat: 'gold', home: 0 },
@@ -44,9 +45,10 @@
 
   function draw(cat) {
     const pose = poses[cat.pose] || poses.loaf;
-    cat.use.setAttribute('href', svg + '#' + pose.sprite);
+    const sprite = cat.pose === 'walk' ? pose.sprite + '-' + (Math.floor(performance.now() / 170) % 2) : pose.sprite;
+    cat.use.setAttribute('href', svg + '#' + sprite);
     cat.el.dataset.pose = cat.pose;
-    cat.el.setAttribute('transform', 'translate(' + Math.round(cat.x) + ' ' + Math.round(cat.y) + ') scale(' + (cat.flip * PX) + ' ' + PX + ')');
+    cat.el.setAttribute('transform', 'translate(' + Math.round(cat.x) + ' ' + Math.round(cat.y - SH * PX) + ') scale(' + (cat.flip * PX) + ' ' + PX + ')');
   }
 
   function pick(list, avoid) {
@@ -186,7 +188,7 @@
   function pet(cat) {
     clearTimeout(cat.timer);
     const wasResting = cat.pose === 'sleep' || cat.pose === 'loaf';
-    heartAt(cat.x + 8, cat.y - 6);
+    heartAt(cat.x + 6 * PX, cat.y - SH * PX - 8);
     if (wasResting) {
       cat.timer = setTimeout(() => {
         if (!awake) return;
@@ -235,7 +237,7 @@
       pt.x = event.clientX;
       pt.y = event.clientY;
       const local = pt.matrixTransform(box.inverse());
-      const hit = built.find(cat => Math.abs(local.x - (cat.x + 11)) < 14 && Math.abs(local.y - (cat.y + 6)) < 10);
+      const hit = built.find(cat => Math.abs(local.x - (cat.x + 8 * PX)) < 8 * PX + 2 && Math.abs(local.y - (cat.y - 9 * PX)) < 9 * PX + 2);
       if (hit) pet(hit);
     });
   }
