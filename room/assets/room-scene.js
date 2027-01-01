@@ -6,7 +6,7 @@
   const narrow = matchMedia('(max-width: 672px)');
   const positions = {
     idle: [166, 146], offline: [33, 91], sleep: [33, 91], shooting: [180, 97], research: [286, 93],
-    reading: [419, 117]
+    reading: [417, 111]
   };
   const map = [0, 0, 468, 340];
   const full = map;
@@ -21,8 +21,11 @@
   let animation = 0;
   let nextShot = 0;
   let printEnd = 0;
-  let nextPage = 0;
-  let pageEnd = 0;
+  let readingTimer = 0;
+  const readingBeats = [
+    ['scan', 1950], ['hold', 2300], ['reach', 160], ['lift', 150],
+    ['cross', 145], ['press', 220], ['release', 160]
+  ];
 
   function framing() {
     if (wide || (!closeUp && !narrow.matches)) return full;
@@ -71,17 +74,16 @@
   }
 
   function stopReading() {
-    clearTimeout(pageEnd);
-    clearTimeout(nextPage);
-    world.classList.remove('turning-page');
+    clearTimeout(readingTimer);
+    delete world.dataset.read;
   }
 
-  function turnPage() {
+  function readBook(beat = 0) {
     stopReading();
     if (mode !== 'reading' || document.hidden || reduced.matches) return;
-    world.classList.add('turning-page');
-    pageEnd = setTimeout(() => world.classList.remove('turning-page'), 950);
-    nextPage = setTimeout(turnPage, 5600);
+    const [pose, duration] = readingBeats[beat];
+    world.dataset.read = pose;
+    readingTimer = setTimeout(() => readBook((beat + 1) % readingBeats.length), duration);
   }
 
   function settle() {
@@ -89,15 +91,19 @@
     place(positions[mode], framing());
     world.dataset.pose = mode;
     photograph();
-    turnPage();
+    readBook();
   }
 
   function show(nextMode, zoom, replay = false) {
     if (!Object.hasOwn(positions, nextMode)) nextMode = 'idle';
     if (zoom && replay && wide) setWide(false);
+    if (replay || zoom !== closeUp) {
+      cam = {x: 0, y: 0, z: 1};
+      place(point, view);
+    }
     if (mode === nextMode && closeUp === zoom) {
       if (replay && world.dataset.pose === 'shooting') photograph();
-      if (replay && world.dataset.pose === 'reading') turnPage();
+      if (replay && world.dataset.pose === 'reading') readBook(2);
       return;
     }
     mode = nextMode;
@@ -110,8 +116,12 @@
     const startView = view;
     const endView = framing();
     const target = positions[mode];
-    const route = [point, [point[0], passage], [target[0], passage], target];
-    if (point[0] === target[0]) route.splice(1, 2);
+    const sideOfDesk = 393;
+    const exitChair = point[0] > sideOfDesk && point[1] <= positions.reading[1];
+    const departure = exitChair ? [sideOfDesk, point[1]] : point;
+    const approach = mode === 'reading' ? [sideOfDesk, target[1]] : target;
+    const route = point[0] === target[0] ? [point, target] :
+      [point, departure, [departure[0], passage], [approach[0], passage], approach, target];
     const legs = route.slice(1).map((end, index) => Math.hypot(end[0] - route[index][0], end[1] - route[index][1]));
     const distance = legs.reduce((total, length) => total + length, 0);
     const duration = Math.min(1200, Math.max(400, distance * 4.5));

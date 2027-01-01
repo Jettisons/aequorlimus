@@ -109,21 +109,32 @@
       <path fill="var(--stone)" d="M0 0h147v9H0z"/>
       <path fill="var(--wood-shadow)" d="M0 4h147v1H0zm10-4h1v4h-1zm21 0h1v4h-1zm23 0h1v4h-1zm21 0h1v4h-1zm25 0h1v4h-1zm24 0h1v4h-1zm16 0h1v4h-1zM2 5h1v4H2zm22 0h1v4h-1zm20 0h1v4h-1zm21 0h1v4h-1zm22 0h1v4h-1zm22 0h1v4h-1zm21 0h1v4h-1z"/>
     </g>
-    <clipPath id="kiko-upper"><path d="M0 0h24v27H0z"/></clipPath>
-    <g id="kiko-sit">
-      <g clip-path="url(#kiko-upper)"><use href="#kiko"/></g>
-      <path fill="var(--ink)" d="M6 27h4v5H6zm6 0h4v5h-4z"/>
-      <path fill="var(--skin)" d="M7 27h2v4H7zm6 0h2v4h-2z"/>
-      <path fill="var(--paper)" d="M6 32h4v2H6zm6 0h4v2h-4z"/>
+    <g id="reader-seated">
+      <path fill="var(--ink)" d="M5 16h12v2h2v3h1v6h-3v3H5v-2H2v-7h1v-3h2zM5 28h4v6H5zm9 0h4v6h-4z"/>
+      <path fill="var(--paper)" d="M5 19h4v1h4v-1h3v2h2v4H4v-4h1zm1 7h10v2H6zm-2 7h5v2H4zm10 0h5v2h-5z"/>
+      <path fill="var(--linen-shadow)" d="M5 22h2v2H5zm10 0h2v3h-2zM7 27h1v1H7zm6 0h1v1h-1z"/>
+      <path fill="var(--skin)" d="M6 29h2v3H6zm9 0h2v3h-2z"/>
+      <path fill="var(--skin-shadow)" d="M8 18h6v2H8z"/>
+    </g>
+    <g id="reader-thumb"><path fill="var(--wood-shadow)" d="M0 0h3v1h1v2H3v1H0v-1h-1V1h1z"/><path fill="var(--skin)" d="M0 1h3v2H0z"/><path fill="var(--skin-shadow)" d="M1 3h2v1H1z"/></g>
+    <g id="reader-eyes">
+      <path fill="var(--wood-shadow)" d="M6 11h4v1H6zm6 0h4v1h-4z"/>
+      <path fill="var(--amber)" d="M8 12h2v2H8zm6 0h2v2h-2z"/>
+    </g>
+    <g id="open-book">
+      <path fill="var(--wood-shadow)" d="M-11-5h7v1h3v1h2v-1h3v-1h7v10H4v1h-8V5h-7z"/>
+      <path fill="var(--clay)" d="M-10 3h7v1h4v1h-5V4h-6zm12 1h7V3h1v2H2z"/>
+      <path fill="var(--linen)" d="M-9-4h5v1h3v6h-3V2h-5z"/>
+      <path fill="var(--paper)" d="M1-3h3v-1h5v6H5v1H1z"/>
+      <path fill="var(--board)" d="M-8-2h4v1h-4zm0 2h5v1h-5zm11-2h4v1H3zm-1 2h4v1H2z"/>
+      <path fill="var(--leaf-dark)" d="M-1 2h2v1H0v4h-1z"/>
     </g>
     <g id="study-desk">
-      <path fill="var(--wood-shadow)" d="M405 139h46v5h-46z"/>
-      <path fill="var(--wood-light)" d="M406 139h44v2h-44z"/>
+      <path fill="var(--wood-shadow)" d="M405 131h46v13h-46z"/>
+      <path fill="var(--timber)" d="M406 132h44v9h-44z"/>
+      <path fill="var(--wood-light)" d="M406 132h44v1h-44zm1 8h42v1h-42z"/>
       <path fill="var(--wood-shadow)" d="M408 144h3v17h-3zm36 0h3v17h-3z"/>
-      <path fill="var(--clay)" d="M417 134h14v2h-14z"/>
-      <path fill="var(--paper)" d="M418 134h6v4h-6zm7 0h6v4h-6z"/>
-      <path fill="var(--linen-shadow)" d="M424 135h1v3h-1z"/>
-      <path fill="var(--skin)" d="M416 136h2v2h-2zm14 0h2v2h-2z"/>
+      <use href="#open-book" x="428" y="135"/>
       <path fill="var(--wood-shadow)" d="M436 136h4v3h-4zm4-19h2v22h-2z"/>
       <path fill="var(--sun)" d="M438 112h8v5h-8z"/>
       <path fill="var(--wood-light)" opacity=".5" d="M435 117h14v2h-14z"/>
@@ -155,6 +166,126 @@
     <g id="heart" shape-rendering="crispEdges">
       <path fill="var(--clay)" d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H3V4H2V3H1z"/>
       <path fill="var(--petal)" d="M2 1h1v1H2zm3 0h1v1H5z"/>
+    </g>
+    <g id="tabby-turned-head">
+      <path fill="var(--fur-line)" d="M-2-9H0v1h2v2h3v-1h2v-2h2v-1h1v5h1v2h2v1h-1v2h1v1h-2v1H9v1H1V2h-3V0h-2v-1h2v-2h-1v-1h1z"/>
+      <path fill="var(--coat)" d="M-1-7h1v1h2v1h5v-2h2v3h1v2h1v2H9v1H1V0h-2z"/>
+      <path fill="var(--coat-dark)" d="M2-5h2v2H3v-1H2zm4 0h2v1H7v1H6zM-1-1h2v1h-2z"/>
+      <path fill="var(--coat-light)" d="M-1-7h1v3h-1zm9-1h1v3H8z"/>
+      <path fill="var(--muzzle)" d="M2-1h3v-2h2v2h3v1h1v1H9v1H2V1H1V0h1z"/>
+      <path fill="var(--mouth)" d="M5 0h2v2H5z"/>
+    </g>
+    <g id="tabby-profile">
+      <use href="#tabby-turned-head"/>
+      <path fill="var(--fur-line)" d="M2-3h2v3H2zm7 0h1v2H9z"/>
+    </g>
+    <g id="tabby-profile-blink">
+      <use href="#tabby-turned-head"/>
+      <path fill="var(--fur-line)" d="M1-2h1v1h2v-1h1v2H1zm7 0h1v1h2v1H8z"/>
+    </g>
+    <g id="stride-side">
+      <path fill="var(--fur-line)" d="M-10-11h13v-1h3v3h1v5H4v1h-8v-1h-5v-2h-1z"/>
+      <path fill="var(--coat)" d="M-9-10H3v-1h2v5H2v2h-5v-1h-4v-1h-2z"/>
+      <path fill="var(--coat-dark)" d="M-8-10h2v3h-1v-1h-1zm4 0h2v3h-1v-1h-1zm4 0h2v3H1v-1H0z"/>
+      <path fill="var(--coat-light)" d="M-6-5h8v1h-6v-1z"/>
+      <use href="#tabby-profile" x="2" y="-7"/>
+    </g>
+    <g id="tabby-cheeks">
+      <path fill="var(--fur-line)" d="M-6-9h2v1h1v1h6v-1h1v-1h2v6h1v2h2v1H7v1h2v1H7v1H5v2H3v1h-6V4h-2V3h-2V2h-2V1h2V0h-2v-1h2v-2h1z"/>
+      <path fill="var(--coat)" d="M-5-7h1v2h8v-2h1v5h1v3H5v1H3v2h-6V2h-2V1h-1v-3h1z"/>
+      <path fill="var(--coat-dark)" d="M-3-5h2v2h-1v-1h-1zm4 0h2v2H2v-1H1zM-6 0h2v1h-2zm10 0h2v1H4z"/>
+      <path fill="var(--coat-light)" d="M-5-7h1v3h-1zm9 0h1v3H4z"/>
+      <path fill="var(--muzzle)" d="M-1-2h2v2h2v1h1v2H2v1h-4V3h-2V1h1V0h2z"/>
+      <path fill="var(--mouth)" d="M-1 1h2v2h-2z"/>
+    </g>
+    <g id="tabby-open-eyes"><path fill="var(--fur-line)" d="M-4-2h2v3h-2zm6 0h2v3H2z"/></g>
+    <g id="tabby-closed-eyes"><path fill="var(--fur-line)" d="M-5 0h1v1h2V0h1v2h-4zm6 0h1v1h2V0h1v2H1z"/></g>
+    <g id="stride-down">
+      <path fill="var(--fur-line)" d="M-3-19h6v1h2v3h1v10H4v2h-8v-2h-2v-10h1v-3h2z"/>
+      <path fill="var(--coat)" d="M-3-17h6v1h1v3h1v8h-9v-8h1z"/>
+      <path fill="var(--coat-dark)" d="M-3-18h4v1h-4zm5 2h2v2H2z"/>
+      <use href="#tabby-cheeks" y="-8"/><use href="#tabby-open-eyes" y="-8"/>
+    </g>
+    <g id="stride-up">
+      <path fill="var(--fur-line)" d="M-6-16h2v2h7v-1h2v-1h1v7H5v2h1v4H4v1h-8v-1h-2v-5h1v-2h-1z"/>
+      <path fill="var(--coat)" d="M-5-14h1v1h8v-1h1v4H3v2h2v4H3v1h-6v-1h-2v-4h2v-2h-2z"/>
+      <path fill="var(--coat-dark)" d="M-4-10h8v1h-8zm2 2h4v1h-4zm-2 3h2v1h-2zm6 0h2v1H2z"/>
+      <path fill="var(--coat-light)" d="M-4-13h2v1h-2zm0 9h1v1h-1z"/>
+    </g>
+    <g id="stride-tail-side">
+      <path fill="var(--fur-line)" d="M-7-6h-3v-2h-2v-3h-1v-7h1v-2h2v-1h3v2h-1v1h-2v7h1v2h2z"/>
+      <path fill="var(--coat)" d="M-9-8h-1v-2h-1v-2h-1v-5h1v6h1v2h1zM-11-18v-1h2v-1h1v1h-1v1z"/>
+      <path fill="var(--coat-dark)" d="M-12-16h2v2h-2z"/>
+    </g>
+    <g id="stride-tail-down">
+      <path fill="var(--fur-line)" d="M-2-16v-5h1v-3h2v-2h3v2H3v1H1v7z"/>
+      <path fill="var(--coat)" d="M-1-17v-4h1v4zm1-5v-1h2v1z"/>
+      <path fill="var(--coat-dark)" d="M1-24v-1h2v1z"/>
+    </g>
+    <g id="stride-tail-up">
+      <path fill="var(--fur-line)" d="M-2-4h4v-6h1v-2h2v-2H2v1H0v4h-2z"/>
+      <path fill="var(--coat-dark)" d="M-1-5h2v-4h-2zm2-5h1v-2H1z"/><path fill="var(--coat-light)" d="M2-13h2v1H2z"/>
+    </g>
+    <g id="stride-paw">
+      <path fill="var(--fur-line)" d="M-2-7h4v4H1v1h2v2h-5z"/>
+      <path fill="var(--coat)" d="M-1-6h2v3h-1v2h-1z"/><path fill="var(--coat-light)" d="M-1-3h2v2h-2z"/>
+    </g>
+    <g id="tabby-hunch">
+      <path fill="var(--fur-line)" d="M-4-13h8v2h2v4h1v5H5v2H1v-1h-2v1h-4v-2h-2v-5h1v-4h2z"/>
+      <path fill="var(--coat)" d="M-4-10h8v3h1v5H2v-4H1v4h-2v-4h-1v4h-3v-5h1z"/>
+      <path fill="var(--coat-light)" d="M-4-3h2v2h-2zm6 0h2v2H2zM-2-10h4v3H0v-1h-2z"/>
+      <path fill="var(--coat-dark)" d="M-6-7h3v2h-3zm9 0h3v2H3z"/>
+    </g>
+    <g id="tabby-sit"><use href="#tabby-hunch"/><use href="#tabby-cheeks" y="-12"/><use href="#tabby-open-eyes" y="-12"/></g>
+    <g id="tabby-wash">
+      <use href="#tabby-hunch"/><use href="#tabby-cheeks" x="-1" y="-12"/><use href="#tabby-closed-eyes" x="-1" y="-12"/>
+    </g>
+    <g id="tabby-wash-paw">
+      <path fill="var(--fur-line)" d="M-6-8h3v2h1v3h-2v1h-3v-2h-1v-3h2z"/>
+      <path fill="var(--coat)" d="M-5-7h1v2h1v1h-2v1h-1v-3h1z"/>
+      <path fill="var(--coat-light)" d="M-6-6h2v2h-2z"/>
+    </g>
+    <g id="tabby-curl">
+      <path fill="var(--fur-line)" d="M-4-17h7v1h3v2h2v3h1v8H7v2H4v1h-9v-1h-2v-2h-2v-8h1v-3h2v-2h2z"/>
+      <path fill="var(--coat)" d="M-4-15h8v1h2v2h1v3h1v5H6v2H3v1h-8v-1h-2v-2h-1v-6h1v-3h3z"/>
+      <path fill="var(--coat-dark)" d="M-4-15h3v2h-3zm6 0h2v2H2zm4 3h1v3H5v-2h1zM-8-9h2v4h-2z"/>
+      <use href="#tabby-cheeks" transform="translate(0 -6) scale(.78)"/>
+      <path fill="var(--fur-line)" d="M7-5h2v2H7v1H5v2H1v1h-6v-1h-2v-3h3v1h6v-1h3v-1h2z"/>
+      <path fill="var(--coat-dark)" d="M7-4h1v1H6v1H3v1h-5v1h-3v-1h2v-1h5v-1h3v-1z"/>
+      <path fill="var(--coat-light)" d="M-6-2h2v1h1v1h-2v-1h-1z"/>
+    </g>
+    <g id="tabby-loaf"><use href="#tabby-curl"/><use href="#tabby-open-eyes" transform="translate(0 -6) scale(.78)"/></g>
+    <g id="tabby-sleep"><use href="#tabby-curl"/><use href="#tabby-closed-eyes" transform="translate(0 -6) scale(.78)"/></g>
+    <g id="tabby-stretch">
+      <path fill="var(--fur-line)" d="M-11-7h-2v-3h-1v-2h1v-2h4v2h-2v2h1v1h8v1h4v1h2v-2h2v1h3v-2h2v3h2v2h2v3h-2v1H6v1H0v-2h-5v1h-3v1h-5v-2h2v-2h1z"/>
+      <path fill="var(--coat)" d="M-12-12h2v-1h-2zm-1 1h1v2h2v1h8v1h4v2H0v1h-6v-1h-3v2h-2v-3h1v-2h-2v-1h-1z"/>
+      <path fill="var(--coat-dark)" d="M-8-8h2v3h-1v-1h-1zm4 0h2v2h-2z"/>
+      <path fill="var(--fur-line)" d="M-2-4h5v2h4v2H0v-1h-2z"/>
+      <path fill="var(--coat-light)" d="M0-2h4v1H0zm-12 0h2v1h-2z"/>
+      <use href="#tabby-profile-blink" transform="translate(2 -3) scale(.9 .8)"/>
+    </g>
+    <g id="tabby-stretch-low">
+      <use href="#tabby-stretch" transform="translate(0 0) scale(1.08 .80)"/>
+    </g>
+    <g id="tabby-play">
+      <path fill="var(--fur-line)" d="M-7-6h-3v-1h-2v-2h-2v-5h1v-2h2v-1h3v3h-3v3h1v2h3z"/>
+      <path fill="var(--coat)" d="M-13-13h1v3h2v2h2v1h-2v-1h-2v-2h-1zm1-2h2v1h-2z"/>
+      <path fill="var(--fur-line)" d="M-10-9h2v-2h5v1h3v1h4v1h3v4H4v1H2v3h-4v-3h-3v1h-1v2h-6v-3h2v-2h-1v-3h1z"/>
+      <path fill="var(--coat)" d="M-9-8h2v-2h3v1h3v1h5v1h2v2H2v1h-5v-1h-2v2h-3v1h-2v-1h2v-3h-1z"/>
+      <path fill="var(--coat-dark)" d="M-7-9h2v3h-1v-1h-1zm4 0h2v3h-1v-1h-1zm4 1h2v2H1z"/>
+      <path fill="var(--coat-light)" d="M-11-2h3v1h-3zM-1-2h2v1h-2z"/>
+      <use href="#tabby-profile" x="2" y="-6"/>
+    </g>
+    <g id="tabby-play-paw">
+      <path fill="var(--fur-line)" d="M3-6h3v1h1v1h3v1h4v3H9v-1H6v-1H4v-1H3z"/>
+      <path fill="var(--coat)" d="M4-5h1v1h2v1h3v1H7v-1H5v-1H4z"/>
+      <path fill="var(--coat-light)" d="M10-2h3v1h-3z"/>
+    </g>
+    <g id="sleep-letter"><path d="M0 0h5v1H4v1H3v1H2v1h3v1H0V4h1V3h1V2h1V1H0z"/></g>
+    <g id="sleep-marks" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.3" paint-order="stroke fill" stroke-linejoin="round">
+      <use href="#sleep-letter" transform="translate(0 2) scale(.8)"/>
+      <use href="#sleep-letter" x="6" y="-1"/>
+      <use href="#sleep-letter" transform="translate(13 -6) scale(1.2)"/>
     </g>
     <g id="cat-walk-0">
       <path fill="var(--fur-line)" d="M11 2h1v1h-1zM14 2h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM10 3h1v1h-1zM12 3h2v1h-2zM15 3h1v1h-1zM1 4h5v1h-5zM10 4h1v1h-1zM12 4h2v1h-2zM15 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM10 5h6v1h-6zM1 6h1v1h-1zM3 6h1v1h-1zM10 6h1v1h-1zM15 6h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM10 7h1v1h-1zM15 7h1v1h-1zM1 8h1v1h-1zM3 8h1v1h-1zM10 8h1v1h-1zM15 8h1v1h-1zM1 9h1v1h-1zM3 9h8v1h-8zM15 9h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM10 10h1v1h-1zM15 10h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM10 11h6v1h-6zM1 12h3v1h-3zM12 12h1v1h-1zM3 13h1v1h-1zM12 13h1v1h-1zM3 14h11v1h-11zM5 15h1v1h-1zM13 15h1v1h-1zM5 16h1v1h-1zM13 16h1v1h-1zM4 17h2v1h-2zM12 17h2v1h-2z"/>
@@ -360,9 +491,6 @@
     <use href="#blossom" x="221" y="177"/><use href="#sprig" x="227" y="181"/><use href="#sprig" x="263" y="176"/>
     <use href="#blossom" x="283" y="184"/><use href="#sprig" x="314" y="173"/><use href="#blossom" x="340" y="177"/>
     </g>
-    <path fill="var(--wood-shadow)" d="M70 128h3v2h6v-3h2v2h2v3h4v2h-2v2H73v-1h-5v-2h-1v-3h2v2h2z"/>
-    <path fill="var(--clay)" d="M71 131h9v-1h2v2h3v1H72v1h-3v-1h2z"/>
-    <path fill="var(--linen)" d="M74 133h7v1h-7zm6-3h1v1h-1z"/>
     <!-- 书房：主屋右侧连通的一间 -->
     <path fill="var(--timber)" d="M352 60h66v3h-66z"/>
     <path fill="var(--wood-light)" d="M353 60h64v1h-64z"/>

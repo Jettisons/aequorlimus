@@ -1,247 +1,211 @@
 (() => {
   'use strict';
-  const held = document.getElementById('cats');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!held) return;
-  const svg = 'assets/cottage.svg?v=10';
+  const layer = document.getElementById('cats');
+  if (!layer) return;
   const world = document.getElementById('world');
-  const PX = 1.2;
-  const SH = 18;
-  const indoor = { min: 46, max: 438, depth: [150, 178] };
-  const yard = { min: 40, max: 356, depth: [244, 302] };
-  const rest = [
-    { x: 318, y: 262, place: 'bench' },
-    { x: 150, y: 268, place: 'sun' },
-    { x: 300, y: 164, place: 'sun' },
-    { x: 414, y: 292, place: 'tree' }
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const atlas = document.getElementById('cottage').getAttribute('href').split('#')[0];
+  const size = 1.2;
+  const door = { x: 175, y: 204 };
+  const beds = [
+    { x: 298, y: 282 }, { x: 150, y: 268 }, { x: 320, y: 170 }, { x: 381, y: 298 }
   ];
-  const toys = [
-    { x: 196, y: 162, place: 'yarn' },
-    { x: 232, y: 254, place: 'mouse' }
-  ];
-  const poses = {
-    walk: { sprite: 'cat-walk', frame: [16, 18], lift: 0 },
-    sit: { sprite: 'cat-sit', frame: [16, 18], lift: 0 },
-    sleep: { sprite: 'cat-sleep', frame: [16, 18], lift: 0 },
-    loaf: { sprite: 'cat-loaf', frame: [16, 18], lift: 0 },
-    play: { sprite: 'cat-play', frame: [16, 18], lift: 0 },
-    lick: { sprite: 'cat-lick', frame: [16, 18], lift: 0 }
+  const toys = [{ x: 200, y: 168 }, { x: 236, y: 260 }];
+  const walks = [{ x: 98, y: 180 }, { x: 218, y: 169 }, { x: 360, y: 177 }, { x: 428, y: 179 },
+    { x: 74, y: 264 }, { x: 198, y: 299 }, { x: 280, y: 264 }, { x: 346, y: 296 }];
+  const stepX = [3, 2, 0, -2, -3, 0];
+  const lift = [0, 0, 0, 0, -1, -2];
+  const phaseOffsets = [3, 1, 0, 4];
+  const between = (low, high) => low + Math.random() * (high - low);
+  const pick = spots => spots[Math.floor(Math.random() * spots.length)];
+  const distance = (from, to) => Math.hypot(to.x - from.x, to.y - from.y);
+  const onFloor = point => point.y < door.y;
+  const attr = (element, name, value) => {
+    if (element.getAttribute(name) !== value) element.setAttribute(name, value);
   };
-  const cats = [
-    { coat: 'gold', home: 0 },
-    { coat: 'silver', home: 1 }
-  ];
-  let awake = false;
-
-  function makeCat(cat) {
-    const el = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    el.setAttribute('class', 'cat cat-' + cat.coat);
-    el.dataset.place = 'bench';
-    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-    el.appendChild(use);
-    held.appendChild(el);
-    return { el, use, x: 0, y: 0, flip: 1, pose: 'sleep', timer: 0, gen: 0, spot: cat.home };
+  function node(parent, tag, attributes = {}) {
+    const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+    parent.append(element);
+    return element;
+  }
+  function tile(parent, id, attributes) {
+    return node(parent, 'use', { href: `${atlas}#${id}`, ...attributes });
   }
 
-  function draw(cat) {
-    const pose = poses[cat.pose] || poses.loaf;
-    const sprite = cat.pose === 'walk' ? pose.sprite + '-' + (Math.floor(performance.now() / 170) % 2) : pose.sprite;
-    cat.use.setAttribute('href', svg + '#' + sprite);
+  function makeCat(coat, spot, phase, pose) {
+    const el = node(layer, 'g', {class: `cat cat-${coat}`});
+    node(el, 'path', {fill: 'var(--wood-shadow)', opacity: '.23', d: 'M-8-2H8v1h2v1H8v1H-8V0h-2v-1h2z'});
+    const restGroup = node(el, 'g');
+    const rest = tile(restGroup, 'tabby-loaf', {class: 'cat-rest'});
+    tile(restGroup, 'tabby-stretch-low', {class: 'stretch-low'});
+    node(restGroup, 'path', {class: 'wash-tongue', fill: 'var(--mouth)', d: 'M-3-8h2v2h-1v1h-1z'});
+    tile(restGroup, 'tabby-wash-paw', {class: 'wash-paw'});
+    tile(restGroup, 'tabby-play-paw', {class: 'toy-paw'});
+    const stride = node(el, 'g');
+    const far = [tile(stride, 'stride-paw', {opacity: '.72'}), tile(stride, 'stride-paw', {opacity: '.72'})];
+    const tail = tile(stride, 'stride-tail-side');
+    const near = [tile(stride, 'stride-paw'), tile(stride, 'stride-paw')];
+    const body = tile(stride, 'stride-side');
+    const backTail = tile(stride, 'stride-tail-up');
+    tile(node(el, 'g', {class: 'cat-dream', transform: 'translate(10 -24) scale(.85)', 'aria-hidden': 'true'}), 'sleep-marks', {class: 'sleep-marks'});
+    return {el, rest, restGroup, stride, tail, body, backTail, paws: [...far, ...near], ...spot, pace: phase,
+      facing: 'right', lateral: 'right', pose, speed: coat === 'gold' ? 16 : 14, timer: 0, animation: 0, lastFrame: ''};
+  }
+
+  function paint(cat) {
+    attr(cat.el, 'transform', `translate(${Math.round(cat.x)} ${Math.round(cat.y)}) scale(${size})`);
+    const walking = cat.pose === 'walk';
+    const standing = cat.pose === 'stand';
+    const legsVisible = walking || standing;
+    const phase = walking ? Math.floor(cat.pace / 2) % 6 : 0;
+    const facing = standing ? cat.lateral : cat.facing;
+    const key = `${cat.pose}:${facing}:${phase}`;
+    if (cat.lastFrame === key) return;
+    cat.lastFrame = key;
     cat.el.dataset.pose = cat.pose;
-    cat.el.setAttribute('transform', 'translate(' + Math.round(cat.x) + ' ' + Math.round(cat.y - SH * PX) + ') scale(' + (cat.flip * PX) + ' ' + PX + ')');
-  }
-
-  function pick(list, avoid) {
-    const pool = list.filter(item => item !== avoid);
-    return pool[Math.floor(Math.random() * pool.length)] || list[0];
-  }
-
-  function restAt(cat, spot, pose) {
-    cat.x = spot.x;
-    cat.y = spot.y;
-    cat.pose = pose || 'sleep';
-    cat.spot = spot;
-    cat.el.dataset.place = spot.place;
-    draw(cat);
-  }
-
-  function nearestToy(x) {
-    return toys.reduce((best, toy) => Math.abs(toy.x - x) < Math.abs(best.x - x) ? toy : best, toys[0]);
-  }
-
-  function idle(cat, delay) {
-    clearTimeout(cat.timer);
-    if (!awake) return;
-    cat.timer = setTimeout(() => act(cat), delay);
-  }
-
-  function walkTo(cat, target, zone, then) {
-    const gen = ++cat.gen;
-    cat.el.dataset.place = zone === indoor ? 'indoor' : 'yard';
-    const distance = Math.hypot(target.x - cat.x, target.y - cat.y);
-    const duration = Math.max(600, distance / 14 * 1000);
-    cat.flip = target.x >= cat.x ? 1 : -1;
-    cat.pose = 'walk';
-    draw(cat);
-    const startX = cat.x, startY = cat.y, start = performance.now();
-    function step(now) {
-      if (!awake || gen !== cat.gen) return;
-      const t = Math.min(1, (now - start) / duration);
-      cat.x = startX + (target.x - startX) * t;
-      cat.y = startY + (target.y - startY) * t;
-      draw(cat);
-      if (t < 1) return requestAnimationFrame(step);
-      if (then) then();
-    }
-    requestAnimationFrame(step);
-  }
-
-  function wander(cat) {
-    const outdoor = Math.random() < 0.55;
-    const zone = outdoor ? yard : indoor;
-    const toYard = outdoor && cat.spot.place === 'indoor';
-    const x = zone.min + Math.random() * (zone.max - zone.min);
-    const y = zone.depth[0] + Math.random() * (zone.depth[1] - zone.depth[0]);
-    const go = () => {
-      walkTo(cat, { x, y }, zone, () => {
-        cat.y = y;
-        cat.pose = 'sit';
-        draw(cat);
-        cat.spot = { x, y, place: outdoor ? 'yard' : 'indoor' };
-        idle(cat, 1500 + Math.random() * 3500);
-      });
-    };
-    if (toYard) {
-      walkTo(cat, { x: 200 + Math.random() * 60, y: 214 }, indoor, go);
-    } else {
-      go();
-    }
-  }
-
-  function nap(cat) {
-    const spot = pick(rest, cat.spot);
-    const go = () => {
-      cat.x = spot.x;
-      cat.y = spot.y;
-      cat.pose = Math.random() < 0.5 ? 'sleep' : 'loaf';
-      cat.flip = Math.random() < 0.5 ? 1 : -1;
-      cat.el.dataset.place = spot.place;
-      draw(cat);
-      cat.spot = spot;
-      idle(cat, 9000 + Math.random() * 14000);
-    };
-    walkTo(cat, { x: spot.x, y: spot.y }, spot.place === 'indoor' || spot.place === 'sun' ? indoor : yard, go);
-  }
-
-  function play(cat) {
-    const toy = nearestToy(cat.x);
-    cat.pose = 'play';
-    cat.spot = { x: toy.x, y: toy.y, place: toy.place };
-    cat.el.dataset.place = toy.place;
-    walkTo(cat, { x: toy.x - (cat.x > toy.x ? -10 : 10), y: toy.y + 2 }, toy.place === 'yarn' ? indoor : yard, () => {
-      cat.pose = 'play';
-      draw(cat);
-      cat.timer = setTimeout(() => {
-        if (!awake) return;
-        cat.pose = 'sit';
-        draw(cat);
-        idle(cat, 800 + Math.random() * 2000);
-      }, 2200 + Math.random() * 2600);
-    });
-  }
-
-  function groom(cat) {
-    cat.pose = 'lick';
-    draw(cat);
-    clearTimeout(cat.timer);
-    cat.timer = setTimeout(() => {
-      if (!awake) return;
-      cat.pose = 'sit';
-      draw(cat);
-      idle(cat, 900 + Math.random() * 1600);
-    }, 2400 + Math.random() * 2200);
-  }
-
-  function act(cat) {
-    if (!awake) return;
-    const roll = Math.random();
-    if (roll < 0.3) nap(cat);
-    else if (roll < 0.64) wander(cat);
-    else if (roll < 0.82) play(cat);
-    else groom(cat);
-  }
-
-  function heartAt(x, y) {
-    const ns = 'http://www.w3.org/2000/svg';
-    const wrap = document.createElementNS(ns, 'g');
-    wrap.setAttribute('transform', 'translate(' + Math.round(x) + ' ' + Math.round(y) + ') scale(1.6)');
-    const inner = document.createElementNS(ns, 'g');
-    inner.setAttribute('class', 'cat-heart');
-    const use = document.createElementNS(ns, 'use');
-    use.setAttribute('href', svg + '#heart');
-    inner.appendChild(use);
-    wrap.appendChild(inner);
-    held.appendChild(wrap);
-    setTimeout(() => wrap.remove(), 1200);
-  }
-
-  function pet(cat) {
-    clearTimeout(cat.timer);
-    const wasResting = cat.pose === 'sleep' || cat.pose === 'loaf';
-    heartAt(cat.x + 6 * PX, cat.y - SH * PX - 8);
-    if (wasResting) {
-      cat.timer = setTimeout(() => {
-        if (!awake) return;
-        cat.pose = 'loaf';
-        draw(cat);
-        idle(cat, 7000 + Math.random() * 9000);
-      }, 1800);
+    attr(cat.restGroup, 'display', legsVisible ? 'none' : 'inline');
+    attr(cat.stride, 'display', legsVisible ? 'inline' : 'none');
+    if (!legsVisible) {
+      const sidePose = cat.pose === 'stretch' || cat.pose === 'play';
+      attr(cat.restGroup, 'transform', sidePose && cat.lateral === 'left' ? 'scale(-1 1)' : 'scale(1)');
+      attr(cat.rest, 'href', `${atlas}#tabby-${cat.pose}`);
       return;
     }
-    cat.pose = 'sit';
-    draw(cat);
-    cat.timer = setTimeout(() => {
-      if (!awake) return;
-      groom(cat);
-    }, 1600);
-  }
-
-  const built = cats.map(makeCat);
-
-  function freeze() {
-    awake = false;
-    built.forEach((cat, index) => {
-      clearTimeout(cat.timer);
-      restAt(cat, rest[index % rest.length], 'sleep');
+    const side = facing === 'left' || facing === 'right';
+    const direction = side ? 'side' : facing;
+    attr(cat.stride, 'transform', facing === 'left' ? 'scale(-1 1)' : 'scale(1)');
+    attr(cat.body, 'href', `${atlas}#stride-${direction}`);
+    attr(cat.tail, 'href', `${atlas}#stride-tail-${direction}`);
+    attr(cat.tail, 'display', direction === 'up' ? 'none' : 'inline');
+    attr(cat.backTail, 'display', direction === 'up' ? 'inline' : 'none');
+    const sway = phase < 3 ? 0 : 1;
+    attr(cat.tail, 'transform', `translate(${side ? 0 : sway} ${side ? -sway : 0})`);
+    attr(cat.backTail, 'transform', `translate(${sway} 0)`);
+    const reaching = side && walking && (phase === 0 || phase === 3);
+    const shoulder = walking && (side || phase === 1 || phase === 4) ? 1 : 0;
+    attr(cat.body, 'transform', `translate(${reaching ? 1 : 0} ${shoulder + (reaching ? 1 : 0)})`);
+    cat.paws.forEach((paw, index) => {
+      const beat = (phase + phaseOffsets[index]) % 6;
+      const far = index < 2;
+      const baseX = side ? [-5, 5, -6, 6][index] : [-3, 3, -4, 4][index];
+      const forward = side ? 0 : stepX[beat] * (cat.facing === 'down' ? 1 : -1);
+      const footX = baseX + (walking && side ? stepX[beat] : 0);
+      const footY = (far ? -2 : 0) + (walking ? lift[beat] + forward : 0);
+      attr(paw, 'transform', `translate(${footX} ${footY})`);
     });
   }
 
-  function awakeNow() {
-    if (document.hidden || reduced.matches) return freeze();
-    if (awake) return;
-    awake = true;
-    built.forEach((cat, index) => {
-      restAt(cat, rest[(index + 1) % rest.length], index ? 'loaf' : 'sleep');
-      idle(cat, 1200 + index * 2600 + Math.random() * 2000);
+  function schedule(cat, wait, action) {
+    clearTimeout(cat.timer);
+    if (!document.hidden && !reduced.matches) cat.timer = setTimeout(() => action(cat), wait);
+  }
+  function stop(cat) {
+    clearTimeout(cat.timer);
+    cancelAnimationFrame(cat.animation);
+  }
+  function rest(cat, pose, wait) {
+    cat.pose = pose;
+    paint(cat);
+    schedule(cat, wait, chooseActivity);
+  }
+  function route(from, to) {
+    if (distance(from, to) < .01) return [];
+    const startLane = onFloor(from) ? 182 : 290;
+    const endLane = onFloor(to) ? 182 : 290;
+    const points = [{x: from.x, y: startLane}];
+    if (startLane !== endLane) points.push({x: door.x, y: startLane}, {x: door.x, y: endLane});
+    points.push({x: to.x, y: endLane}, to);
+    return points.filter((point, index) => distance(point, index ? points[index - 1] : from) > .01);
+  }
+  function walk(cat, target, arrive) {
+    stop(cat);
+    const path = route(cat, target);
+    cat.pose = 'walk';
+    let last = performance.now();
+    function step(now) {
+      let budget = cat.speed * Math.min(.08, Math.max(0, (now - last) / 1000));
+      last = now;
+      while (path.length && budget > 0) {
+        const end = path[0];
+        const remaining = distance(cat, end);
+        const advance = Math.min(remaining, budget);
+        const dx = end.x - cat.x, dy = end.y - cat.y;
+        cat.facing = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down');
+        if (cat.facing === 'left' || cat.facing === 'right') cat.lateral = cat.facing;
+        cat.x += dx * advance / remaining;
+        cat.y += dy * advance / remaining;
+        cat.pace += advance;
+        budget -= advance;
+        if (advance === remaining) { cat.x = end.x; cat.y = end.y; path.shift(); }
+      }
+      paint(cat);
+      if (!path.length) return arrive();
+      cat.animation = requestAnimationFrame(step);
+    }
+    cat.animation = requestAnimationFrame(step);
+  }
+  function chooseActivity(cat) {
+    if (cat.pose === 'sleep') return rest(cat, 'stretch', 1550);
+    if (cat.pose === 'stretch') return rest(cat, 'stand', 900);
+    const roll = Math.random();
+    if (roll < .19) return rest(cat, 'wash', between(2300, 3800));
+    if (roll < .37) {
+      const toy = toys.reduce((nearest, item) => distance(cat, item) < distance(cat, nearest) ? item : nearest);
+      return playAt(cat, toy);
+    }
+    const nap = roll < .59;
+    const target = pick((nap ? beds : walks).filter(spot => distance(cat, spot) > 3));
+    const pose = nap ? (Math.random() < .8 ? 'sleep' : 'loaf') : 'stand';
+    walk(cat, target, () => rest(cat, pose, nap ? between(6500, 12000) : between(1200, 3400)));
+  }
+
+  function playAt(cat, toy) {
+    const fromLeft = cat.x <= toy.x;
+    const target = {x: toy.x + (fromLeft ? -1 : 1) * 15 * size, y: toy.y};
+    walk(cat, target, () => {
+      cat.lateral = fromLeft ? 'right' : 'left';
+      rest(cat, 'play', between(1600, 3400));
     });
   }
 
-  let down = null;
-  if (world) {
-    world.addEventListener('pointerdown', event => { down = { x: event.clientX, y: event.clientY }; });
-    world.addEventListener('click', event => {
-      if (down && Math.hypot(event.clientX - down.x, event.clientY - down.y) > 6) return;
-      const box = world.getScreenCTM();
-      if (!box) return;
-      const pt = world.createSVGPoint();
-      pt.x = event.clientX;
-      pt.y = event.clientY;
-      const local = pt.matrixTransform(box.inverse());
-      const hit = built.find(cat => Math.abs(local.x - (cat.x + 8 * PX)) < 8 * PX + 2 && Math.abs(local.y - (cat.y - 9 * PX)) < 9 * PX + 2);
-      if (hit) pet(hit);
+  const cats = [makeCat('gold', beds[1], 0, 'sleep'), makeCat('silver', walks[1], 6, 'wash')];
+  function pet(cat) {
+    stop(cat);
+    const heart = node(layer, 'g', {transform: `translate(${Math.round(cat.x - 4)} ${Math.round(cat.y - 28)})`});
+    tile(heart, 'heart', {class: 'cat-heart'});
+    setTimeout(() => heart.remove(), 1150);
+    rest(cat, 'sit', between(1800, 3200));
+  }
+  let press = null;
+  world.addEventListener('pointerdown', event => {
+    press = event.isPrimary && event.button === 0 ? {x: event.clientX, y: event.clientY} : null;
+  });
+  world.addEventListener('pointercancel', () => { press = null; });
+  world.addEventListener('click', event => {
+    const start = press;
+    press = null;
+    if (!start || Math.hypot(event.clientX - start.x, event.clientY - start.y) > 6) return;
+    const matrix = world.getScreenCTM();
+    if (!matrix) return;
+    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+    const hit = cats.find(cat => Math.abs(point.x - cat.x) <= 15 * size && Math.abs(point.y - (cat.y - 10 * size)) <= 12 * size);
+    if (hit) pet(hit);
+  });
+
+  function resume() {
+    cats.forEach((cat, index) => {
+      stop(cat);
+      if (cat.pose === 'walk') cat.pose = 'sit';
+      paint(cat);
+      schedule(cat, 3500 + index * 400, item => {
+        if (item.pose === 'sleep') return chooseActivity(item);
+        if (!index) return playAt(item, toys[1]);
+        walk(item, walks[2], () => rest(item, 'stand', 1800));
+      });
     });
   }
-  reduced.addEventListener('change', awakeNow);
-  document.addEventListener('visibilitychange', awakeNow);
-  awakeNow();
+  reduced.addEventListener('change', resume);
+  document.addEventListener('visibilitychange', resume);
+  resume();
 })();

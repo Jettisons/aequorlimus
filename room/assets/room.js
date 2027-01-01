@@ -9,7 +9,7 @@
     idle: { place: '门廊', line: '我在这儿，等你回来。', activity: '在小屋待命', evidence: '网关在线，最近没有新的图片或会话活动。' },
     shooting: { place: '照相房', line: '看镜头，这张照片就要显影了。', activity: '最近有新图片', evidence: '相册里出现了近期更新的图片，小屋用拍照动作表示出片。' },
     research: { place: '电脑房', line: '这一页先夹个书签，再查下一条。', activity: '任务进行中', evidence: '上一条消息还在处理中，小屋用查资料的动作表示工作。' },
-    reading: { place: '书房', line: '在书房翻书呢，书架上的都读过。', activity: '书房翻书', evidence: '你在问读过哪些书，小屋用书房翻书的动作表示检索书库。' },
+    reading: { place: '书房', line: '先读完这一行，再翻一页。', activity: '书房翻书', evidence: '检测到书库查询，小屋用坐下翻书的动作表示检索藏书。' },
     sleep: { place: '卧室', line: '灯留着呢，我已经睡着啦。', activity: '夜间休眠', evidence: '北京时间 23:00–08:00 是小屋的休息时间。' },
     offline: { place: '卧室', line: '灯留一盏。我先睡啦。', activity: '离线休息', evidence: '快照显示网关不可达，Kiko 在卧室休息。' }
   };
@@ -20,8 +20,10 @@
   const date = value => Number.isFinite(Date.parse(value)) ? formatTime.format(new Date(value)) : '—';
   const choices = [...document.querySelectorAll('[data-visit]')];
   const maxAge = 5 * 60_000;
+  const pollSeconds = 4;
   let snapshot = null;
-  let selected = null;
+  const requested = new URLSearchParams(location.search).get('visit');
+  let selected = choices.some(button => button.dataset.visit === requested) ? requested : null;
   let failed = false;
   let checked = false;
   let pending = false;
@@ -72,6 +74,7 @@
       : '等待书库快照…';
     write('library-summary', summary);
     if (!books || !Array.isArray(books.items)) {
+      shownBooks = '';
       list.replaceChildren();
       write('book-note', '书库快照还没到，稍后再翻翻。');
       return;
@@ -138,7 +141,7 @@
     write('last-active', date(snapshot?.lastActivityAt));
     write('sessions', count(snapshot?.sessionCount));
     write('model', typeof snapshot?.model === 'string' && snapshot.model ? snapshot.model : '—');
-    write('sync', snapshot ? `快照 ${date(snapshot.updatedAt)} · 每 15 秒检查` : '等待 ECS 快照 · 每 15 秒检查');
+    write('sync', snapshot ? `快照 ${date(snapshot.updatedAt)} · 每 ${pollSeconds} 秒检查` : `等待 ECS 快照 · 每 ${pollSeconds} 秒检查`);
     write('calendar', formatDay.format(new Date()));
     renderTelemetry(fresh);
   }
@@ -215,7 +218,7 @@
       pending = false;
       checked = true;
       render();
-      if (!document.hidden) timer = setTimeout(refresh, 4_000);
+      if (!document.hidden) timer = setTimeout(refresh, pollSeconds * 1000);
     }
   }
 
