@@ -6,7 +6,7 @@
   const narrow = matchMedia('(max-width: 672px)');
   const positions = {
     idle: [166, 146], offline: [33, 91], sleep: [33, 91], shooting: [180, 97], research: [286, 93],
-    reading: [419, 121]
+    reading: [419, 117]
   };
   const full = [4, 38, 464, 167];
   const passage = 116;

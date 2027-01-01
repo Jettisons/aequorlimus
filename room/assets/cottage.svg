@@ -115,10 +115,18 @@
       <path fill="var(--ink)" d="M6 27h4v5H6zm6 0h4v5h-4z"/>
       <path fill="var(--skin)" d="M7 27h2v4H7zm6 0h2v4h-2z"/>
       <path fill="var(--paper)" d="M6 32h4v2H6zm6 0h4v2h-4z"/>
-      <path fill="var(--clay)" d="M3 25h14v2H3z"/>
-      <path fill="var(--paper)" d="M4 26h12v5H4z"/>
-      <path fill="var(--linen-shadow)" d="M9 26h2v5H9z"/>
-      <path fill="var(--skin)" d="M3 26h2v2H3zm11 0h2v2h-2z"/>
+    </g>
+    <g id="study-desk">
+      <path fill="var(--wood-shadow)" d="M405 139h46v5h-46z"/>
+      <path fill="var(--wood-light)" d="M406 139h44v2h-44z"/>
+      <path fill="var(--wood-shadow)" d="M408 144h3v17h-3zm36 0h3v17h-3z"/>
+      <path fill="var(--clay)" d="M417 134h14v2h-14z"/>
+      <path fill="var(--paper)" d="M418 134h6v4h-6zm7 0h6v4h-6z"/>
+      <path fill="var(--linen-shadow)" d="M424 135h1v3h-1z"/>
+      <path fill="var(--skin)" d="M416 136h2v2h-2zm14 0h2v2h-2z"/>
+      <path fill="var(--wood-shadow)" d="M436 136h4v3h-4zm4-19h2v22h-2z"/>
+      <path fill="var(--sun)" d="M438 112h8v5h-8z"/>
+      <path fill="var(--wood-light)" opacity=".5" d="M435 117h14v2h-14z"/>
     </g>
     <clipPath id="roof-clip"><path d="M6 43v-5h3v-6h3v-5h3v-5h3v-4h428v4h3v5h3v5h3v6h3v8H6z"/></clipPath>
     <clipPath id="floor-clip"><path d="M15 92h440v99H15z"/></clipPath>
@@ -289,27 +297,17 @@
     </g>
     <!-- window -->
     <g transform="translate(424 52) scale(.85)"><use href="#window"/></g>
-    <!-- desk with open book and lamp -->
-    <path fill="var(--wood-shadow)" d="M406 116h44v4h-44z"/>
-    <path fill="var(--wood-light)" d="M407 116h42v2h-42z"/>
-    <path fill="var(--wood-shadow)" d="M409 120h3v20h-3zm34 0h3v20h-3z"/>
-    <path fill="var(--clay)" d="M408 113h14v2h-14z"/>
-    <path fill="var(--paper)" d="M409 113h6v4h-6zm7 0h6v4h-6z"/>
-    <path fill="var(--linen-shadow)" d="M415 114h1v3h-1z"/>
-    <path fill="var(--wood-shadow)" d="M440 112h4v3h-4zm1-11h2v11h-2z"/>
-    <path fill="var(--sun)" d="M438 96h8v5h-8z"/>
-    <path fill="var(--wood-light)" opacity=".5" d="M435 101h14v2h-14z"/>
     <!-- rug and chair at the desk -->
     <path fill="var(--clay)" d="M402 154h46v14h-46z"/>
     <path fill="var(--linen)" d="M404 156h42v10h-42z"/>
     <path fill="var(--petal)" d="M408 160h4v2h-4zm8 0h4v2h-4zm8 0h4v2h-4zm8 0h4v2h-4z"/>
-    <path fill="var(--wood-shadow)" d="M416 127h24v4h-24z"/>
-    <path fill="var(--timber)" d="M418 127h20v2h-20z"/>
-    <path fill="var(--wood-shadow)" d="M418 131h4v18h-4zm18 0h4v18h-4z"/>
-    <path fill="var(--wood-light)" d="M419 131h1v18h-1zm18 0h1v18h-1z"/>
-    <path fill="var(--wood-shadow)" d="M415 145h28v4h-28z"/>
-    <path fill="var(--wood-light)" d="M416 145h26v1h-26z"/>
-    <path fill="var(--wood-shadow)" d="M416 149h4v12h-4zm22 0h4v12h-4z"/>
+    <path fill="var(--wood-shadow)" d="M416 122h24v4h-24z"/>
+    <path fill="var(--timber)" d="M418 122h20v2h-20z"/>
+    <path fill="var(--wood-shadow)" d="M418 126h4v17h-4zm18 0h4v17h-4z"/>
+    <path fill="var(--wood-light)" d="M419 126h1v17h-1zm18 0h1v17h-1z"/>
+    <path fill="var(--wood-shadow)" d="M415 141h28v4h-28z"/>
+    <path fill="var(--wood-light)" d="M416 141h26v1h-26z"/>
+    <path fill="var(--wood-shadow)" d="M416 145h4v12h-4zm22 0h4v12h-4z"/>
     <use href="#plant" x="352" y="150"/>
     <!-- floor books -->
     <path fill="var(--clay)" d="M380 165h14v3h-14z"/>
