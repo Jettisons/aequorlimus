@@ -8,13 +8,16 @@
     idle: [166, 146], offline: [33, 91], sleep: [33, 91], shooting: [180, 97], research: [286, 93],
     reading: [419, 117]
   };
-  const full = [4, 38, 464, 167];
+  const map = [0, 0, 468, 340];
+  const full = map;
+  const slack = 64;
   const passage = 116;
   let mode = 'idle';
   let closeUp = false;
   let wide = false;
   let point = positions.idle;
   let view = full;
+  let cam = { x: 0, y: 0, z: 1 };
   let animation = 0;
   let nextShot = 0;
   let printEnd = 0;
@@ -30,11 +33,27 @@
     return [Math.max(4, Math.min(468 - width, center - width / 2)), (closeUp ? 116 : 125) - height / 2, width, height];
   }
 
+  function cameraView(bounds) {
+    const width = bounds[2] / cam.z;
+    const height = bounds[3] / cam.z;
+    const minX = map[0] - slack, maxX = map[0] + map[2] + slack;
+    const minY = map[1] - slack, maxY = map[1] + map[3] + slack;
+    let cx = bounds[0] + bounds[2] / 2 + cam.x;
+    let cy = bounds[1] + bounds[3] / 2 + cam.y;
+    const lowX = minX + width / 2, highX = maxX - width / 2;
+    const lowY = minY + height / 2, highY = maxY - height / 2;
+    cx = lowX > highX ? (minX + maxX) / 2 : Math.max(lowX, Math.min(highX, cx));
+    cy = lowY > highY ? (minY + maxY) / 2 : Math.max(lowY, Math.min(highY, cy));
+    cam.x = cx - (bounds[0] + bounds[2] / 2);
+    cam.y = cy - (bounds[1] + bounds[3] / 2);
+    return [cx - width / 2, cy - height / 2, width, height];
+  }
+
   function place(location, bounds) {
     point = location;
     view = bounds;
     actor.setAttribute('transform', `translate(${point.map(Math.round).join(' ')})`);
-    world.setAttribute('viewBox', bounds.join(' '));
+    world.setAttribute('viewBox', cameraView(bounds).map(value => Math.round(value * 100) / 100).join(' '));
   }
 
   function stopPhoto() {
@@ -83,6 +102,7 @@
     }
     mode = nextMode;
     closeUp = zoom;
+    if (!zoom) cam.x = cam.y = 0;
     stopPhoto();
     stopReading();
     cancelAnimationFrame(animation);
@@ -124,6 +144,64 @@
   wideButton.addEventListener('click', () => setWide(!wide));
   narrow.addEventListener('change', () => setWide(false));
   document.addEventListener('visibilitychange', settle);
-  window.RoomScene = { show };
+
+  const pointers = new Map();
+  let drag = null;
+  let pinch = 0;
+  function zoomBy(factor) {
+    cam.z = Math.max(1, Math.min(2.6, cam.z * factor));
+    place(point, view);
+  }
+  world.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      pinch = Math.hypot(a.x - b.x, a.y - b.y);
+      drag = null;
+    } else if (pointers.size === 1) {
+      drag = { x: event.clientX, y: event.clientY };
+      world.classList.add('dragging');
+    }
+    world.setPointerCapture(event.pointerId);
+  });
+  world.addEventListener('pointermove', event => {
+    if (!pointers.has(event.pointerId)) return;
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    const box = world.getBoundingClientRect();
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      const distance = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinch) zoomBy(distance / pinch);
+      pinch = distance;
+      return;
+    }
+    if (!drag) return;
+    const unitX = view[2] / cam.z / box.width;
+    const unitY = view[3] / cam.z / box.height;
+    cam.x -= (event.clientX - drag.x) * unitX;
+    cam.y -= (event.clientY - drag.y) * unitY;
+    drag = { x: event.clientX, y: event.clientY };
+    place(point, view);
+  });
+  function release(event) {
+    pointers.delete(event.pointerId);
+    if (pointers.size < 2) pinch = 0;
+    if (!pointers.size) {
+      drag = null;
+      world.classList.remove('dragging');
+    }
+  }
+  world.addEventListener('pointerup', release);
+  world.addEventListener('pointercancel', release);
+  world.addEventListener('wheel', event => {
+    event.preventDefault();
+    zoomBy(Math.exp(-event.deltaY * 0.0016));
+  }, { passive: false });
+  world.addEventListener('dblclick', () => {
+    cam = { x: 0, y: 0, z: 1 };
+    settle();
+  });
+  window.RoomScene = { show, reset: () => { cam = { x: 0, y: 0, z: 1 }; settle(); } };
   settle();
 })();

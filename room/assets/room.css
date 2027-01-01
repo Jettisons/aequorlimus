@@ -63,7 +63,14 @@ h1 i { font-weight: var(--font-weight-medium); }
 #wide-view { display: none; min-height: var(--size-touch); border: 1px solid var(--stone); padding: 0 var(--space-03); font-size: var(--font-size-12); background: var(--ink); color: var(--paper); }
 #wide-view[aria-pressed="true"] { color: var(--ink); background: var(--paper); }
 .viewport { background: var(--meadow); border-inline: var(--space-02) solid var(--ink); }
-#world { display: block; width: 100%; aspect-ratio: 464 / 167; overflow: hidden; }
+#world { display: block; width: 100%; aspect-ratio: 468 / 340; overflow: hidden; cursor: grab; touch-action: none; }
+#world.dragging { cursor: grabbing; }
+.view-tip { padding: var(--space-02) var(--space-05); background: var(--linen); color: var(--muted); font-size: var(--font-size-12); border-inline: var(--space-02) solid var(--ink); }
+.cat { --coat: var(--stone); --coat-dark: var(--muted); --coat-light: var(--paper); }
+.cat-gold { --coat: color-mix(in srgb, var(--amber) 74%, var(--sun)); --coat-dark: color-mix(in srgb, var(--timber) 58%, var(--amber)); --coat-light: color-mix(in srgb, var(--sun) 62%, var(--paper)); }
+.cat-silver { --coat: color-mix(in srgb, var(--stone) 62%, var(--paper)); --coat-dark: color-mix(in srgb, var(--muted) 46%, var(--stone)); --coat-light: color-mix(in srgb, var(--paper) 72%, var(--stone)); }
+.cat[data-pose="walk"] use { animation: stride .32s steps(1,end) infinite; }
+.cat[data-pose="play"] use { animation: stride .5s steps(1,end) infinite; }
 .dialogue { display: flex; align-items: center; gap: var(--space-04); padding: var(--space-04) var(--space-05); border: var(--space-02) solid var(--ink); background: var(--linen); border-radius: 0 0 var(--radius-sm) var(--radius-sm); }
 .portrait { flex: none; width: var(--space-09); height: var(--space-09); background: var(--plaster); border: 1px solid var(--board); }
 .speaker { font-size: var(--font-size-14); font-weight: var(--font-weight-bold); }
@@ -174,7 +181,7 @@ footer a:last-child { margin-inline-start: auto; }
 @media (max-width: 672px) {
   .spread { grid-template-columns: 1fr; gap: var(--space-06); }
   #world { aspect-ratio: 100 / 71; }
-  #world[data-wide="true"] { aspect-ratio: 464 / 167; }
+  #world[data-wide="true"] { aspect-ratio: 468 / 340; }
   .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #wide-view { display: inline-block; }
   .ledger-grid { grid-template-columns: 1fr; gap: var(--space-04); }

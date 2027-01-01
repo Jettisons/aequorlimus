@@ -9,8 +9,9 @@
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="stylesheet" href="/assets/tokens.css">
-  <link rel="stylesheet" href="assets/room.css?v=11">
-  <script defer src="assets/room-scene.js?v=13"></script>
+  <link rel="stylesheet" href="assets/room.css?v=12">
+  <script defer src="assets/room-scene.js?v=14"></script>
+  <script defer src="assets/room-cats.js?v=1"></script>
   <script defer src="assets/room.js?v=9"></script>
   <script defer src="/pwa.js"></script>
 </head>
@@ -25,7 +26,7 @@
     <header class="welcome">
       <div>
         <h1><i>Kiko</i> 的小屋</h1>
-        <p>一栋靠海的木屋，一位会拍照的猫耳助手。</p>
+        <p>一栋靠海的木屋，一位会拍照的猫耳助手，和两只爱晒太阳的小猫。</p>
       </div>
       <div class="date-stamp"><span aria-hidden="true">⌁</span><time id="calendar">海边手记</time></div>
     </header>
@@ -36,27 +37,29 @@
           <div class="picture-controls"><span class="view-source" id="view-source">等待快照</span><button type="button" id="wide-view" aria-pressed="false" hidden>全屋视图</button></div>
         </div>
         <div class="viewport">
-          <svg id="world" viewBox="4 38 464 167" role="img" aria-labelledby="world-description" shape-rendering="crispEdges">
-            <title id="world-description">Kiko 的海边小屋。从左向右是卧室、照相房、电脑房和书房。</title>
-            <use href="assets/cottage.svg?v=7#cottage"/>
+          <svg id="world" viewBox="0 0 468 340" role="img" aria-labelledby="world-description" shape-rendering="crispEdges">
+            <title id="world-description">Kiko 的海边小屋：从左向右是卧室、照相房、电脑房和书房，屋外有院子、树和长椅，两只小猫在屋里屋外活动。可以拖动或缩放地图查看。</title>
+            <use href="assets/cottage.svg?v=8#cottage"/>
             <g class="chimney" aria-hidden="true" fill="var(--paper)"><path d="M28 5h6V3h-6z"/><path d="M32 0h4v-2h-4z"/></g>
             <g class="monitor" aria-hidden="true" fill="var(--linen)"><path d="M294 88h13v1h-13zm0 3h7v1h-7zm0 2h10v1h-10z"/><path class="cursor" d="M306 93h1v2h-1z"/></g>
             <g id="actor" transform="translate(166 146)">
-              <g class="body-standing"><use href="assets/cottage.svg?v=7#kiko"/></g>
-              <g class="body-working"><use href="assets/cottage.svg?v=7#kiko-desk"/><path class="typing" fill="var(--skin)" d="M17 18h3v-2h3v3h-3v2h-3z"/></g>
-              <g class="body-sleeping"><use href="assets/cottage.svg?v=7#kiko-rest"/></g>
-              <g class="body-reading"><use href="assets/cottage.svg?v=7#kiko-sit"/></g>
+              <g class="body-standing"><use href="assets/cottage.svg?v=8#kiko"/></g>
+              <g class="body-working"><use href="assets/cottage.svg?v=8#kiko-desk"/><path class="typing" fill="var(--skin)" d="M17 18h3v-2h3v3h-3v2h-3z"/></g>
+              <g class="body-sleeping"><use href="assets/cottage.svg?v=8#kiko-rest"/></g>
+              <g class="body-reading"><use href="assets/cottage.svg?v=8#kiko-sit"/></g>
             </g>
-            <use href="assets/cottage.svg?v=7#study-desk"/>
+            <use href="assets/cottage.svg?v=8#study-desk"/>
             <g class="page-turn"><path fill="var(--linen-shadow)" d="M425 134h6v4h-6z"/><path fill="var(--wood-shadow)" opacity=".45" d="M430 134h1v4h-1z"/></g>
-            <use class="blanket" href="assets/cottage.svg?v=7#quilt" x="29" y="108"/>
+            <use class="blanket" href="assets/cottage.svg?v=8#quilt" x="29" y="108"/>
             <path class="dream" fill="var(--ink)" d="M52 87h5v1h-1v1h-1v1h2v1h-5v-1h1v-1h1v-1h-2zm7-5h5v1h-1v1h-1v1h2v1h-5v-1h1v-1h1v-1h-2z"/>
             <path class="shutter-glint" fill="var(--paper)" d="M164 102h2v4h3v2h-3v4h-2v-4h-4v-2h4z"/>
-            <g class="new-print"><use href="assets/cottage.svg?v=7#photo" x="155" y="107"/></g>
+            <g class="new-print"><use href="assets/cottage.svg?v=8#photo" x="155" y="107"/></g>
+            <g id="cats"></g>
           </svg>
+          <p class="view-tip" id="view-tip">按住拖动地图看看屋子和院子，滚轮或双指缩放，双击回到原位。</p>
         </div>
         <div class="dialogue">
-          <svg class="portrait" viewBox="-3 -1 27 26" aria-hidden="true" shape-rendering="crispEdges"><use href="assets/cottage.svg?v=7#kiko"/></svg>
+          <svg class="portrait" viewBox="-3 -1 27 26" aria-hidden="true" shape-rendering="crispEdges"><use href="assets/cottage.svg?v=8#kiko"/></svg>
           <div role="status" aria-atomic="true">
             <span class="speaker">Kiko <span id="place">／ 门廊</span></span>
             <p id="speech">进来坐坐吧。</p>

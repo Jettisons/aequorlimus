@@ -1,0 +1,180 @@
+(() => {
+  'use strict';
+  const held = document.getElementById('cats');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!held) return;
+  const svg = 'assets/cottage.svg?v=8';
+  const PX = 1.8;
+  const indoor = { min: 46, max: 438, depth: [150, 178] };
+  const yard = { min: 40, max: 356, depth: [244, 302] };
+  const rest = [
+    { x: 318, y: 256, place: 'bench' },
+    { x: 150, y: 268, place: 'sun' },
+    { x: 300, y: 164, place: 'sun' },
+    { x: 414, y: 292, place: 'tree' }
+  ];
+  const toys = [
+    { x: 196, y: 162, place: 'yarn' },
+    { x: 232, y: 254, place: 'mouse' }
+  ];
+  const poses = {
+    walk: { sprite: 'cat-walk', frame: [14, 8], lift: 0 },
+    sit: { sprite: 'cat-sit', frame: [10, 10], lift: 0 },
+    sleep: { sprite: 'cat-sleep', frame: [13, 8], lift: 0 },
+    loaf: { sprite: 'cat-loaf', frame: [14, 8], lift: 0 },
+    play: { sprite: 'cat-play', frame: [16, 8], lift: 0 }
+  };
+  const cats = [
+    { coat: 'gold', home: 0 },
+    { coat: 'silver', home: 1 }
+  ];
+  let awake = false;
+
+  function makeCat(cat) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    el.setAttribute('class', 'cat cat-' + cat.coat);
+    el.dataset.place = 'bench';
+    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    el.appendChild(use);
+    held.appendChild(el);
+    return { el, use, x: 0, y: 0, flip: 1, pose: 'sleep', timer: 0, gen: 0, spot: cat.home };
+  }
+
+  function draw(cat) {
+    const pose = poses[cat.pose] || poses.loaf;
+    cat.use.setAttribute('href', svg + '#' + pose.sprite);
+    cat.el.dataset.pose = cat.pose;
+    cat.el.setAttribute('transform', 'translate(' + Math.round(cat.x) + ' ' + Math.round(cat.y) + ') scale(' + (cat.flip * PX) + ' ' + PX + ')');
+  }
+
+  function pick(list, avoid) {
+    const pool = list.filter(item => item !== avoid);
+    return pool[Math.floor(Math.random() * pool.length)] || list[0];
+  }
+
+  function restAt(cat, spot, pose) {
+    cat.x = spot.x;
+    cat.y = spot.y;
+    cat.pose = pose || 'sleep';
+    cat.spot = spot;
+    cat.el.dataset.place = spot.place;
+    draw(cat);
+  }
+
+  function nearestToy(x) {
+    return toys.reduce((best, toy) => Math.abs(toy.x - x) < Math.abs(best.x - x) ? toy : best, toys[0]);
+  }
+
+  function idle(cat, delay) {
+    clearTimeout(cat.timer);
+    if (!awake) return;
+    cat.timer = setTimeout(() => act(cat), delay);
+  }
+
+  function walkTo(cat, target, zone, then) {
+    const gen = ++cat.gen;
+    cat.el.dataset.place = zone === indoor ? 'indoor' : 'yard';
+    const distance = Math.hypot(target.x - cat.x, target.y - cat.y);
+    const duration = Math.max(600, distance / 14 * 1000);
+    cat.flip = target.x >= cat.x ? 1 : -1;
+    cat.pose = 'walk';
+    draw(cat);
+    const startX = cat.x, startY = cat.y, start = performance.now();
+    function step(now) {
+      if (!awake || gen !== cat.gen) return;
+      const t = Math.min(1, (now - start) / duration);
+      cat.x = startX + (target.x - startX) * t;
+      cat.y = startY + (target.y - startY) * t;
+      draw(cat);
+      if (t < 1) return requestAnimationFrame(step);
+      if (then) then();
+    }
+    requestAnimationFrame(step);
+  }
+
+  function wander(cat) {
+    const outdoor = Math.random() < 0.55;
+    const zone = outdoor ? yard : indoor;
+    const toYard = outdoor && cat.spot.place === 'indoor';
+    const x = zone.min + Math.random() * (zone.max - zone.min);
+    const y = zone.depth[0] + Math.random() * (zone.depth[1] - zone.depth[0]);
+    const go = () => {
+      walkTo(cat, { x, y }, zone, () => {
+        cat.y = y;
+        cat.pose = 'sit';
+        draw(cat);
+        cat.spot = { x, y, place: outdoor ? 'yard' : 'indoor' };
+        idle(cat, 1500 + Math.random() * 3500);
+      });
+    };
+    if (toYard) {
+      walkTo(cat, { x: 200 + Math.random() * 60, y: 214 }, indoor, go);
+    } else {
+      go();
+    }
+  }
+
+  function nap(cat) {
+    const spot = pick(rest, cat.spot);
+    const go = () => {
+      cat.x = spot.x;
+      cat.y = spot.y;
+      cat.pose = Math.random() < 0.5 ? 'sleep' : 'loaf';
+      cat.flip = Math.random() < 0.5 ? 1 : -1;
+      cat.el.dataset.place = spot.place;
+      draw(cat);
+      cat.spot = spot;
+      idle(cat, 9000 + Math.random() * 14000);
+    };
+    walkTo(cat, { x: spot.x, y: spot.y }, spot.place === 'indoor' || spot.place === 'sun' ? indoor : yard, go);
+  }
+
+  function play(cat) {
+    const toy = nearestToy(cat.x);
+    cat.pose = 'play';
+    cat.spot = { x: toy.x, y: toy.y, place: toy.place };
+    cat.el.dataset.place = toy.place;
+    walkTo(cat, { x: toy.x - (cat.x > toy.x ? -10 : 10), y: toy.y + 2 }, toy.place === 'yarn' ? indoor : yard, () => {
+      cat.pose = 'play';
+      draw(cat);
+      cat.timer = setTimeout(() => {
+        if (!awake) return;
+        cat.pose = 'sit';
+        draw(cat);
+        idle(cat, 800 + Math.random() * 2000);
+      }, 2200 + Math.random() * 2600);
+    });
+  }
+
+  function act(cat) {
+    if (!awake) return;
+    const roll = Math.random();
+    if (roll < 0.34) nap(cat);
+    else if (roll < 0.7) wander(cat);
+    else play(cat);
+  }
+
+  const built = cats.map(makeCat);
+
+  function freeze() {
+    awake = false;
+    built.forEach((cat, index) => {
+      clearTimeout(cat.timer);
+      restAt(cat, rest[index % rest.length], 'sleep');
+    });
+  }
+
+  function awakeNow() {
+    if (document.hidden || reduced.matches) return freeze();
+    if (awake) return;
+    awake = true;
+    built.forEach((cat, index) => {
+      restAt(cat, rest[(index + 1) % rest.length], index ? 'loaf' : 'sleep');
+      idle(cat, 1200 + index * 2600 + Math.random() * 2000);
+    });
+  }
+
+  reduced.addEventListener('change', awakeNow);
+  document.addEventListener('visibilitychange', awakeNow);
+  awakeNow();
+})();
