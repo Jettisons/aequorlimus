@@ -219,15 +219,17 @@ def build_snapshot(args: argparse.Namespace) -> dict:
         and 0 <= now.timestamp() * 1000 - user_prompt_ms <= 30 * 60 * 1000
         and last_role == "user"
     )
-    recent_photo = comfy or image_request or any(
-        stamp and now - stamp <= dt.timedelta(minutes=15)
-        for stamp in (last_photo, last_art)
-    )
     working = bool(
         last_role == "user"
         and last_role_ms is not None
         and 0 <= now.timestamp() * 1000 - last_role_ms <= 30 * 60 * 1000
     )
+    # 文件只算“刚出图”的几分钟；任务收尾（已回复）后不再停留在照相房。
+    fresh_photo = any(
+        stamp and now - stamp <= dt.timedelta(minutes=5)
+        for stamp in (last_photo, last_art)
+    )
+    recent_photo = comfy or image_request or (working and fresh_photo)
     sleep_hours = now.hour >= 23 or now.hour < 8
 
     if online:
